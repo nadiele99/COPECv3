@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copec · Inscrição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Formulário de inscrição de um processo aberto (inscricao.html#<id>), em 4 blocos:
+   dados pessoais e endereço (vêm do cadastro), dados da inscrição e requerimento.
+   Mesmos tokens e componentes da home (Copec Design System), colados aqui para o arquivo funcionar sozinho. */
+
+/*@@DS@@*/
+/* Botão de tema: claro é o padrão */
+.theme-toggle .icon-sun{display:none}
+body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Barra de acessibilidade: controles reais de tamanho de fonte e contraste -->
+<div class="a11y-bar" role="region" aria-label="Acessibilidade">
+  <div class="container">
+    <span>Governo do Estado do Amazonas · CETAM</span>
+    <div class="a11y-bar__tools">
+      <span>Tamanho do texto</span>
+      <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
+      <button type="button" data-font="0" aria-label="Texto normal">A</button>
+      <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <!-- Logo atual do rodapé do site (PNG 143x40). Trocar pelo SVG oficial quando chegar. -->
+    <a class="brand" href="index.html#inicio" aria-label="Concursos COPEC, página inicial"><img class="brand__logo" src="data:image/png;base64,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" alt="Concursos COPEC" width="143" height="40"></a>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html#inicio" >Início</a>
+      <a href="index.html#inscricoes">Inscrições abertas</a>
+      <a href="processos.html">Acompanhe</a>
+      <a href="index.html#como-funciona">Como se inscrever</a>
+      <a href="index.html#ajuda">Ajuda</a>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--ghost theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Usar tema escuro" title="Usar tema escuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="theme-toggle__label">Escuro</span>
+      </button>
+      <!-- Um só atalho no topo: criar conta e entrar ficam no card do Portal, para não repetir as duas portas -->
+      <a class="btn btn--default" href="index.html#entrar" ><span>Portal<span class="btn__extra"> do Candidato</span></span></a>
+    </div>
+    <button class="btn btn--outline menu-toggle" type="button" aria-label="Abrir menu">Menu</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="page-head" aria-labelledby="insc-title">
+    <svg class="watermark watermark--right" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <polygon class="watermark__a" points="8,4 96,4 76,26 30,26"/>
+      <polygon class="watermark__a" points="8,4 30,26 30,74 8,96"/>
+      <polygon class="watermark__b" points="96,4 96,96 76,74 76,26"/>
+      <polygon class="watermark__b" points="8,96 30,74 76,74 96,96"/>
+    </svg>
+    <div class="container" id="insc-head"></div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(24px,4vw,40px)">
+    <div class="container">
+      <!-- Sem login: a inscrição pede a conta (os dados pessoais vêm dela) -->
+      <section class="box signup-done" id="need-login" hidden>
+        <h2 class="box__title">Entre na sua conta para se inscrever</h2>
+        <p>A inscrição usa os dados do seu cadastro. Entre com CPF e senha ou crie sua conta, e depois volte para este processo.</p>
+        <a class="btn btn--default btn--lg" href="index.html#entrar">Entrar ou criar conta</a>
+      </section>
+
+      <!-- Inscrição em blocos, na ordem de leitura. Dados pessoais e endereço vêm do cadastro;
+           RG, órgão emissor e nome da mãe são pedidos uma vez e ficam salvos na conta. -->
+      <form class="signup insc" id="insc" novalidate hidden>
+
+        <!-- 1. Dados pessoais -->
+        <section class="box" aria-labelledby="b1-title">
+          <div class="box__head"><h2 class="box__title" id="b1-title"><span class="block-num">1</span>Dados pessoais</h2>
+            <a class="btn btn--ghost btn--sm" href="#editar-cadastro" data-toast="Aqui abre Meus dados no Portal do Candidato.">Editar no cadastro</a></div>
+          <dl class="data-list" id="personal"></dl>
+
+          <!-- Complemento: aparece só enquanto não foi preenchido; depois vira resumo dentro do bloco -->
+          <div class="complete" id="complete">
+            <h3 class="complete__title">Complete uma vez</h3>
+            <p class="signup__lead">Estes dados ficam salvos na sua conta e não são pedidos de novo nas próximas inscrições.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="rg">RG (número do documento de identidade)</label>
+                <input class="input" id="rg" name="rg" inputmode="numeric" required>
+                <span class="field__error">Preencha o número do RG.</span>
+              </div>
+              <div class="field">
+                <label for="rg-data">Data de emissão</label>
+                <input class="input" id="rg-data" name="rgData" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required data-check="date">
+                <span class="field__error">Use o formato dia/mês/ano.</span>
+              </div>
+              <div class="field">
+                <label for="rg-orgao">Órgão emissor</label>
+                <input class="input" id="rg-orgao" name="rgOrgao" placeholder="Ex.: SSP" required>
+                <span class="field__error">Preencha o órgão que emitiu o RG.</span>
+              </div>
+              <div class="field field--sm">
+                <label for="rg-uf">UF do RG</label>
+                <select class="select" id="rg-uf" name="rgUf" required>
+                  <option>AC</option><option>AL</option><option>AP</option><option selected>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="mae">Nome da mãe</label>
+                <input class="input" id="mae" name="mae" required>
+                <span class="field__error">Preencha o nome da mãe ou marque a opção abaixo.</span>
+              </div>
+              <label class="check check--inline field--full">
+                <input type="checkbox" id="mae-nd"><span>Não consta no meu documento</span>
+              </label>
+            </div>
+            <div class="form-actions"><button class="btn btn--outline" type="button" id="save-extra">Salvar na minha conta</button></div>
+          </div>
+        </section>
+
+        <!-- 2. Endereço e contato -->
+        <section class="box" aria-labelledby="b2-title">
+          <div class="box__head"><h2 class="box__title" id="b2-title"><span class="block-num">2</span>Endereço e contato</h2>
+            <a class="btn btn--ghost btn--sm" href="#editar-cadastro" data-toast="Aqui abre Meus dados no Portal do Candidato.">Editar no cadastro</a></div>
+          <dl class="data-list" id="contact"></dl>
+        </section>
+
+        <!-- 3. Inscrição -->
+        <section class="box" aria-labelledby="b3-title">
+          <h2 class="box__title" id="b3-title"><span class="block-num">3</span>Dados da inscrição</h2>
+          <!-- Orientações gerais, sem valores nem datas: isso fica no edital de cada processo -->
+          <div class="notice" role="note">
+            <h3>Antes de continuar</h3>
+            <ul>
+              <li>Leia com atenção o <a href="#edital" data-edital>edital de abertura</a> e o requerimento no fim desta página.</li>
+              <li>Preencha os dados abaixo e confirme a inscrição.</li>
+              <li>Se o processo tiver taxa, pague o boleto gerado no Portal do Candidato até a data limite do edital. O valor de cada nível de ensino está no edital.</li>
+              <li>Depois de efetivada a inscrição, o valor pago não é devolvido.</li>
+              <li>A inscrição é cancelada se o pagamento for de valor diferente do boleto ou feito depois da data limite, sem devolução do valor.</li>
+              <li>Acompanhe no Portal do Candidato se a inscrição e o pagamento foram confirmados. Se algo não aparecer, fale com o atendimento da Copec.</li>
+            </ul>
+          </div>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="cargo" id="cargo-label">Cargo</label>
+              <select class="select" id="cargo" name="cargo" required></select>
+              <span class="field__error">Escolha uma opção.</span>
+            </div>
+            <div class="field">
+              <label for="nivel">Nível de ensino</label>
+              <select class="select" id="nivel" name="nivel" required>
+                <option value="">Escolha</option><option>Fundamental</option><option>Médio</option><option>Técnico</option><option>Superior</option>
+              </select>
+              <span class="field__hint">O nível exigido pelo cargo que você escolheu.</span>
+              <span class="field__error">Escolha o nível de ensino.</span>
+            </div>
+            <div class="field">
+              <label for="raca">Cor ou raça</label>
+              <select class="select" id="raca" name="raca" required>
+                <option value="">Escolha</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option><option>Prefiro não declarar</option>
+              </select>
+              <span class="field__hint">Como você se declara (classificação do IBGE).</span>
+              <span class="field__error">Escolha uma opção.</span>
+            </div>
+          </div>
+
+          <fieldset class="choice" id="pcd-q">
+            <legend>Deseja concorrer às vagas reservadas a pessoas com deficiência?</legend>
+            <div class="choice__opts">
+              <label class="choice__opt"><input type="radio" name="pcd" value="nao" required><span>Não</span></label>
+              <label class="choice__opt"><input type="radio" name="pcd" value="sim"><span>Sim</span></label>
+            </div>
+            <span class="field__error">Responda Sim ou Não.</span>
+          </fieldset>
+
+          <!-- Só aparece com "Sim" -->
+          <div class="reveal" id="pcd-more" hidden>
+            <div class="form-grid">
+              <div class="field">
+                <label for="pcd-tipo">Tipo de deficiência</label>
+                <select class="select" id="pcd-tipo" name="pcdTipo">
+                  <option value="">Escolha</option><option>Física</option><option>Auditiva</option><option>Visual</option><option>Intelectual</option><option>Múltipla</option><option>Transtorno do Espectro Autista (TEA)</option>
+                </select>
+                <span class="field__error">Escolha o tipo de deficiência.</span>
+              </div>
+              <div class="field">
+                <label for="laudo">Laudo médico</label>
+                <input class="input input--file" id="laudo" name="laudo" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                <span class="field__hint">PDF ou foto legível, com o CID e a assinatura do médico.</span>
+                <span class="field__error">Anexe o laudo médico.</span>
+              </div>
+            </div>
+            <fieldset class="choice" id="atend-q">
+              <legend>Precisa de atendimento especial no dia da prova?</legend>
+              <div class="choice__opts">
+                <label class="choice__opt"><input type="radio" name="atend" value="nao"><span>Não</span></label>
+                <label class="choice__opt"><input type="radio" name="atend" value="sim"><span>Sim</span></label>
+              </div>
+              <span class="field__error">Responda Sim ou Não.</span>
+            </fieldset>
+            <div class="field" id="atend-more" hidden>
+              <label for="atend-desc">Qual atendimento?</label>
+              <textarea class="input textarea" id="atend-desc" name="atendDesc" rows="3" placeholder="Ex.: prova ampliada, sala de fácil acesso, intérprete de Libras, tempo adicional"></textarea>
+              <span class="field__error">Conte qual atendimento você precisa.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Documentos: comprovam o que foi informado. RG e CPF ficam salvos na conta; os outros são por inscrição.
+             Aceita PDF, JPG ou PNG; cada arquivo com até 5 MB. -->
+        <section class="box" aria-labelledby="b-docs-title">
+          <h2 class="box__title" id="b-docs-title"><span class="block-num">4</span>Documentos</h2>
+          <p class="signup__lead">Envie os documentos que comprovam suas informações. Use PDF ou foto nítida (JPG ou PNG), com até 5 MB cada. Os documentos exigidos para cada cargo estão no edital.</p>
+          <ul class="doc-list">
+            <li class="doc-item" data-doc="rg" data-required data-saved="1">
+              <span class="doc-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
+              <div class="doc-item__body">
+                <p class="doc-item__title">Documento de identidade (RG) <span class="doc-item__tag">Obrigatório</span></p>
+                <p class="doc-item__hint">Frente e verso, no mesmo arquivo ou em dois.</p>
+                <ul class="doc-files" aria-live="polite"></ul>
+                <p class="doc-item__error">Anexe este documento para continuar.</p>
+              </div>
+              <label class="btn btn--outline btn--sm doc-item__add">
+                <input class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-file="rg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span>
+              </label>
+            </li>
+            <li class="doc-item" data-doc="cpf" data-required data-saved="1">
+              <span class="doc-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
+              <div class="doc-item__body">
+                <p class="doc-item__title">CPF <span class="doc-item__tag">Obrigatório</span></p>
+                <p class="doc-item__hint">Pode ser o cartão do CPF ou outro documento oficial onde o número aparece.</p>
+                <ul class="doc-files" aria-live="polite"></ul>
+                <p class="doc-item__error">Anexe este documento para continuar.</p>
+              </div>
+              <label class="btn btn--outline btn--sm doc-item__add">
+                <input class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" data-file="cpf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Anexar</span>
+              </label>
+            </li>
+            <li class="doc-item" data-doc="escolaridade" data-required>
+              <span class="doc-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
+              <div class="doc-item__body">
+                <p class="doc-item__title">Comprovante de escolaridade <span class="doc-item__tag">Obrigatório</span></p>
+                <p class="doc-item__hint">Diploma, certificado de conclusão ou histórico do nível exigido pelo cargo.</p>
+                <ul class="doc-files" aria-live="polite"></ul>
+                <p class="doc-item__error">Anexe este documento para continuar.</p>
+              </div>
+              <label class="btn btn--outline btn--sm doc-item__add">
+                <input class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-file="escolaridade">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span>
+              </label>
+            </li>
+            <li class="doc-item" data-doc="cursos">
+              <span class="doc-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
+              <div class="doc-item__body">
+                <p class="doc-item__title">Certificados de cursos <span class="doc-item__tag doc-item__tag--opt">Se tiver</span></p>
+                <p class="doc-item__hint">Cursos, capacitações e especializações que contam pontos no edital. Pode enviar vários.</p>
+                <ul class="doc-files" aria-live="polite"></ul>
+                <p class="doc-item__error">Anexe este documento para continuar.</p>
+              </div>
+              <label class="btn btn--outline btn--sm doc-item__add">
+                <input class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-file="cursos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span>
+              </label>
+            </li>
+            <li class="doc-item" data-doc="formacoes">
+              <span class="doc-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
+              <div class="doc-item__body">
+                <p class="doc-item__title">Outras formações e títulos <span class="doc-item__tag doc-item__tag--opt">Se tiver</span></p>
+                <p class="doc-item__hint">Pós-graduação, mestrado, doutorado, experiência profissional, conforme o edital.</p>
+                <ul class="doc-files" aria-live="polite"></ul>
+                <p class="doc-item__error">Anexe este documento para continuar.</p>
+              </div>
+              <label class="btn btn--outline btn--sm doc-item__add">
+                <input class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple data-file="formacoes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span>
+              </label>
+            </li>
+          </ul>
+          <div class="form-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            <span>RG e CPF ficam salvos na sua conta e já aparecem nas próximas inscrições. Confira se os arquivos estão legíveis: documento ilegível pode eliminar a inscrição na análise.</span>
+          </div>
+        </section>
+
+        <!-- 5. Requerimento -->
+        <section class="box" aria-labelledby="b4-title">
+          <h2 class="box__title" id="b4-title"><span class="block-num">5</span>Requerimento</h2>
+          <p class="signup__lead">Marque as duas declarações para concluir.</p>
+          <label class="check" data-required>
+            <input type="checkbox" name="reqLgpd">
+            <span>Declaro que concordo com o edital de abertura deste processo e suas retificações, e autorizo o tratamento dos meus dados pessoais, sensíveis ou não, para a execução deste processo, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Autorizo a divulgação do meu nome, número de inscrição, critérios de desempate e notas, em respeito à publicidade e à transparência da Administração Pública. Meus dados não serão repassados a terceiros.</span>
+            <span class="check__error">Para concluir, é preciso marcar esta declaração.</span>
+          </label>
+          <label class="check" data-required>
+            <input type="checkbox" name="reqVerdade">
+            <span>Declaro, sob as penas da lei, que os dados informados são verdadeiros e que conheço e aceito todas as regras deste processo previstas no edital de abertura e suas retificações.</span>
+            <span class="check__error">Para concluir, é preciso marcar esta declaração.</span>
+          </label>
+          <div class="form-actions">
+            <a class="btn btn--outline btn--lg" id="back-proc" href="index.html#inscricoes">Voltar</a>
+            <button class="btn btn--default btn--lg" type="submit">Confirmar inscrição</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Inscrição registrada -->
+      <section class="box signup-done" id="insc-done" hidden tabindex="-1" aria-labelledby="done-title">
+        <div class="signup-done__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+        <h2 class="box__title" id="done-title">Inscrição registrada</h2>
+        <p id="done-text"></p>
+        <div class="done-actions">
+          <a class="btn btn--default btn--lg" href="#portal" data-toast="Aqui abre Minhas inscrições no Portal do Candidato, com o boleto e o comprovante.">Ver no Portal do Candidato</a>
+          <a class="btn btn--outline btn--lg" id="done-proc" href="index.html">Voltar ao processo</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog class="dialog dialog--preview" id="doc-preview" aria-labelledby="doc-preview-title">
+  <div class="dialog__body">
+    <button type="button" class="dialog__close" data-close aria-label="Fechar">×</button>
+    <h2 class="dialog__title" id="doc-preview-title"></h2>
+    <p class="dialog__desc"></p>
+    <div class="doc-preview__stage"></div>
+    <div class="doc-preview__actions">
+      <a class="btn btn--outline doc-preview__tab" target="_blank" rel="noopener">Baixar arquivo</a>
+      <button type="button" class="btn btn--default" data-close>Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <svg class="watermark watermark--footer" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <!-- Símbolo da Copec redesenhado: moldura quadrada em perspectiva (faces de cima e esquerda em ciano, direita e base em azul) -->
+        <polygon class="watermark__a" points="8,4 96,4 76,26 30,26"/>
+        <polygon class="watermark__a" points="8,4 30,26 30,74 8,96"/>
+        <polygon class="watermark__b" points="96,4 96,96 76,74 76,26"/>
+        <polygon class="watermark__b" points="8,96 30,74 76,74 96,96"/>
+      </svg>
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="index.html#inicio" aria-label="Concursos COPEC"><img class="brand__logo" src="data:image/png;base64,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" alt="" width="143" height="40"></a>
+      <p class="site-footer__org">Comissão Permanente de Concursos · CETAM</p>
+      <p style="margin-top:6px">Av. Pedro Teixeira, 2354, Dom Pedro I<br>Manaus (AM), CEP 69040-000</p>
+    </div>
+    <div>
+      <h3>Concursos</h3>
+      <ul><li><a href="index.html#inscricoes">Abertos</a></li><li><a href="processos.html#andamento">Em andamento</a></li><li><a href="processos.html#fechados">Fechados</a></li><li><a href="processos.html#antigos">Antigos</a></li></ul>
+    </div>
+    <div>
+      <h3>Portal do Candidato</h3>
+      <ul><li><a href="criar-conta.html">Criar conta</a></li><li><a href="index.html#entrar">Entrar</a></li><li><a href="index.html#esqueci">Esqueci minha senha</a></li><li><a href="index.html#como-funciona">Como se inscrever</a></li></ul>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <p>Segunda a sexta, horário comercial<br>(92) 2126-7449<br>processoseletivocetam@cetam.am.gov.br</p>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
+    <span><a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="processos.js"></script>
+<script src="sessao.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const parse = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); };
+  const fmt = iso => parse(iso).toLocaleDateString("pt-BR");
+  const toast = document.getElementById("toast");
+  let tt;
+  const showToast = m => { toast.textContent = m; toast.classList.add("is-visible"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-visible"), 3200); };
+  const digits = v => v.replace(/\D/g, "");
+
+  const id = location.hash.slice(1);
+  const p = window.COPEC.procs.find(x => x.id === id && x.phase === "aberto") || window.COPEC.procs.find(x => x.phase === "aberto");
+  const user = window.CopecSession.get();
+  const edital = (p.files.find(([, n]) => /edital de abertura/i.test(n)) || p.files.find(([, n]) => /edital/i.test(n)) || [, "edital de abertura"])[1];
+  const hasFee = !/gratuito|isento/i.test(p.fee);
+
+  // Topo: processo escolhido e prazo
+  document.getElementById("insc-head").innerHTML = `
+    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="index.html#inscricoes">Inscrições abertas</a><span aria-hidden="true">›</span><a href="processo.html#${esc(p.id)}">${esc(p.org)}</a><span aria-hidden="true">›</span><span aria-current="page">Inscrição</span></nav>
+    <div class="page-head__main">
+      <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
+      <div>
+        <p class="page-head__kicker">Formulário de inscrição</p>
+        <h1 class="page-head__title" id="insc-title">${esc(p.title)}</h1>
+        <p class="page-head__org">${esc(p.orgName)} · Inscrições até ${fmt(p.end)} · Taxa: ${esc(p.fee)}</p>
+      </div>
+    </div>`;
+  document.title = `Copec · Inscrição · ${p.title}`;
+  document.getElementById("back-proc").href = `processo.html#${p.id}`;
+  document.getElementById("done-proc").href = `processo.html#${p.id}`;
+
+  if (!user) { document.getElementById("need-login").hidden = false; }
+  else {
+    const form = document.getElementById("insc");
+    form.hidden = false;
+
+    // Dados do cadastro (no sistema real vêm da conta; aqui, exemplo)
+    const profile = {
+      nome: user.name, cpf: user.cpf, nasc: "05/03/1990", sexo: "Feminino", civil: "Solteira", pais: "Brasil", escola: "Ensino superior completo",
+      endereco: "Av. Pedro Teixeira, 100 · Dom Pedro I", cidade: "Manaus/AM · CEP 69040-000", tel: "(92) 99123-4567", email: "maria.souza@email.com"
+    };
+    const row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+    const KEY = "copec-profile-extra";
+    const getExtra = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+    const renderPersonal = () => {
+      const x = getExtra();
+      document.getElementById("personal").innerHTML = [
+        row("Nome completo", profile.nome), row("CPF", profile.cpf), row("Data de nascimento", profile.nasc), row("Sexo", profile.sexo),
+        row("Estado civil", profile.civil), row("País onde nasceu", profile.pais), row("Escolaridade", profile.escola),
+        ...(x ? [row("RG", `${x.rg} · ${x.rgOrgao}/${x.rgUf}`), row("Data de emissão do RG", x.rgData), row("Nome da mãe", x.mae)] : [])
+      ].join("");
+      document.getElementById("complete").hidden = !!x;
+    };
+    document.getElementById("contact").innerHTML = [row("Endereço", profile.endereco), row("Cidade", profile.cidade), row("Telefone principal", profile.tel), row("E-mail", profile.email)].join("");
+    renderPersonal();
+
+    // Cargo ou curso, conforme o processo
+    const isCourse = p.type === "Cursos";
+    document.getElementById("cargo-label").textContent = isCourse ? "Curso" : "Cargo";
+    document.getElementById("cargo").innerHTML = `<option value="">Escolha ${isCourse ? "o curso" : "o cargo"}</option>` + p.roles.map(r => `<option>${esc(r)}</option>`).join("");
+
+    // Máscara de data
+    const rgData = document.getElementById("rg-data");
+    rgData.addEventListener("input", () => { rgData.value = digits(rgData.value).slice(0, 8).replace(/(\d{2})(\d)/, "$1/$2").replace(/(\d{2})(\d)/, "$1/$2"); });
+    const dateOk = v => { const m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (!m) return false; const d = new Date(+m[3], +m[2]-1, +m[1]); return d.getDate() === +m[1] && d.getMonth() === +m[2]-1 && d < new Date() && +m[3] > 1940; };
+
+    // "Não consta" desliga o campo do nome da mãe
+    const mae = document.getElementById("mae"), maeNd = document.getElementById("mae-nd");
+    maeNd.addEventListener("change", () => { mae.disabled = maeNd.checked; mae.required = !maeNd.checked; if (maeNd.checked) { mae.value = ""; mae.closest(".field").classList.remove("is-invalid"); } });
+
+    const validate = el => {
+      const field = el.closest(".field"); if (!field || el.disabled || el.closest("[hidden]")) return true;
+      let ok = !el.required || (el.type === "file" ? el.files.length > 0 : el.value.trim() !== "");
+      if (ok && el.value && el.dataset.check === "date") ok = dateOk(el.value);
+      field.classList.toggle("is-invalid", !ok); el.setAttribute("aria-invalid", !ok);
+      return ok;
+    };
+    const validChoice = fs => {
+      if (fs.closest("[hidden]")) return true;
+      const ok = !!fs.querySelector("input:checked"); fs.classList.toggle("is-invalid", !ok); return ok;
+    };
+    form.addEventListener("focusout", e => { if (e.target.matches(".input,.select") && e.target.value) validate(e.target); });
+    form.addEventListener("input", e => { if (e.target.closest(".field.is-invalid")) validate(e.target); });
+
+    const validBlock = root => {
+      const bad = [...root.querySelectorAll(".input,.select")].filter(el => !validate(el));
+      root.querySelectorAll(".choice").forEach(fs => { if (!validChoice(fs)) bad.push(fs.querySelector("input")); });
+      root.querySelectorAll(".check[data-required]").forEach(c => { const ok = c.querySelector("input").checked; c.classList.toggle("is-invalid", !ok); if (!ok) bad.push(c.querySelector("input")); });
+      if (bad.length) bad[0].focus();
+      return !bad.length;
+    };
+    const complete = document.getElementById("complete");
+    const saveExtra = () => {
+      localStorage.setItem(KEY, JSON.stringify({ rg: form.rg.value.trim(), rgData: rgData.value, rgOrgao: form.rgOrgao.value.trim().toUpperCase(), rgUf: form.rgUf.value, mae: maeNd.checked ? "Não consta" : mae.value.trim() }));
+      renderPersonal();
+    };
+    document.getElementById("save-extra").addEventListener("click", () => { if (validBlock(complete)) { saveExtra(); showToast("Dados salvos na sua conta."); } });
+
+    // Deficiência: perguntas extras só com "Sim"
+    const pcdMore = document.getElementById("pcd-more"), atendMore = document.getElementById("atend-more");
+    form.addEventListener("change", e => {
+      if (e.target.name === "pcd") {
+        const yes = e.target.value === "sim"; pcdMore.hidden = !yes;
+        ["pcd-tipo", "laudo"].forEach(i => document.getElementById(i).required = yes);
+        e.target.closest(".choice").classList.remove("is-invalid");
+      }
+      if (e.target.name === "atend") { const yes = e.target.value === "sim"; atendMore.hidden = !yes; document.getElementById("atend-desc").required = yes; e.target.closest(".choice").classList.remove("is-invalid"); }
+      const c = e.target.closest(".check"); if (c && e.target.checked) c.classList.remove("is-invalid");
+    });
+
+
+    // Anexos: lista os arquivos escolhidos (nome e tamanho), com remover; confere tipo e tamanho
+    const MAX = 5 * 1024 * 1024, OK = /\.(pdf|jpe?g|png)$/i;
+    const docFiles = {};
+    const kb = n => n > 1048576 ? `${(n / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+    const renderDoc = key => {
+      const li = form.querySelector(`[data-doc="${key}"]`), list = docFiles[key] || [];
+      li.querySelector(".doc-files").innerHTML = list.map((f, i) => `<li class="doc-file${f.saved ? " doc-file--saved" : ""}">
+          ${f.img ? `<img class="doc-file__thumb" src="${f.url}" alt="">` : `<span class="doc-file__thumb doc-file__thumb--pdf" aria-hidden="true">PDF</span>`}
+          <span class="doc-file__name">${esc(f.name)}</span><span class="doc-file__meta">${f.saved ? "Salvo na sua conta" : kb(f.size)}</span>
+          <button type="button" class="btn btn--ghost btn--sm doc-file__view" data-view="${key}:${i}" aria-label="Ver ${esc(f.name)}">Ver</button>
+          <button type="button" class="doc-file__rm" data-rm="${key}:${i}" aria-label="Remover ${esc(f.name)}">×</button></li>`).join("");
+      li.classList.toggle("is-done", list.length > 0);
+      if (list.length) li.classList.remove("is-invalid");
+      const add = li.querySelector(".doc-item__add span"); if (!li.querySelector("[multiple]")) add.textContent = list.length ? "Trocar" : "Anexar";
+    };
+    // Imagem de exemplo para os documentos que já vêm da conta (no sistema real vem do servidor)
+    const sampleDoc = label => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" rx="18" fill="#e8f1f8"/><rect x="24" y="24" width="592" height="56" rx="10" fill="#0b4677"/><text x="48" y="60" font-family="Arial" font-size="22" font-weight="700" fill="#fff">${label} · documento de exemplo</text><rect x="48" y="112" width="150" height="190" rx="10" fill="#c4dbee"/><g fill="#9fb8cc"><rect x="230" y="120" width="320" height="16" rx="8"/><rect x="230" y="160" width="260" height="16" rx="8"/><rect x="230" y="200" width="300" height="16" rx="8"/><rect x="230" y="240" width="200" height="16" rx="8"/><rect x="48" y="336" width="540" height="16" rx="8"/></g></svg>`);
+    // RG e CPF já enviados em outra inscrição vêm da conta (exemplo)
+    if (getExtra()) form.querySelectorAll("[data-saved]").forEach(li => { docFiles[li.dataset.doc] = [{name: `${li.dataset.doc.toUpperCase()}_maria.jpg`, saved: true, img: true, url: sampleDoc(li.dataset.doc.toUpperCase())}]; renderDoc(li.dataset.doc); });
+    form.addEventListener("change", e => {
+      const inp = e.target.closest("[data-file]"); if (!inp) return;
+      const key = inp.dataset.file, picked = [...inp.files], bad = picked.filter(f => !OK.test(f.name) || f.size > MAX);
+      if (bad.length) showToast(`${bad[0].name}: use PDF, JPG ou PNG com até 5 MB.`);
+      const good = picked.filter(f => !bad.includes(f)).map(f => ({name: f.name, size: f.size, url: URL.createObjectURL(f), img: /\.(jpe?g|png)$/i.test(f.name)}));
+      docFiles[key] = inp.multiple ? [...(docFiles[key] || []).filter(f => !f.saved), ...good] : good.slice(0, 1).length ? good.slice(0, 1) : (docFiles[key] || []);
+      inp.value = ""; renderDoc(key);
+    });
+    form.addEventListener("click", e => {
+      const view = e.target.closest("[data-view]");
+      if (view) { const [key, i] = view.dataset.view.split(":"); openPreview(docFiles[key][+i]); return; }
+      const rm = e.target.closest("[data-rm]"); if (!rm) return;
+      const [key, i] = rm.dataset.rm.split(":"), [gone] = docFiles[key].splice(+i, 1);
+      if (gone && gone.url && gone.url.startsWith("blob:")) URL.revokeObjectURL(gone.url);
+      renderDoc(key);
+    });
+    // Pré-visualização: imagem na própria janela; PDF num visualizador embutido, com opção de abrir em nova aba
+    const preview = document.getElementById("doc-preview");
+    const openPreview = f => {
+      preview.querySelector(".dialog__title").textContent = f.name;
+      preview.querySelector(".dialog__desc").textContent = f.saved ? "Salvo na sua conta" : kb(f.size);
+      preview.querySelector(".doc-preview__stage").innerHTML = f.img
+        ? `<img src="${f.url}" alt="${esc(f.name)}">`
+        : `<iframe src="${f.url}" title="${esc(f.name)}"></iframe>`;
+      const tab = preview.querySelector(".doc-preview__tab"); tab.href = f.url; tab.download = f.name;
+      preview.showModal();
+    };
+    preview.addEventListener("close", () => { preview.querySelector(".doc-preview__stage").innerHTML = ""; });
+    preview.addEventListener("click", e => { if (e.target === preview || e.target.closest("[data-close]")) preview.close(); });
+    const validDocs = () => {
+      const missing = [...form.querySelectorAll(".doc-item[data-required]")].filter(li => !(docFiles[li.dataset.doc] || []).length);
+      missing.forEach(li => li.classList.add("is-invalid"));
+      return missing;
+    };
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const missing = validDocs();
+      if (!validBlock(form)) return;
+      if (missing.length) { missing[0].querySelector("input").focus(); missing[0].scrollIntoView({behavior: "smooth", block: "center"}); return; }
+      if (!complete.hidden) saveExtra();
+      const num = `${p.org}-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 90000) + 10000)}`;
+      document.getElementById("done-text").innerHTML = `Sua inscrição em <strong>${esc(p.title)}</strong> (${esc(form.cargo.value)}) foi registrada com o número <strong>${num}</strong>. ` +
+        (hasFee ? "Gere o boleto no Portal do Candidato e pague até a data limite do edital. A inscrição só vale depois do pagamento confirmado."
+                : "Este processo não tem taxa: a inscrição já está valendo.") + " Enviamos a confirmação para o seu e-mail.";
+      form.hidden = true;
+      const done = document.getElementById("insc-done"); done.hidden = false; done.focus(); done.scrollIntoView({behavior: "smooth", block: "start"});
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-toast]"); if (t) { e.preventDefault(); showToast(t.dataset.toast); }
+    const ed = e.target.closest("[data-edital]"); if (ed) { e.preventDefault(); showToast(`Aqui abre o PDF: ${edital}.`); }
+  });
+
+  // Tamanho do texto e tema: iguais aos da home (a escolha de tema é compartilhada)
+  let scale = 0;
+  document.querySelectorAll("[data-font]").forEach(b => b.addEventListener("click", () => {
+    const v = Number(b.dataset.font);
+    scale = v === 0 ? 0 : Math.max(-1, Math.min(3, scale + v));
+    document.documentElement.style.zoom = 1 + scale * 0.08;
+  }));
+  const themeBtn = document.getElementById("theme-toggle");
+  const setTheme = mode => {
+    document.body.dataset.theme = mode;
+    const dark = mode === "dark";
+    themeBtn.setAttribute("aria-pressed", dark);
+    themeBtn.setAttribute("aria-label", dark ? "Usar tema claro" : "Usar tema escuro");
+    themeBtn.title = themeBtn.getAttribute("aria-label");
+    themeBtn.querySelector(".theme-toggle__label").textContent = dark ? "Claro" : "Escuro";
+    try { localStorage.setItem("copec-theme", mode); } catch (e) {}
+  };
+  let saved = "light";
+  try { saved = localStorage.getItem("copec-theme") || "light"; } catch (e) {}
+  setTheme(saved);
+  themeBtn.addEventListener("click", () => setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+  document.querySelector(".menu-toggle").addEventListener("click", () => showToast("No celular, o menu abre como painel lateral."));
+}
+</script>
+</body>
+</html>

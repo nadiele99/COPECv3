@@ -1,0 +1,14 @@
+<!-- @dsCard group="Formulários" height=560 subtitle="Inscrição: bloco numerado, resumo do cadastro, pergunta Sim/Não e aviso" -->
+<div style="padding:16px;font-family:var(--font-sans);background:var(--background);color:var(--foreground);display:grid;gap:16px">
+  <section class="box">
+    <div class="box__head"><h2 class="box__title"><span class="block-num">1</span>Dados pessoais</h2><a class="btn btn--ghost btn--sm" href="#">Editar no cadastro</a></div>
+    <dl class="data-list"><div><dt>Nome completo</dt><dd>Maria da Silva Souza</dd></div><div><dt>CPF</dt><dd>***.456.789-**</dd></div><div><dt>RG</dt><dd>1234567 · SSP/AM</dd></div></dl>
+  </section>
+  <section class="box">
+    <h2 class="box__title"><span class="block-num">3</span>Dados da inscrição</h2>
+    <div class="notice"><h3>Antes de continuar</h3><ul><li>Leia com atenção o <a href="#">edital de abertura</a>.</li><li>Pagamento com valor diferente do boleto cancela a inscrição.</li></ul></div>
+    <fieldset class="choice"><legend>Deseja concorrer às vagas reservadas a pessoas com deficiência?</legend>
+      <div class="choice__opts"><label class="choice__opt"><input type="radio" name="pv"><span>Não</span></label><label class="choice__opt"><input type="radio" name="pv" checked><span>Sim</span></label></div></fieldset>
+    <div class="reveal"><div class="form-grid"><div class="field"><label for="pv-t">Tipo de deficiência</label><select class="select" id="pv-t"><option>Visual</option></select></div><div class="field"><label for="pv-l">Laudo médico</label><input class="input input--file" id="pv-l" type="file"></div></div></div>
+  </section>
+</div>

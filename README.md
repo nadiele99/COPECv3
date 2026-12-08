@@ -1,0 +1,40 @@
+# Copec v3 — protótipo do novo site
+
+Protótipo navegável do novo front-end da Copec (Comissão Permanente de Concursos · CETAM), feito em HTML e CSS puros com tokens, seguindo o Copec Design System.
+
+## Como ver
+
+Abra `prototipo/index.html` no navegador. Não precisa de servidor nem de instalação.
+
+Páginas:
+
+| Página | Arquivo |
+| --- | --- |
+| Início (inscrições abertas, login, acompanhe) | `prototipo/index.html` |
+| Página do processo (fases, cronograma, inscrição) | `prototipo/processo.html#<id>` |
+| Acompanhe os processos (em andamento, fechados, antigos) | `prototipo/processos.html` |
+| Criar minha conta | `prototipo/criar-conta.html` |
+| Formulário de inscrição (com anexos) | `prototipo/inscricao.html#<id>` |
+
+No protótipo, qualquer CPF e senha entram na conta de exemplo (a sessão fica no `localStorage`).
+
+## Estrutura
+
+```
+prototipo/       páginas prontas (CSS do Design System já colado em cada uma)
+design-system/   tokens.css e components.css (fonte única de estilo) + documentação dos componentes
+fonte/           modelos das páginas internas (*.tpl.html) e os scripts compartilhados
+build.py         monta prototipo/ a partir de design-system/ e fonte/
+```
+
+## Como alterar
+
+1. Estilo: edite `design-system/tokens.css` ou `design-system/components.css`.
+2. Páginas internas: edite o modelo em `fonte/`. A home é editada direto em `prototipo/index.html`.
+3. Rode `python3 build.py` para atualizar todas as páginas.
+
+## Regras de negócio
+
+- Os status de um concurso ou processo seletivo são quatro: **Aberto**, **Em andamento**, **Fechado** e **Antigo**.
+- A home tem como foco as inscrições abertas. "Acompanhe os processos" é um atalho para `processos.html`.
+- A inscrição só aparece quando o processo está aberto.

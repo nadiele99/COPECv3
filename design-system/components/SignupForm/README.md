@@ -1,0 +1,10 @@
+Cadastro "Criar minha conta" (`criar-conta.html`): formulário em 3 passos, aberto pelos botões Criar minha conta da home.
+
+- **Passos** (`.form-steps`): Seus dados → Endereço e contato → Senha e termos. Barra de 3 segmentos com "Passo N de 3"; o atual em `primary`, os feitos em azul claro. Cada passo é um `.box` com título, uma linha de apoio e `.form-actions` (Voltar em `outline` à esquerda, Continuar em `default` à direita; no celular empilham, Continuar em cima).
+- **Passo 1, Seus dados:** CPF (máscara e dígitos verificadores), data de nascimento (dd/mm/aaaa), nome completo, nome social (opcional), sexo, gênero (com "Prefiro não informar"), estado civil, país onde nasceu (Brasil já marcado) e escolaridade (a mais alta concluída).
+- **Passo 2, Endereço e contato:** CEP (no sistema preenche rua, bairro e cidade), rua, número (ou S/N), complemento (opcional), bairro, cidade, estado (AM já marcado), telefone principal (com DDD, de preferência WhatsApp), e-mail e repetir e-mail.
+- **Passo 3, Senha e termos:** senha com botão Mostrar (`.input-group`) e regras que viram check verde ao digitar (`.pw-rules`: 8+ caracteres, 1 número, 1 letra, diferente do CPF e da data de nascimento); repetir senha; dois aceites obrigatórios (`.check`): Termo de uso e privacidade dos dados (LGPD) e Termo de ciência. Os termos abrem em `.dialog--wide` com texto rolando dentro.
+- **Reaproveitamento:** aviso `.form-note` no fim: os dados ficam na conta e vêm preenchidos nas próximas inscrições; em cada processo a pessoa só anexa os documentos do edital.
+- **Validação:** o erro aparece quando a pessoa sai do campo ou tenta continuar, e some assim que é corrigido. Ao continuar com erro, o foco vai para o primeiro campo errado. A mensagem diz como corrigir; enquanto há erro, a ajuda do campo dá lugar à mensagem.
+- **Fim:** tela "Conta criada" (`.signup-done`) com o e-mail usado e o botão Ir para o Portal do Candidato. Confirmação por e-mail antes do primeiro acesso.
+- Opcionais levam "(opcional)" no rótulo; o resto é obrigatório, sem asterisco.

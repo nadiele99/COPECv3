@@ -1,0 +1,43 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T14:46:23Z"
+ },
+ "title": "Copec Design System",
+ "namespace": "Copec",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "copec-logo-rodape.png"
+   ],
+   "files": {
+    "copec-logo-rodape.png": {
+     "name": "copec-logo-rodape.png",
+     "blob": "b9b80e9ffd0cc22d9935c903ec644bb2",
+     "size": 6196,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Nadiele",
+  "at": "2026-12-08T17:45:00Z",
+  "via": "thread do projeto",
+  "note": "anexos ganham miniatura, botão Ver e janela de pré-visualização (dialog--preview)"
+ }
+}

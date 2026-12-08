@@ -1,0 +1,19 @@
+<!-- @dsCard group="Processos" height=640 subtitle="Painel do processo em abas (Resumo, Andamento, Cronograma, Arquivos), com Inscreva-se fixo no fim. Abaixo de 1000px vira tela cheia" -->
+<div style="padding:16px;font-family:var(--font-sans);background:var(--background);color:var(--foreground)">
+  <aside class="proc-panel" style="position:relative;top:0;max-height:600px;max-width:440px">
+    <div class="proc-panel__head"><span class="org__logo">PMM</span><h3 class="proc-panel__title">Processo Seletivo Simplificado nº 001/2026 · SEMEDE</h3><p class="org__name" style="margin-top:6px">Prefeitura Municipal de Manaquiri · SEMEDE</p><span class="badge badge--closing">Termina em 4 dias</span></div>
+    <div class="tabs tabs--fit" role="tablist"><button role="tab" aria-selected="false">Resumo</button><button role="tab" aria-selected="true">Andamento</button><button role="tab" aria-selected="false">Cronograma</button><button role="tab" aria-selected="false">Arquivos<span class="tabs__count">6</span></button></div>
+    <div class="proc-panel__body">
+      <p class="proc-panel__hint">Do mais recente para o mais antigo.</p>
+      <ul class="events">
+        <li class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span class="event__text"><time>03/12/2026</time><span>Retificação nº 02 do edital publicada</span></span><a class="btn btn--outline btn--sm" href="#">Acessar</a></li>
+        <li class="event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="event__text"><time>24/11/2026</time><span>Link de inscrição</span></span><a class="btn btn--outline btn--sm" href="#">Acessar</a></li>
+        <li class="event is-closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="event__text"><time>24/11/2026</time><span>Solicitação de isenção da taxa</span></span><span class="badge badge--done">Período encerrado</span></li>
+      </ul>
+      <p class="proc-panel__hint">Aba Arquivos:</p>
+      <ul class="files"><li><a href="#"><span class="file__text"><time>03/12/2026</time><span>Retificação nº 02 · Edital</span></span><span class="file__action">Baixar PDF</span></a></li><li><a href="#"><span class="file__text"><time>20/11/2026</time><span>Edital de abertura · SEMEDE</span></span><span class="file__action">Baixar PDF</span></a></li></ul>
+      <button class="btn btn--ghost btn--block">Ver todos os arquivos (6)</button>
+    </div>
+    <div class="proc-panel__foot"><button class="btn btn--default btn--lg btn--block">Inscreva-se</button><p>Faltam 4 dias para o fim das inscrições · <a href="#">Página completa do processo</a></p></div>
+  </aside>
+</div>

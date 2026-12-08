@@ -1,0 +1,24 @@
+# Monta as páginas de prototipo/ com o CSS do Design System colado.
+# Fonte única de estilo: design-system/tokens.css + design-system/components.css.
+# Uso: python3 build.py
+from pathlib import Path
+import shutil
+
+raiz = Path(__file__).resolve().parent
+ds_dir, fonte, saida = raiz / "design-system", raiz / "fonte", raiz / "prototipo"
+ds = (ds_dir / "tokens.css").read_text().rstrip("\n") + "\n\n" + (ds_dir / "components.css").read_text().rstrip("\n")
+
+# A home é editada direto em prototipo/index.html: só troca o bloco do Design System
+home = saida / "index.html"
+x = home.read_text()
+a, e = x.index("/* Copec — tokens."), x.index("\n/* Botão de tema: claro é o padrão */")
+home.write_text(x[:a] + ds + "\n" + x[e:])
+
+# As outras páginas vêm dos modelos em fonte/, com o marcador /*@@DS@@*/ no <style>
+for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("processos", "processos"), ("inscricao", "inscricao")]:
+    t = (fonte / f"{modelo}.tpl.html").read_text().replace("/*@@DS@@*/", ds)
+    (saida / f"{pagina}.html").write_text(t)
+
+for js in ["processos.js", "sessao.js"]:
+    shutil.copy(fonte / js, saida / js)
+print("ok")

@@ -1,0 +1,6 @@
+<!-- @dsCard group="Formulários" height=300 subtitle="Label + input + ajuda; estados repouso, foco e erro" -->
+<div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;font-family:var(--font-sans);background:var(--background);color:var(--foreground)">
+  <div class="field"><label for="a">CPF</label><input class="input" id="a" placeholder="000.000.000-00"><span class="field__hint">Digite só os números, os pontos entram sozinhos.</span></div>
+  <div class="field"><label for="b">E-mail</label><input class="input" id="b" value="maria.silva@email.com" style="border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)"><span class="field__hint">Foco: borda e anel em ring.</span></div>
+  <div class="field is-invalid"><label for="c">CPF</label><input class="input" id="c" value="123.456.78"><span class="field__error">Confira o CPF: ele precisa ter 11 números.</span></div>
+</div>
