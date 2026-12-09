@@ -36,8 +36,8 @@
  },
  "lastChange": {
   "by": "Nadiele",
-  "at": "2026-12-09T14:05:00Z",
+  "at": "2026-12-09T14:00:00Z",
   "via": "thread do projeto",
-  "note": "Minhas inscrições em tabela (my-table), ativas em destaque e encerradas discretas"
+  "note": "Paginação de 5 em 5 no Portal (componente Pagination, paginacao.js)"
  }
 }

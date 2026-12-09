@@ -148,12 +148,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           </div>
           <a class="btn btn--outline" href="#abertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Fazer nova inscrição</a>
         </div>
-        <div class="table-wrap">
-          <table class="my-table">
-            <thead><tr><th scope="col">Processo</th><th scope="col">Cargo ou curso</th><th scope="col">Inscrição</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
-            <tbody id="my-list"></tbody>
-          </table>
-        </div>
+        <ul class="my-list" id="my-list"></ul>
         <nav class="pagination" id="my-pager" aria-label="Páginas da lista" hidden></nav>
       </section>
 
@@ -383,22 +378,21 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     // 2. Minhas inscrições
     // Ativas (aberto, em andamento) primeiro e em destaque; fechadas e antigas embaixo, discretas
     const CLOSED = ["fechado", "antigo"];
-    // Uma linha por inscrição; a linha inteira abre o detalhe (o link fica no título, para teclado e leitor de tela)
-    const myRow = x => {
+    const myCard = x => {
       const p = procOf(x.proc); if (!p) return "";
-      const closed = CLOSED.includes(p.phase);
       const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay];
-      return `<tr class="my-row${closed ? " my-row--closed" : ""}" data-href="#inscricao/${esc(x.num)}">
-          <td data-label="Processo"><a class="my-row__title" href="#inscricao/${esc(x.num)}">${esc(p.title)}</a><span class="my-row__org">${esc(p.orgName)}</span></td>
-          <td data-label="Cargo ou curso">${esc(x.cargo)}</td>
-          <td data-label="Inscrição"><div><span class="my-row__num">${esc(x.num)}</span><span class="my-row__date">Feita em ${fmt(x.date)}</span></div></td>
-          <td data-label="Situação"><div class="my-row__badges"><span class="badge badge--${pc}">${pl}</span>${closed ? "" : `<span class="badge badge--${yc}">${yl}</span>`}</div></td>
-          <td class="my-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></td>
-        </tr>`;
+      return `<li class="my-card${CLOSED.includes(p.phase) ? " my-card--closed" : ""}">
+          <a class="my-card__main" href="#inscricao/${esc(x.num)}">
+            <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
+            <span class="my-card__body">
+              <span class="org__name">${esc(p.orgName)}</span>
+              <strong class="my-card__title">${esc(p.title)}</strong>
+              <span class="my-card__meta"><span>${esc(x.cargo)}</span><span>Inscrição ${esc(x.num)}</span><span>Feita em ${fmt(x.date)}</span></span>
+            </span>
+            <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span>${CLOSED.includes(p.phase) ? "" : `<span class="badge badge--${yc}">${yl}</span>`}</span>
+          </a>
+        </li>`;
     };
-    document.getElementById("my-list").addEventListener("click", e => {
-      const tr = e.target.closest("tr[data-href]"); if (tr && !e.target.closest("a")) location.hash = tr.dataset.href.slice(1);
-    });
     const PAGE = 5;
     let myPage = 1;
     const renderMine = () => {
@@ -407,14 +401,14 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       const ordered = [...list.filter(x => !isClosed(x)), ...list.filter(isClosed)];
       const pager = document.getElementById("my-pager");
       if (!ordered.length) {
-        document.getElementById("my-list").innerHTML = `<tr><td colspan="5" class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></td></tr>`;
+        document.getElementById("my-list").innerHTML = `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`;
         window.CopecPager.render(pager, {page: 1, total: 0, size: PAGE}); return;
       }
       myPage = Math.min(Math.max(1, myPage), Math.ceil(ordered.length / PAGE));
       const page = ordered.slice((myPage - 1) * PAGE, myPage * PAGE);
       // O rótulo "Encerradas" entra antes da primeira encerrada que aparece na página
       const firstClosed = page.findIndex(isClosed);
-      document.getElementById("my-list").innerHTML = page.map((x, i) => (i === firstClosed ? `<tr class="my-table__group"><th colspan="5" scope="rowgroup">Encerradas</th></tr>` : "") + myRow(x)).join("");
+      document.getElementById("my-list").innerHTML = page.map((x, i) => (i === firstClosed ? `<li class="my-list__group">Encerradas</li>` : "") + myCard(x)).join("");
       window.CopecPager.render(pager, {page: myPage, total: ordered.length, size: PAGE,
         onChange: n => { myPage = n; renderMine(); document.getElementById("v-insc").scrollIntoView({behavior: "smooth", block: "start"}); }});
     };
