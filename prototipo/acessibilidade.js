@@ -1,5 +1,6 @@
-/* Recursos da barra de acessibilidade, iguais em todas as páginas (eMAG 3.1):
+/* Recursos de acessibilidade, iguais em todas as páginas (eMAG 3.1):
    - atalhos de salto (accesskey 1 a 4): leva o foco ao destino, não só rola a tela;
+   - aba lateral (.a11y-dock): abre ao passar o mouse, ao clicar/tocar e pelo teclado;
    - tamanho do texto (A− A A+): zoom na raiz, guardado entre páginas;
    - alto contraste: data-contrast="high" no <html>, guardado entre páginas
      (os tokens do modo ficam em tokens.css);
@@ -47,9 +48,49 @@
     el.scrollIntoView({ block: "start" });
     return true;
   };
-  document.querySelectorAll(".a11y-bar__skip a[href^='#']").forEach(a => a.addEventListener("click", e => {
+  document.querySelectorAll(".skip-links a[href^='#']").forEach(a => a.addEventListener("click", e => {
     if (focusTarget(a.getAttribute("href").slice(1))) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); }
   }));
+  /* Aba lateral. Passar o mouse abre (só onde há mouse); clicar ou tocar abre e fixa;
+     Esc, o X ou clicar fora fecham. Enquanto o foco está dentro do painel, ele não fecha sozinho. */
+  const dock = document.querySelector("[data-a11y-dock]");
+  if (dock) {
+    const toggle = dock.querySelector(".a11y-dock__toggle"), panel = dock.querySelector(".a11y-dock__panel");
+    let pinned = false, timer;
+    const setOpen = (open, pin = pinned) => {
+      clearTimeout(timer);
+      pinned = open && pin;
+      panel.hidden = !open;
+      dock.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open);
+    };
+    const isOpen = () => !panel.hidden;
+    toggle.addEventListener("click", () => {
+      if (isOpen() && pinned) setOpen(false);
+      else { setOpen(true, true); panel.querySelector(".a11y-dock__group button:not([hidden])").focus({ preventScroll: true }); }
+    });
+    dock.querySelector("[data-dock-close]").addEventListener("click", () => { setOpen(false); toggle.focus(); });
+    const hover = matchMedia("(hover: hover) and (pointer: fine)");
+    dock.addEventListener("mouseenter", () => { if (!hover.matches || isOpen()) return clearTimeout(timer); timer = setTimeout(() => setOpen(true, false), 120); });
+    dock.addEventListener("mouseleave", () => {
+      if (!hover.matches || pinned) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (!dock.contains(document.activeElement)) setOpen(false); }, 350);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); } });
+    document.addEventListener("pointerdown", e => { if (isOpen() && !dock.contains(e.target)) setOpen(false); });
+    dock.addEventListener("focusout", e => { if (isOpen() && !pinned && !dock.contains(e.relatedTarget)) setOpen(false); });
+
+    /* "Traduzir para Libras" abre o VLibras, quando o widget do governo carregou */
+    const libras = dock.querySelector("[data-libras]");
+    const vwBtn = () => document.querySelector("[vw-access-button]");
+    if (libras) {
+      const check = () => { if (window.VLibras && vwBtn()) libras.hidden = false; };
+      window.addEventListener("load", check); check();
+      libras.addEventListener("click", () => { setOpen(false); vwBtn().click(); });
+    }
+  }
+
   /* Erros de formulário: cada página só marca .is-invalid no campo (.field, .choice, .check).
      Aqui a mensagem de erro entra no aria-describedby do campo enquanto ele está inválido,
      para o leitor de tela ler o erro junto com o rótulo (a dica, quando há, já vem no HTML). */

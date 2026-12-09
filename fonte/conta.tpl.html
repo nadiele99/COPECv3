@@ -22,29 +22,53 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </head>
 <body data-theme="light">
 
-<!-- Barra de acessibilidade (padrão eMAG): atalhos de salto à esquerda; texto, leitor de voz,
-     alto contraste e a página de Acessibilidade à direita. Comportamento em acessibilidade.js -->
-<div class="a11y-bar" role="region" aria-label="Barra de acessibilidade">
-  <div class="container">
-    <nav class="a11y-bar__skip" aria-label="Atalhos de teclado">
-      <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
-      <a href="#menu" accesskey="2" aria-keyshortcuts="Alt+2"><span class="sr-only">Ir para o </span>Menu <kbd aria-hidden="true">2</kbd></a>
-      <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
-    </nav>
-    <div class="a11y-bar__tools">
-      <span class="a11y-bar__label">Tamanho do texto</span>
-      <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
-      <button type="button" data-font="0" aria-label="Texto normal">A</button>
-      <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
-      <!-- Leitor de voz (leitor.js): só aparece se o navegador tiver voz -->
-      <span class="a11y-bar__reader" data-reader-tools hidden>
-        <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
-        <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
-      </span>
-      <button type="button" class="a11y-bar__contrast" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
-      <a class="a11y-bar__link" href="acessibilidade.html">Acessibilidade</a>
+<!-- Acessibilidade (eMAG): atalhos de salto (primeiro item do Tab, aparecem ao receber foco)
+     e a aba lateral com os recursos. Comportamento em acessibilidade.js; leitor de voz em leitor.js -->
+<nav class="skip-links" aria-label="Atalhos de teclado">
+  <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
+  <a href="#menu" accesskey="2" aria-keyshortcuts="Alt+2"><span class="sr-only">Ir para o </span>Menu <kbd aria-hidden="true">2</kbd></a>
+  <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
+</nav>
+<div class="a11y-dock" data-a11y-dock>
+  <button type="button" class="a11y-dock__toggle" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1"/><path d="M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></svg><span>Acessi&shy;bilidade</span></button>
+  <section class="a11y-dock__panel" id="a11y-panel" aria-labelledby="a11y-panel-title" hidden>
+    <div class="a11y-dock__head">
+      <h2 class="a11y-dock__title" id="a11y-panel-title">Acessibilidade</h2>
+      <button type="button" class="a11y-dock__close" data-dock-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-  </div>
+    <div class="a11y-dock__group" role="group" aria-labelledby="dock-font">
+      <span class="a11y-dock__label" id="dock-font">Tamanho do texto</span>
+      <div class="a11y-dock__row">
+        <button type="button" class="a11y-dock__btn" data-font="-1" aria-label="Diminuir texto">A−</button>
+        <button type="button" class="a11y-dock__btn" data-font="0" aria-label="Texto normal">A</button>
+        <button type="button" class="a11y-dock__btn" data-font="1" aria-label="Aumentar texto">A+</button>
+      </div>
+    </div>
+    <!-- Leitor de voz (leitor.js): o grupo só aparece se o navegador tiver voz -->
+    <div class="a11y-dock__group" role="group" aria-labelledby="dock-listen" data-reader-tools hidden>
+      <span class="a11y-dock__label" id="dock-listen">Ouvir</span>
+      <div class="a11y-dock__stack">
+          <button type="button" class="a11y-dock__btn a11y-dock__btn--listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
+          <button type="button" class="a11y-dock__btn a11y-dock__btn--listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </div>
+    </div>
+    <div class="a11y-dock__group" role="group" aria-labelledby="dock-view">
+      <span class="a11y-dock__label" id="dock-view">Cores e Libras</span>
+      <div class="a11y-dock__stack">
+        <button type="button" class="a11y-dock__btn" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+        <button type="button" class="a11y-dock__btn" data-libras hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M16 11V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.3 14a1.5 1.5 0 0 1 2.4-1.8L7 14"/></svg><span>Traduzir para Libras</span></button>
+      </div>
+    </div>
+    <div class="a11y-dock__group">
+      <span class="a11y-dock__label a11y-dock__keys-label" id="dock-keys">Atalhos de teclado (Alt + número)</span>
+      <dl class="a11y-dock__keys" aria-labelledby="dock-keys">
+          <div><dt><kbd>1</kbd></dt><dd>Conteúdo</dd></div>
+          <div><dt><kbd>2</kbd></dt><dd>Menu</dd></div>
+          <div><dt><kbd>4</kbd></dt><dd>Rodapé</dd></div>
+      </dl>
+      <a class="a11y-dock__more" href="acessibilidade.html">Todos os recursos de acessibilidade</a>
+    </div>
+  </section>
 </div>
 
 <header class="site-header">
