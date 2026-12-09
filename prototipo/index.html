@@ -785,30 +785,6 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
 .site-footer--compact .site-footer__bottom{border-top:0}
 .user-menu__avatar--photo{object-fit:cover;padding:0}
 
-/* Minhas inscrições: um card por inscrição, com situação do processo e do pagamento */
-.my-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.my-card{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);color:var(--card-foreground);overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.my-card:hover{border-color:color-mix(in srgb,var(--primary) 35%,var(--border));box-shadow:var(--shadow-md)}
-.my-card__main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;color:inherit;text-decoration:none}
-.my-card__body{display:grid;gap:4px;min-width:0}
-.my-card__title{font-size:17px;line-height:1.3;font-weight:600}
-.my-card__meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted-foreground)}
-.my-card__side{display:grid;gap:6px;justify-items:end}
-/* Mesmo formato enxuto para todas. Ativa: fundo card, borda e barra primary à esquerda, logo colorido.
-   Encerrada (fechado, antigo): fundo muted, sem borda, logo em cinza e título apagado */
-.my-card .my-card__main{padding:14px 18px;gap:14px}
-.my-card .org__logo{width:44px;height:44px;font-size:12px}
-.my-card__title{font-size:16px;font-weight:600}
-.my-card__meta{font-size:13px}
-.my-card__side{display:grid;justify-items:end;gap:6px}
-.my-card:not(.my-card--closed){box-shadow:inset 4px 0 0 var(--primary)}
-.my-card:not(.my-card--closed):hover{box-shadow:inset 4px 0 0 var(--primary),var(--shadow-md)}
-.my-card--closed{background:var(--muted);border-color:transparent}
-.my-card--closed:hover{box-shadow:none;border-color:var(--border)}
-.my-card--closed .org__logo{filter:grayscale(1);opacity:.7}
-.my-card--closed .my-card__title{font-weight:500;color:var(--muted-foreground)}
-.my-card--closed .org__name,.my-card--closed .my-card__meta{opacity:.85}
-.my-list__group{margin-top:16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
 .portal-view__head--action{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
 .portal-view__kicker{font-size:13px;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 .insc-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px}
@@ -856,8 +832,6 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
   .portal-nav.is-open .portal-nav__toggle>svg{transform:rotate(180deg)}
   .portal-nav__user,.portal-nav__list{display:none}
   .portal-nav.is-open .portal-nav__list{display:grid;position:absolute;left:0;right:0;top:calc(100% + 6px);padding:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
-  .my-card__main,.insc-head{grid-template-columns:auto minmax(0,1fr)}
-  .my-card__side,.insc-head__badges{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
 }
 
 /* Inscrições abertas em modo gaveta (Portal): lista em largura total; o painel abre pela direita */
@@ -890,6 +864,49 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
   .pagination{justify-content:center}
   .pagination__btn span{display:none}
   .pagination__info{width:100%;text-align:center}
+}
+
+/* Minhas inscrições em tabela (.my-table). Ativas: fundo card e barra primary na primeira célula.
+   Encerradas: linha em muted, logo cinza e texto apagado, sob a linha de grupo "Encerradas".
+   No celular cada linha vira um bloco empilhado, com o rótulo da coluna antes do valor. */
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow-x:auto}
+.my-table{width:100%;border-collapse:collapse;font-size:14px}
+.my-table thead th{padding:12px 12px;text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);background:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+.my-table td{padding:14px 12px;vertical-align:middle;border-bottom:1px solid var(--border)}
+.my-table tbody tr:last-child td{border-bottom:0}
+.my-row{cursor:pointer;transition:background .15s}
+.my-row:hover{background:var(--accent)}
+.my-row:not(.my-row--closed) td:first-child{box-shadow:inset 4px 0 0 var(--primary)}
+.my-row__title{display:block;font-weight:600;color:var(--foreground);text-decoration:none;line-height:1.3}
+.my-row__title:hover{text-decoration:underline}
+.my-row__org,.my-row__date{display:block;font-size:13px;color:var(--muted-foreground);margin-top:2px}
+.my-row__num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.my-row .badge{white-space:nowrap}
+.my-row__badges{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.my-row__go{width:32px;color:var(--muted-foreground)}
+.my-row__go svg{width:18px;height:18px;display:block}
+.my-row--closed{background:var(--muted)}
+.my-row--closed:hover{background:color-mix(in srgb,var(--muted) 70%,var(--border))}
+.my-row--closed .my-row__title{font-weight:500;color:var(--muted-foreground)}
+.my-row--closed td{color:var(--muted-foreground)}
+.my-table__group th{padding:16px 16px 8px;text-align:left;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground);background:var(--card);border-bottom:1px solid var(--border)}
+.my-table .empty{text-align:center;padding:32px 16px}
+@media (max-width:900px){
+  .table-wrap{background:transparent;border:0;border-radius:0;overflow:visible}
+  .my-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .my-table,.my-table tbody,.my-table tr,.my-table td,.my-table th{display:block}
+  .my-row{position:relative;margin-bottom:10px;padding:14px 16px 14px 20px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);box-shadow:inset 4px 0 0 var(--primary)}
+  .my-row--closed{background:var(--muted);border-color:transparent;box-shadow:none}
+  .my-row:not(.my-row--closed) td:first-child{box-shadow:none}
+  .my-table td{padding:0;border:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+  .my-table td::before{content:attr(data-label);font-size:12px;color:var(--muted-foreground)}
+  .my-table td:first-child{display:block;margin-top:0;padding-right:20px}
+  .my-table td:first-child::before{content:none}
+
+  .my-row__badges{flex-direction:row;flex-wrap:wrap}
+  .my-row__go{position:absolute;top:16px;right:12px;width:auto;margin:0!important;display:block!important}
+  .my-row__go::before{content:none!important}
+  .my-table__group th{background:transparent;border:0;padding:8px 0}
 }
 
 /* Botão de tema: claro é o padrão */
