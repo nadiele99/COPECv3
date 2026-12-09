@@ -4,7 +4,9 @@ Protótipo navegável do novo front-end da Copec (Comissão Permanente de Concur
 
 ## Como ver
 
-Abra `prototipo/index.html` no navegador. Não precisa de servidor nem de instalação.
+Online: https://copecv3prototype.vercel.app (a Vercel publica em produção cada envio ao branch `portal-do-candidato`; a raiz leva a `prototipo/index.html`).
+
+Local: abra `prototipo/index.html` no navegador. Não precisa de servidor nem de instalação.
 
 Páginas:
 
@@ -16,6 +18,8 @@ Páginas:
 | Criar minha conta | `prototipo/criar-conta.html` |
 | Formulário de inscrição (com anexos) | `prototipo/inscricao.html#<id>` |
 | Portal do Candidato (menu lateral, minhas inscrições, dados cadastrais com foto) | `prototipo/portal.html` |
+| Sobre a Copec | `prototipo/sobre.html` |
+| Área administrativa (login; atalho no rodapé só no protótipo) | `prototipo/admin.html` |
 
 No protótipo, qualquer CPF e senha entram na conta de exemplo e levam ao Portal do Candidato (a sessão, a foto, o cadastro e as inscrições ficam no `localStorage`).
 
