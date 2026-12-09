@@ -30,6 +30,11 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
       <button type="button" data-font="0" aria-label="Texto normal">A</button>
       <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
+      <!-- Leitor de voz (leitor.js): só aparece se o navegador tiver voz -->
+      <span class="a11y-bar__reader" data-reader-tools hidden>
+        <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
+        <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </span>
     </div>
   </div>
 </div>
@@ -486,5 +491,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   document.querySelector(".menu-toggle").addEventListener("click", () => showToast("No celular, o menu abre como painel lateral."));
 }
 </script>
+<script src="leitor.js"></script>
 </body>
 </html>

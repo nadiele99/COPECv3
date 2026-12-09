@@ -41,7 +41,7 @@
   // Avatar: a foto do candidato, quando tiver; senão as iniciais. Usado no topo e no menu do portal
   const avatar = (user, cls = "user-menu__avatar") => {
     const ph = photo();
-    return ph ? `<img class="${cls} ${cls}--photo" src="${ph}" alt="">` : `<span class="${cls}" aria-hidden="true">${esc(initials(user.name))}</span>`;
+    return ph ? `<img class="${cls} ${cls}--photo" src="${ph}" alt="Sua foto">` : `<span class="${cls}" aria-hidden="true">${esc(initials(user.name))}</span>`;
   };
 
   const render = () => {

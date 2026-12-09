@@ -157,6 +157,15 @@ img{max-width:100%}
 .a11y-bar .container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;min-height:36px}
 .a11y-bar__tools{display:flex;gap:4px;align-items:center}
 .a11y-bar__tools button{min-width:32px;height:28px;border:1px solid var(--input);background:var(--card);color:var(--foreground);border-radius:6px;font:600 13px var(--font-sans);cursor:pointer}
+.a11y-bar__tools{flex-wrap:wrap}
+.a11y-bar__tools button:hover{background:var(--accent)}
+/* Leitor de voz na barra: mesmo controle dos botões A−/A+, com ícone e texto; destaque em primary-soft para ser achado */
+.a11y-bar__reader{display:flex;gap:4px;align-items:center;padding-left:var(--space-2);margin-left:var(--space-1);border-left:1px solid var(--input)}
+.a11y-bar__tools .a11y-bar__listen{display:inline-flex;align-items:center;gap:6px;padding:0 10px;background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,var(--input));color:var(--primary)}
+.a11y-bar__tools .a11y-bar__listen:hover{background:color-mix(in srgb,var(--primary-soft) 70%,var(--primary))}
+.a11y-bar__tools .a11y-bar__listen[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.a11y-bar__listen svg{width:16px;height:16px;flex:none}
+@media (max-width:600px){.a11y-bar__reader{border-left:0;margin-left:0;padding-left:0}}
 
 .site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 /* Três colunas: marca | menu centralizado na página | ações à direita */
@@ -985,6 +994,33 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 /* Alterar senha: formulário estreito (560px), alinhado à esquerda como o título; campos empilhados */
 .portal .senha-form{max-width:560px;margin:0}
 .senha-form>.pw-rules{margin-top:8px}
+
+/* ==========================================================================
+   Reader (leitor de voz): painel flutuante, trecho em leitura e botão "Ouvir trecho".
+   Script em leitor.js; usa a voz do próprio navegador (Web Speech API, pt-BR).
+   ========================================================================== */
+.reader{position:fixed;left:50%;bottom:var(--space-4);translate:-50% 0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-2) var(--space-4);width:max-content;max-width:calc(100vw - 2 * var(--space-4));padding:var(--space-3) var(--space-4);background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
+.reader__status{display:flex;align-items:center;gap:var(--space-2);font-weight:600;font-size:15px}
+.reader__controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-2)}
+.reader__speed{display:inline-flex;align-items:center;gap:var(--space-2);font-size:14px;color:var(--muted-foreground)}
+.reader__speed select{min-height:36px;padding:0 var(--space-2);border:1px solid var(--input);border-radius:var(--radius-sm);background:var(--card);color:var(--foreground);font:500 14px var(--font-sans)}
+/* Ondinha de áudio: parada quando pausado ou só esperando o clique */
+.reader__wave{display:inline-flex;align-items:end;gap:2px;height:16px}
+.reader__wave i{width:3px;height:100%;border-radius:var(--radius-full);background:var(--primary);animation:reader-wave .9s ease-in-out infinite}
+.reader__wave i:nth-child(2){animation-delay:-.3s}
+.reader__wave i:nth-child(3){animation-delay:-.6s}
+.reader.is-paused .reader__wave i{animation:none;height:40%}
+@keyframes reader-wave{0%,100%{height:30%}50%{height:100%}}
+/* Trecho sendo lido */
+.is-reading{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--radius-sm)}
+/* Fundo só em texto: botão e imagem mantêm a própria cor */
+.is-reading:not(.btn,button,img,input){background:color-mix(in srgb,var(--brand) 16%,transparent)}
+/* Modo "Ouvir ao clicar": contorno no que vai ser lido */
+.is-reader-pick *{cursor:pointer}
+.is-reader-pick .is-reader-target{outline:2px dashed var(--ring);outline-offset:2px;border-radius:var(--radius-sm)}
+.reader-chip{position:fixed;z-index:61;box-shadow:var(--shadow-md)}
+@media (max-width:600px){.reader{bottom:var(--space-2);padding:var(--space-3)}.reader__controls .btn{padding:0 var(--space-3)}}
+@media (prefers-reduced-motion:reduce){.reader__wave i{animation:none;height:60%}}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -1003,6 +1039,11 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
       <button type="button" data-font="0" aria-label="Texto normal">A</button>
       <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
+      <!-- Leitor de voz (leitor.js): só aparece se o navegador tiver voz -->
+      <span class="a11y-bar__reader" data-reader-tools hidden>
+        <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
+        <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </span>
     </div>
   </div>
 </div>
@@ -1599,5 +1640,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   document.querySelector(".menu-toggle").addEventListener("click", () => showToast("No celular, o menu abre como painel lateral."));
 }
 </script>
+<script src="leitor.js"></script>
 </body>
 </html>

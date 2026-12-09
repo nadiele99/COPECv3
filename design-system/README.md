@@ -44,6 +44,8 @@ O público inclui pessoas com pouca experiência com internet. Cada tela respond
 
 **Marca d'água.** O cubo da logo (componente Watermark, mesma geometria de `copec-simbolo.svg`) aparece em baixa opacidade atrás do hero e do rodapé. Fotos reais de pessoas entram só como **faixa de fundo no fim da página** (`.photo-band`, hoje na seção "Como se inscrever"), sempre com véu na cor de fundo. No hero, a foto só entra **tingida no azul da marca** (`.hero__tint`: preto e branco + `brand-heading` em modo color, opacidade .2, metade direita, sumindo em direção ao texto), junto com uma marca d'água à esquerda. Uma foto por página, pessoas em situação de estudo ou atendimento, licença livre e crédito no comentário do código.
 
+**Leitor de voz.** Todas as páginas têm, na barra de acessibilidade, **Ouvir a página** e **Ouvir ao clicar** (componente Reader), com a voz pt-BR do próprio navegador. Por isso toda imagem com conteúdo tem `alt` descritivo em linguagem simples; `alt=""` só no que é decorativo de verdade.
+
 **Ícones.** Traço de 2px, 24×24, estilo Lucide (o mesmo do shadcn/ui), sempre com texto ao lado em ações.
 
 ## Como usar no código
