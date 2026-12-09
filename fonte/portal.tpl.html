@@ -70,12 +70,18 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   <div class="container portal" id="portal" hidden>
     <!-- Menu lateral: foto e nome em evidência, depois as áreas do portal -->
     <aside class="portal-nav" aria-label="Portal do Candidato">
+      <!-- No celular o menu fecha: este botão mostra foto, nome e a tela atual, e abre a lista -->
+      <button class="portal-nav__toggle" type="button" aria-expanded="false" aria-controls="portal-menu">
+        <span id="nav-photo-sm"></span>
+        <span class="portal-nav__toggle-text"><strong id="nav-name-sm"></strong><span id="nav-current"></span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <div class="portal-nav__user">
         <a class="portal-nav__photo" href="#dados" aria-label="Alterar foto nos dados cadastrais" id="nav-photo"></a>
         <strong class="portal-nav__name" id="nav-name"></strong>
         <span class="portal-nav__cpf" id="nav-cpf"></span>
       </div>
-      <nav class="portal-nav__list">
+      <nav class="portal-nav__list" id="portal-menu">
         <a href="#inscricoes" data-nav="inscricoes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Minhas inscrições<span class="portal-nav__count" id="nav-count"></span></a>
         <a href="#abertas" data-nav="abertas">
@@ -332,8 +338,18 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       document.getElementById("nav-name").textContent = u.name;
       document.getElementById("nav-cpf").textContent = `CPF ${u.cpf}`;
       document.getElementById("nav-count").textContent = S.enrollments().length;
+      document.getElementById("nav-photo-sm").innerHTML = S.avatar(u, "user-menu__avatar");
+      document.getElementById("nav-name-sm").textContent = u.name.split(" ")[0];
     };
     renderUser();
+
+    // Menu suspenso do celular: abre e fecha; fecha ao escolher uma opção, com Esc ou tocando fora
+    const navEl = document.querySelector(".portal-nav"), navBtn = navEl.querySelector(".portal-nav__toggle");
+    const setNav = open => { navEl.classList.toggle("is-open", open); navBtn.setAttribute("aria-expanded", open); };
+    navBtn.addEventListener("click", () => setNav(!navEl.classList.contains("is-open")));
+    navEl.querySelector(".portal-nav__list").addEventListener("click", e => { if (e.target.closest("a, button")) setNav(false); });
+    document.addEventListener("click", e => { if (!navEl.contains(e.target)) setNav(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && navEl.classList.contains("is-open")) { setNav(false); navBtn.focus(); } });
 
     // 1. Inscrições abertas: mesmo componente da home; se já está inscrito, o botão leva à inscrição
     const abertos = window.CopecAbertos.mount(document.getElementById("inscricoes-abertas"), {
@@ -534,6 +550,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       if (key === "inscricao") { if (cur !== arg || sub) tab = tabs[sub] ? sub : "resumo"; cur = decodeURIComponent(arg || ""); renderDetail(); }
       if (key === "dados") { fillDados(); renderPhoto(); }
       renderUser();
+      const names = {abertas:"Fazer nova inscrição", inscricoes:"Minhas inscrições", inscricao:"Minhas inscrições", dados:"Dados cadastrais", senha:"Alterar senha"};
+      document.getElementById("nav-current").textContent = names[key];
       document.title = `Copec · Portal do Candidato · ${{abertas:"Fazer nova inscrição", inscricoes:"Minhas inscrições", inscricao:"Inscrição", dados:"Dados cadastrais", senha:"Alterar senha"}[key]}`;
       window.scrollTo(0, 0);
     };
