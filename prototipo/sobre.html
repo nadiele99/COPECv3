@@ -206,7 +206,7 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 /* Aba lateral de acessibilidade: botão fixo na borda direita, acima do VLibras.
    Abre ao passar o mouse (computador), ao clicar ou tocar, e pelo teclado (Enter/Espaço).
    Clicar fixa o painel aberto; Esc ou o X fecham e devolvem o foco ao botão. */
-.a11y-dock{--dock-top:max(var(--space-16),calc(50vh - 150px));position:fixed;right:0;top:var(--dock-top);z-index:65;display:flex;align-items:flex-start;flex-direction:row-reverse}
+.a11y-dock{--dock-top:max(var(--space-16),calc(50vh - 250px));position:fixed;right:0;top:var(--dock-top);z-index:65;display:flex;align-items:flex-start;flex-direction:row-reverse}
 .a11y-dock__toggle{display:grid;place-items:center;gap:2px;width:52px;padding:var(--space-2) 0;border:0;border-radius:var(--radius-md) 0 0 var(--radius-md);background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-md);font:600 11px/1.1 var(--font-sans);cursor:pointer}
 .a11y-dock__toggle svg{width:28px;height:28px}
 .a11y-dock__toggle:hover,.a11y-dock.is-open .a11y-dock__toggle{background:color-mix(in srgb,var(--primary) 85%,var(--foreground))}
@@ -230,9 +230,10 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .a11y-dock__btn svg{width:18px;height:18px;flex:none}
 .a11y-dock__btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
 .a11y-dock__btn--listen{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,var(--input));color:var(--primary)}
-.a11y-dock__keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--space-3);margin:0;font-size:14px}
-.a11y-dock__keys div{display:flex;align-items:center;gap:var(--space-2)}
-.a11y-dock__keys dt{flex:none}
+/* Um atalho por linha: teclas numa coluna de largura fixa, para os nomes ficarem alinhados */
+.a11y-dock__keys{display:grid;gap:var(--space-2);margin:0;font-size:15px}
+.a11y-dock__keys div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:var(--space-3)}
+.a11y-dock__keys dt{white-space:nowrap}
 .a11y-dock__keys dd{margin:0}
 .a11y-dock__more{display:block;margin-top:var(--space-3);font-weight:600;color:var(--primary)}
 @media (max-width:600px){.a11y-dock{top:auto;bottom:calc(var(--space-16) + var(--space-12));align-items:flex-end}.a11y-dock__toggle{width:44px}.a11y-dock__toggle span{display:none}.a11y-dock__keys,.a11y-dock__keys-label{display:none}.a11y-dock__more{margin-top:0}.a11y-dock__panel{max-height:calc(100vh - var(--space-16) - var(--space-16) - var(--space-12))}}
