@@ -169,7 +169,7 @@ img{max-width:100%}
 .brand__name{font-size:18px;line-height:1}
 .brand__name small{display:block;font-size:11px;font-weight:500;color:var(--muted-foreground);letter-spacing:0;margin-top:3px}
 .main-nav{display:flex;gap:4px;justify-self:center}
-.main-nav a{padding:10px 12px;border-radius:var(--radius-sm);text-decoration:none;font-size:15px;color:var(--muted-foreground);font-weight:500}
+.main-nav a{white-space:nowrap;padding:10px 12px;border-radius:var(--radius-sm);text-decoration:none;font-size:15px;color:var(--muted-foreground);font-weight:500}
 .main-nav a:hover,.main-nav a[aria-current=page]{color:var(--foreground);background:var(--accent)}
 .site-header__actions{display:flex;align-items:center;gap:8px;justify-self:end;grid-column:3}
 .menu-toggle{display:none}
@@ -388,7 +388,8 @@ img{max-width:100%}
 /* ==========================================================================
    Responsivo
    ========================================================================== */
-@media (max-width:1080px){
+/* Com seis itens no menu, ele só cabe inteiro a partir de ~1260px; abaixo disso vira o botão Menu */
+@media (max-width:1260px){
   .main-nav{display:none}
   .menu-toggle{display:inline-flex}
   .site-header .container{display:flex;gap:8px}
@@ -927,6 +928,48 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 /* Tema escuro como modo de contraste: o órgão dos cards vai para o azul de título,
    assim fica diferente do título do processo (branco) e dos textos de apoio (cinza claro) */
 [data-theme="dark"] .org__name{color:var(--brand-heading);font-weight:500}
+
+/* Sobre a Copec (sobre.html) */
+.section--muted{background:var(--muted);border-block:1px solid var(--border)}
+.about-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about-intro__lead{margin-top:var(--space-3);font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:500;text-wrap:pretty}
+.about-intro__text{margin-top:var(--space-3);color:var(--muted-foreground);text-wrap:pretty}
+.about-values{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.about-values li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
+.about-values svg,.about-services svg,.about-card__icon svg{width:22px;height:22px}
+.about-values li>svg{box-sizing:content-box;padding:9px;border-radius:var(--radius-sm);background:var(--primary-soft);color:var(--primary)}
+.about-values h3{font-size:16px;font-weight:600;line-height:1.3}
+.about-values p{font-size:14px;color:var(--muted-foreground);margin-top:2px}
+.about-services{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-3)}
+.about-services li{display:grid;justify-items:start;gap:var(--space-3);padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);font-weight:600;font-size:15px;line-height:1.3}
+.about-services svg{color:var(--primary)}
+.about-phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);counter-reset:none}
+.about-phase{position:relative;padding:var(--space-5);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card)}
+.about-phase__num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);font-weight:700;font-size:16px}
+.about-phase h3{margin-top:var(--space-3);font-size:18px;font-weight:600;color:var(--brand-heading)}
+.about-phase>p{font-size:14px;color:var(--muted-foreground);margin-top:2px}
+.about-phase ul{list-style:none;margin:var(--space-4) 0 0;padding:var(--space-4) 0 0;border-top:1px dashed var(--border);display:grid;gap:10px}
+.about-phase li{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:14px;line-height:1.4}
+.about-phase li svg{width:16px;height:16px;margin-top:2px;color:var(--success)}
+.about-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.about-card__icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-md);background:var(--primary-soft);color:var(--primary);margin-bottom:var(--space-3)}
+.about-card p{margin-top:6px;color:var(--muted-foreground)}
+.about-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--space-4);align-items:stretch}
+.about-lead{display:flex;flex-direction:column;justify-content:center;gap:var(--space-4);background:linear-gradient(160deg,var(--primary-soft),var(--card) 75%)}
+.about-lead__avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);font-weight:700;font-size:22px;letter-spacing:.02em}
+.about-lead__role{font-size:14px;color:var(--muted-foreground)}
+.about-lead__name{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.about-place__list{margin:var(--space-4) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.about-place__list dt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted-foreground)}
+.about-place__list dt svg{width:15px;height:15px;color:var(--primary)}
+.about-place__list dd{margin:4px 0 0;font-size:15px;overflow-wrap:anywhere}
+@media (max-width:1080px){.about-services{grid-template-columns:repeat(3,minmax(0,1fr))}.about-phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.about-intro,.about-cards,.about-contact{grid-template-columns:minmax(0,1fr)}.about-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.about-phases,.about-place__list{grid-template-columns:minmax(0,1fr)}.about-services li{grid-template-columns:auto 1fr;align-items:center}}
+.about-cards>.box,.about-contact>.box{margin-top:0}
+.about-place__list .is-wide{grid-column:1/-1}
+.section--brand{background:var(--primary-soft);border-block:1px solid var(--border)}
+@media (max-width:560px){.section--brand .done-actions{width:100%}.section--brand .done-actions .btn{flex:1 1 100%}}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -959,6 +1002,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       <a href="processos.html">Acompanhe</a>
       <a href="index.html#como-funciona">Como se inscrever</a>
       <a href="index.html#ajuda">Ajuda</a>
+      <a href="sobre.html">Sobre</a>
     </nav>
     <div class="site-header__actions">
       <button class="btn btn--ghost theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Usar tema escuro" title="Usar tema escuro">
@@ -1070,7 +1114,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
   <div class="container site-footer__bottom">
     <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
-    <span><a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a></span>
+    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a></span>
   </div>
 </footer>
 

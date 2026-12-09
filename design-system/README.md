@@ -13,7 +13,7 @@ Fonte única de estilo do novo front da Copec (site público e Portal do Candida
 5. **Sombras:** só `shadow-sm`, `shadow-md`, `shadow-lg`. Superfícies se separam por borda primeiro; sombra é para o que flutua ou está selecionado.
 6. **Componentes:** se já existe aqui, usa. Variação nova vira modificador do mesmo bloco (`.btn--x`), não componente paralelo.
 7. **Estados:** todo controle tem hover, foco visível (`ring`), desabilitado e, quando couber, erro e carregando.
-8. **Cabeçalho:** marca à esquerda, menu centralizado na página, ações à direita (tema só com ícone + atalho "Portal do Candidato"). Abaixo de 1080px o menu vira botão Menu. Logado, o atalho vira o menu do usuário (nome + seta, com Portal do Candidato e Sair).
+8. **Cabeçalho:** marca à esquerda, menu centralizado na página, ações à direita (tema só com ícone + atalho "Portal do Candidato"). Itens do menu: Início, Inscrições abertas, Acompanhe, Como se inscrever, Ajuda e Sobre. Abaixo de 1260px o menu vira botão Menu. Logado, o atalho vira o menu do usuário (nome + seta, com Portal do Candidato e Sair).
 9. **Uma porta de cada:** criar conta e entrar aparecem juntos só no card do Portal do Candidato. O topo tem um único atalho, "Portal do Candidato", que leva ao card. Não repetir os dois botões em outro lugar da mesma tela.
 10. **Status da Copec:** sempre os nomes do site atual: **Aberto**, **Em andamento**, **Fechado** e **Antigo**. Não criar outros (não existe "Em breve" nem "Homologado").
 
@@ -24,6 +24,7 @@ Fonte única de estilo do novo front da Copec (site público e Portal do Candida
 - **Inscrição** (`inscricao.html#<id>`, componente EnrollForm): formulário em 5 blocos (dados pessoais, endereço e contato, dados da inscrição, documentos, requerimento); reaproveita o cadastro.
 - **Criar minha conta** (`criar-conta.html`, componente SignupForm): cadastro em 3 passos; os dados são reaproveitados nas inscrições.
 - **Portal do Candidato** (`portal.html`, componente Portal): menu lateral com foto; inscrições abertas (mesmo componente da home), minhas inscrições com eventos, arquivos, pagamento e "Alterar inscrição" enquanto aberta e não paga, dados cadastrais com foto e alterar senha.
+- **Sobre a Copec** (`sobre.html`, componente AboutPage): quem somos com três compromissos, o que realizamos, as etapas do edital ao resultado em quatro fases, estrutura (tecnologia e equipe), presidente e onde estamos, e chamada para as inscrições.
 - **Área administrativa** (`admin.html`, componente AdminLogin): login dos servidores da Copec, no mesmo card do login do candidato. No protótipo o acesso fica no rodapé ("Área administrativa"); sai em produção.
 - **Página do processo** (`processo.html#<id>`, componente ProcessPage): substitui o Saiba mais; eventos, cronograma e arquivos de qualquer processo, em qualquer status (Aberto, Em andamento, Fechado, Antigo).
 
