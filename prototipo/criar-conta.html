@@ -1119,7 +1119,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
                 <li data-rule="len">8 caracteres ou mais</li>
                 <li data-rule="num">Pelo menos 1 número</li>
                 <li data-rule="letter">Pelo menos 1 letra</li>
-                <li data-rule="cpf">Diferente do CPF e da data de nascimento</li>
               </ul>
               <span class="field__error">A senha ainda não cumpre todas as regras acima.</span>
             </div>
@@ -1262,8 +1261,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     return dt.getDate() === +m[1] && dt.getMonth() === +m[2] - 1 && +m[3] > 1900 && dt < new Date();
   };
   const pwRules = v => ({
-    len: v.length >= 8, num: /\d/.test(v), letter: /[a-zA-ZÀ-ÿ]/.test(v),
-    cpf: v.length > 0 && !v.includes(digits(form.cpf.value) || "§") && !v.includes(digits(form.nasc.value) || "§")
+    len: v.length >= 8, num: /\d/.test(v), letter: /[a-zA-ZÀ-ÿ]/.test(v)
   });
   const checks = {
     cpf: cpfOk, date: dateOk, cep: v => digits(v).length === 8,

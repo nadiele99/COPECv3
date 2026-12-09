@@ -1135,7 +1135,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <li data-rule="len">8 caracteres ou mais</li>
               <li data-rule="num">Pelo menos 1 número</li>
               <li data-rule="letter">Pelo menos 1 letra</li>
-              <li data-rule="diff">Diferente da senha atual</li>
             </ul>
             <span class="field__error">A nova senha ainda não cumpre todas as regras acima.</span>
           </div>
@@ -1394,7 +1393,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
     // 4. Alterar senha
     const sf = document.getElementById("senha-form"), atual = sf.querySelector("#s-atual"), nova = sf.querySelector("#s-nova"), conf = sf.querySelector("#s-conf");
-    const rules = () => ({len: nova.value.length >= 8, num: /\d/.test(nova.value), letter: /[a-z]/i.test(nova.value), diff: !!nova.value && nova.value !== atual.value});
+    // Mesmas regras do Criar conta (passo 3): 8+ caracteres, 1 número, 1 letra.
+    const rules = () => ({len: nova.value.length >= 8, num: /\d/.test(nova.value), letter: /[a-zA-ZÀ-ÿ]/.test(nova.value)});
     sf.addEventListener("input", () => { const r = rules(); sf.querySelectorAll("#pw-rules li").forEach(li => li.classList.toggle("is-ok", r[li.dataset.rule])); });
     sf.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => {
       const inp = document.getElementById(b.dataset.show), show = inp.type === "password";
