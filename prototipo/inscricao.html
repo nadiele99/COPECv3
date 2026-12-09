@@ -825,6 +825,8 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
   .portal-nav.is-open .portal-nav__toggle>svg{transform:rotate(180deg)}
   .portal-nav__user,.portal-nav__list{display:none}
   .portal-nav.is-open .portal-nav__list{display:grid;position:absolute;left:0;right:0;top:calc(100% + 6px);padding:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
+  .insc-head{grid-template-columns:auto minmax(0,1fr)}
+  .insc-head__badges{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
 }
 
 /* Inscrições abertas em modo gaveta (Portal): lista em largura total; o painel abre pela direita */
