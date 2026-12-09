@@ -16,11 +16,12 @@
   };
   const profile = () => ({...BASE_PROFILE, ...(read(PROFILE) || {}), nome: (get() || {}).name || "", cpf: (get() || {}).cpf || ""});
 
-  // Inscrições: começa com três de exemplo, uma em cada situação, para o portal ter o que mostrar
+  // Inscrições: começa com quatro de exemplo, uma em cada situação, para o portal ter o que mostrar
   const SAMPLE = [
     {num: "PMM-2026-48213", proc: "pss-manaquiri", cargo: "Professor de Ensino Fundamental I e II", date: "2026-11-26", pay: "pendente"},
     {num: "SEMSA-2026-30917", proc: "pss-itacoatiara", cargo: "Técnico em Enfermagem", date: "2026-10-14", pay: "pago"},
-    {num: "CETAM-2026-11542", proc: "cetam-2026-1", cargo: "Técnico em Informática", date: "2026-02-03", pay: "isento"}
+    {num: "CETAM-2026-11542", proc: "cetam-2026-1", cargo: "Técnico em Informática", date: "2026-02-03", pay: "isento"},
+    {num: "SEDUC-2014-02211", proc: "seduc-pss-2014", cargo: "Professor", date: "2014-03-10", pay: "pago"}
   ];
   const enrollments = () => read(ENROLL) || SAMPLE;
   const say = msg => {

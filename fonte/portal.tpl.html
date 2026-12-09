@@ -372,12 +372,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     });
 
     // 2. Minhas inscrições
-    const renderMine = () => {
-      const list = S.enrollments();
-      document.getElementById("my-list").innerHTML = list.length ? list.map(x => {
-        const p = procOf(x.proc); if (!p) return "";
-        const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay];
-        return `<li class="my-card">
+    // Ativas (aberto, em andamento) primeiro e em destaque; fechadas e antigas embaixo, discretas
+    const CLOSED = ["fechado", "antigo"];
+    const myCard = x => {
+      const p = procOf(x.proc); if (!p) return "";
+      const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay];
+      return `<li class="my-card${CLOSED.includes(p.phase) ? " my-card--closed" : ""}">
           <a class="my-card__main" href="#inscricao/${esc(x.num)}">
             <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
             <span class="my-card__body">
@@ -385,10 +385,16 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <strong class="my-card__title">${esc(p.title)}</strong>
               <span class="my-card__meta"><span>${esc(x.cargo)}</span><span>Inscrição ${esc(x.num)}</span><span>Feita em ${fmt(x.date)}</span></span>
             </span>
-            <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span><span class="badge badge--${yc}">${yl}</span></span>
+            <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span>${CLOSED.includes(p.phase) ? "" : `<span class="badge badge--${yc}">${yl}</span>`}</span>
           </a>
         </li>`;
-      }).join("") : `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`;
+    };
+    const renderMine = () => {
+      const list = S.enrollments().filter(x => procOf(x.proc));
+      const active = list.filter(x => !CLOSED.includes(procOf(x.proc).phase)), closed = list.filter(x => CLOSED.includes(procOf(x.proc).phase));
+      document.getElementById("my-list").innerHTML = !list.length
+        ? `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`
+        : active.map(myCard).join("") + (closed.length ? `<li class="my-list__group">Encerradas</li>${closed.map(myCard).join("")}` : "");
     };
 
     // 2a. Detalhe de uma inscrição, em abas
