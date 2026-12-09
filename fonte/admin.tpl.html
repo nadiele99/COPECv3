@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Aplica antes de desenhar a página as escolhas da barra de acessibilidade (ver acessibilidade.js) */try{var a=localStorage,h=document.documentElement;if(a.getItem("copec-a11y-contraste")==="1")h.dataset.contrast="high";var z=+a.getItem("copec-a11y-fonte");if(z)h.style.zoom=1+z*.08}catch(e){}</script>
 <title>Copec · Área administrativa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,12 +22,16 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </head>
 <body data-theme="light">
 
-<!-- Barra de acessibilidade: controles reais de tamanho de fonte e contraste -->
-<div class="a11y-bar" role="region" aria-label="Acessibilidade">
+<!-- Barra de acessibilidade (padrão eMAG): atalhos de salto à esquerda; texto, leitor de voz,
+     alto contraste e a página de Acessibilidade à direita. Comportamento em acessibilidade.js -->
+<div class="a11y-bar" role="region" aria-label="Barra de acessibilidade">
   <div class="container">
-    <span>Governo do Estado do Amazonas · CETAM</span>
+    <nav class="a11y-bar__skip" aria-label="Atalhos de teclado">
+      <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
+      <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
+    </nav>
     <div class="a11y-bar__tools">
-      <span>Tamanho do texto</span>
+      <span class="a11y-bar__label">Tamanho do texto</span>
       <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
       <button type="button" data-font="0" aria-label="Texto normal">A</button>
       <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
@@ -35,6 +40,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
         <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
       </span>
+      <button type="button" class="a11y-bar__contrast" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+      <a class="a11y-bar__link" href="acessibilidade.html">Acessibilidade</a>
     </div>
   </div>
 </div>
@@ -75,12 +82,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <div class="field">
           <label for="a-user">Usuário</label>
           <input class="input" id="a-user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-          <span class="field__error">Digite seu usuário.</span>
+          <span class="field__error" id="a-user-erro">Digite seu usuário.</span>
         </div>
         <div class="field">
           <label for="a-pass">Senha</label>
           <div class="input-group"><input class="input" id="a-pass" type="password" autocomplete="current-password" required><button class="input-group__btn" type="button" data-show="a-pass" aria-pressed="false">Mostrar</button></div>
-          <span class="field__error">Digite sua senha.</span>
+          <span class="field__error" id="a-pass-erro">Digite sua senha.</span>
         </div>
         <label class="check check--inline"><input type="checkbox" id="a-remember" checked><span>Lembrar de mim neste computador</span></label>
         <div class="portal-card__actions">
@@ -104,11 +111,11 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
 </main>
 
-<footer class="site-footer site-footer--compact">
+<footer id="rodape" class="site-footer site-footer--compact">
   
   <div class="container site-footer__bottom">
     <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
-    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a> · <a href="index.html">Voltar ao site</a></span>
+    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="acessibilidade.html">Acessibilidade</a> · <a href="index.html">Voltar ao site</a></span>
   </div>
 </footer>
 
@@ -119,13 +126,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   const toast = document.getElementById("toast"); let tt;
   const showToast = m => { toast.textContent = m; toast.classList.add("is-visible"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-visible"), 3200); };
 
-  // Tamanho do texto e tema: iguais aos das outras páginas (a escolha de tema é compartilhada)
-  let scale = 0;
-  document.querySelectorAll("[data-font]").forEach(b => b.addEventListener("click", () => {
-    const v = Number(b.dataset.font);
-    scale = v === 0 ? 0 : Math.max(-1, Math.min(3, scale + v));
-    document.documentElement.style.zoom = 1 + scale * 0.08;
-  }));
+  // Tema (a escolha é compartilhada entre as páginas; tamanho do texto e contraste ficam em acessibilidade.js)
   const themeBtn = document.getElementById("theme-toggle");
   const setTheme = mode => {
     document.body.dataset.theme = mode;
@@ -171,5 +172,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 })();
 </script>
 <script src="leitor.js"></script>
+<script src="acessibilidade.js"></script>
+<!-- VLibras: tradutor de Libras do governo federal (trecho oficial de vlibras.gov.br) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
 </body>
 </html>

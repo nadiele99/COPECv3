@@ -15,11 +15,11 @@ a, e = x.index("/* Copec — tokens."), x.index("\n/* Botão de tema: claro é o
 home.write_text(x[:a] + ds + "\n" + x[e:])
 
 # As outras páginas vêm dos modelos em fonte/, com o marcador /*@@DS@@*/ no <style>
-for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("processos", "processos"), ("inscricao", "inscricao"), ("portal", "portal"), ("admin", "admin"), ("sobre", "sobre")]:
+for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("processos", "processos"), ("inscricao", "inscricao"), ("portal", "portal"), ("admin", "admin"), ("sobre", "sobre"), ("acessibilidade", "acessibilidade")]:
     t = (fonte / f"{modelo}.tpl.html").read_text().replace("/*@@DS@@*/", ds)
     (saida / f"{pagina}.html").write_text(t)
 
-for js in ["processos.js", "sessao.js", "abertos.js", "paginacao.js", "leitor.js"]:
+for js in ["processos.js", "sessao.js", "abertos.js", "paginacao.js", "leitor.js", "acessibilidade.js"]:
     shutil.copy(fonte / js, saida / js)
 
 # Logo: o SVG mora no Design System; as páginas apontam para prototipo/assets/

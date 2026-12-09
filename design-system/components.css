@@ -59,6 +59,33 @@ img{max-width:100%}
 .a11y-bar__tools .a11y-bar__listen[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
 .a11y-bar__listen svg{width:16px;height:16px;flex:none}
 @media (max-width:600px){.a11y-bar__reader{border-left:0;margin-left:0;padding-left:0}}
+/* Tecla (atalhos na barra e na página de Acessibilidade) */
+kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid var(--input);border-bottom-width:2px;border-radius:4px;background:var(--card);color:var(--foreground);font:600 12px/1 var(--font-sans);vertical-align:.1em}
+.a11y-bar kbd{min-width:20px;height:20px;border-bottom-width:1px}
+/* Lista de atalhos (página de Acessibilidade): tecla à esquerda, destino à direita */
+.shortcut-list{display:grid;gap:var(--space-3);margin:0}
+.shortcut-list>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding-bottom:var(--space-3);border-bottom:1px solid var(--border)}
+.shortcut-list>div:last-child{border-bottom:0;padding-bottom:0}
+.shortcut-list dd{margin:0}
+/* Atalhos de salto (eMAG): Alt+1 conteúdo, Alt+2 menu, Alt+3 busca, Alt+4 rodapé (Alt+Shift no Firefox) */
+.a11y-bar__skip{display:flex;flex-wrap:wrap;gap:2px var(--space-4)}
+.a11y-bar__skip a{display:inline-flex;align-items:center;gap:6px;min-height:28px;color:var(--foreground);text-decoration:none}
+.a11y-bar__skip a:hover{text-decoration:underline}
+.a11y-bar__tools .a11y-bar__contrast{display:inline-flex;align-items:center;gap:6px;padding:0 10px;margin-left:var(--space-1)}
+.a11y-bar__tools .a11y-bar__contrast[aria-pressed="true"]{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.a11y-bar__contrast svg{width:16px;height:16px;flex:none}
+.a11y-bar__link{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--space-2);color:var(--foreground);font-weight:600}
+@media (max-width:600px){.a11y-bar .container{padding-block:6px}.a11y-bar__skip{gap:2px var(--space-3)}}
+@media (max-width:1240px){.a11y-bar__label{display:none}}
+
+/* Alto contraste: as cores vêm dos tokens (tokens.css). Aqui só o que cor não resolve:
+   links sublinhados, foco mais grosso, sem sombras e sem a foto decorativa atrás do título. */
+[data-contrast="high"] a:not(.btn){text-decoration:underline}
+[data-contrast="high"] :focus-visible{outline:3px solid var(--ring)!important;outline-offset:2px}
+[data-contrast="high"] .card,[data-contrast="high"] .btn,[data-contrast="high"] .portal-card{box-shadow:none}
+[data-contrast="high"] .hero__tint,[data-contrast="high"] .watermark,[data-contrast="high"] .hero::after{display:none}
+[data-contrast="high"] .hero{background:var(--background)}
+[data-contrast="high"] .theme-toggle{display:none}
 
 .site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 /* Três colunas: marca | menu centralizado na página | ações à direita */

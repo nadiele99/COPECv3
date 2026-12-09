@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Aplica antes de desenhar a página as escolhas da barra de acessibilidade (ver acessibilidade.js) */try{var a=localStorage,h=document.documentElement;if(a.getItem("copec-a11y-contraste")==="1")h.dataset.contrast="high";var z=+a.getItem("copec-a11y-fonte");if(z)h.style.zoom=1+z*.08}catch(e){}</script>
 <title>Copec · Inscrição</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,8 +103,43 @@
   --container: 1200px;
   --font-sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
 }
+/* Alto contraste (barra de acessibilidade): data-contrast="high" no <html>.
+   Vale por cima do tema claro ou escuro, por isso também repete nos elementos com data-theme. */
+[data-contrast="high"], [data-contrast="high"] [data-theme] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --muted: #000000;
+  --muted-foreground: #ffffff;
+  --brand: #ffff00;
+  --brand-heading: #ffff00;
+  --hero-from: #000000;
+  --hero-to: #000000;
+  --hero-foreground: #ffffff;
+  --hero-muted: #ffffff;
+  --alt: #ffff00;
+  --alt-foreground: #000000;
+  --primary: #ffff00;
+  --primary-foreground: #000000;
+  --primary-soft: #000000;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --accent: #262626;
+  --accent-foreground: #ffffff;
+  --success: #7dff9a;
+  --success-soft: #000000;
+  --warning: #ffd400;
+  --warning-soft: #000000;
+  --destructive: #ff8a8a;
+  --destructive-soft: #000000;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ffff00;
+}
 :root, [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
+[data-contrast="high"], [data-contrast="high"] [data-theme] { color-scheme: dark; }
 
 /* Copec — componentes.
    Fonte única de estilo dos componentes. Usa só variáveis de tokens.css:
@@ -166,6 +202,33 @@ img{max-width:100%}
 .a11y-bar__tools .a11y-bar__listen[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
 .a11y-bar__listen svg{width:16px;height:16px;flex:none}
 @media (max-width:600px){.a11y-bar__reader{border-left:0;margin-left:0;padding-left:0}}
+/* Tecla (atalhos na barra e na página de Acessibilidade) */
+kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid var(--input);border-bottom-width:2px;border-radius:4px;background:var(--card);color:var(--foreground);font:600 12px/1 var(--font-sans);vertical-align:.1em}
+.a11y-bar kbd{min-width:20px;height:20px;border-bottom-width:1px}
+/* Lista de atalhos (página de Acessibilidade): tecla à esquerda, destino à direita */
+.shortcut-list{display:grid;gap:var(--space-3);margin:0}
+.shortcut-list>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding-bottom:var(--space-3);border-bottom:1px solid var(--border)}
+.shortcut-list>div:last-child{border-bottom:0;padding-bottom:0}
+.shortcut-list dd{margin:0}
+/* Atalhos de salto (eMAG): Alt+1 conteúdo, Alt+2 menu, Alt+3 busca, Alt+4 rodapé (Alt+Shift no Firefox) */
+.a11y-bar__skip{display:flex;flex-wrap:wrap;gap:2px var(--space-4)}
+.a11y-bar__skip a{display:inline-flex;align-items:center;gap:6px;min-height:28px;color:var(--foreground);text-decoration:none}
+.a11y-bar__skip a:hover{text-decoration:underline}
+.a11y-bar__tools .a11y-bar__contrast{display:inline-flex;align-items:center;gap:6px;padding:0 10px;margin-left:var(--space-1)}
+.a11y-bar__tools .a11y-bar__contrast[aria-pressed="true"]{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.a11y-bar__contrast svg{width:16px;height:16px;flex:none}
+.a11y-bar__link{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--space-2);color:var(--foreground);font-weight:600}
+@media (max-width:600px){.a11y-bar .container{padding-block:6px}.a11y-bar__skip{gap:2px var(--space-3)}}
+@media (max-width:1240px){.a11y-bar__label{display:none}}
+
+/* Alto contraste: as cores vêm dos tokens (tokens.css). Aqui só o que cor não resolve:
+   links sublinhados, foco mais grosso, sem sombras e sem a foto decorativa atrás do título. */
+[data-contrast="high"] a:not(.btn){text-decoration:underline}
+[data-contrast="high"] :focus-visible{outline:3px solid var(--ring)!important;outline-offset:2px}
+[data-contrast="high"] .card,[data-contrast="high"] .btn,[data-contrast="high"] .portal-card{box-shadow:none}
+[data-contrast="high"] .hero__tint,[data-contrast="high"] .watermark,[data-contrast="high"] .hero::after{display:none}
+[data-contrast="high"] .hero{background:var(--background)}
+[data-contrast="high"] .theme-toggle{display:none}
 
 .site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 /* Três colunas: marca | menu centralizado na página | ações à direita */
@@ -1030,12 +1093,17 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </head>
 <body data-theme="light">
 
-<!-- Barra de acessibilidade: controles reais de tamanho de fonte e contraste -->
-<div class="a11y-bar" role="region" aria-label="Acessibilidade">
+<!-- Barra de acessibilidade (padrão eMAG): atalhos de salto à esquerda; texto, leitor de voz,
+     alto contraste e a página de Acessibilidade à direita. Comportamento em acessibilidade.js -->
+<div class="a11y-bar" role="region" aria-label="Barra de acessibilidade">
   <div class="container">
-    <span>Governo do Estado do Amazonas · CETAM</span>
+    <nav class="a11y-bar__skip" aria-label="Atalhos de teclado">
+      <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
+      <a href="#menu" accesskey="2" aria-keyshortcuts="Alt+2"><span class="sr-only">Ir para o </span>Menu <kbd aria-hidden="true">2</kbd></a>
+      <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
+    </nav>
     <div class="a11y-bar__tools">
-      <span>Tamanho do texto</span>
+      <span class="a11y-bar__label">Tamanho do texto</span>
       <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
       <button type="button" data-font="0" aria-label="Texto normal">A</button>
       <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
@@ -1044,6 +1112,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
         <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
       </span>
+      <button type="button" class="a11y-bar__contrast" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+      <a class="a11y-bar__link" href="acessibilidade.html">Acessibilidade</a>
     </div>
   </div>
 </div>
@@ -1051,7 +1121,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html#inicio" aria-label="Concursos COPEC, página inicial"><img class="brand__logo" src="assets/copec-logo.svg" alt="Concursos COPEC" width="132" height="40"></a>
-    <nav class="main-nav" aria-label="Principal">
+    <nav class="main-nav" id="menu" aria-label="Principal">
       <a href="index.html#inicio" >Início</a>
       <a href="index.html#inscricoes">Inscrições abertas</a>
       <a href="processos.html">Acompanhe</a>
@@ -1111,17 +1181,17 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <div class="field">
                 <label for="rg">RG (número do documento de identidade)</label>
                 <input class="input" id="rg" name="rg" inputmode="numeric" required>
-                <span class="field__error">Preencha o número do RG.</span>
+                <span class="field__error" id="rg-erro">Preencha o número do RG.</span>
               </div>
               <div class="field">
                 <label for="rg-data">Data de emissão</label>
                 <input class="input" id="rg-data" name="rgData" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required data-check="date">
-                <span class="field__error">Use o formato dia/mês/ano.</span>
+                <span class="field__error" id="rg-data-erro">Use o formato dia/mês/ano.</span>
               </div>
               <div class="field">
                 <label for="rg-orgao">Órgão emissor</label>
                 <input class="input" id="rg-orgao" name="rgOrgao" placeholder="Ex.: SSP" required>
-                <span class="field__error">Preencha o órgão que emitiu o RG.</span>
+                <span class="field__error" id="rg-orgao-erro">Preencha o órgão que emitiu o RG.</span>
               </div>
               <div class="field field--sm">
                 <label for="rg-uf">UF do RG</label>
@@ -1132,7 +1202,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <div class="field field--full">
                 <label for="mae">Nome da mãe</label>
                 <input class="input" id="mae" name="mae" required>
-                <span class="field__error">Preencha o nome da mãe ou marque a opção abaixo.</span>
+                <span class="field__error" id="mae-erro">Preencha o nome da mãe ou marque a opção abaixo.</span>
               </div>
               <label class="check check--inline field--full">
                 <input type="checkbox" id="mae-nd"><span>Não consta no meu documento</span>
@@ -1168,23 +1238,23 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
             <div class="field field--full">
               <label for="cargo" id="cargo-label">Cargo</label>
               <select class="select" id="cargo" name="cargo" required></select>
-              <span class="field__error">Escolha uma opção.</span>
+              <span class="field__error" id="cargo-erro">Escolha uma opção.</span>
             </div>
             <div class="field">
               <label for="nivel">Nível de ensino</label>
-              <select class="select" id="nivel" name="nivel" required>
+              <select aria-describedby="nivel-dica" class="select" id="nivel" name="nivel" required>
                 <option value="">Escolha</option><option>Fundamental</option><option>Médio</option><option>Técnico</option><option>Superior</option>
               </select>
-              <span class="field__hint">O nível exigido pelo cargo que você escolheu.</span>
-              <span class="field__error">Escolha o nível de ensino.</span>
+              <span class="field__hint" id="nivel-dica">O nível exigido pelo cargo que você escolheu.</span>
+              <span class="field__error" id="nivel-erro">Escolha o nível de ensino.</span>
             </div>
             <div class="field">
               <label for="raca">Cor ou raça</label>
-              <select class="select" id="raca" name="raca" required>
+              <select aria-describedby="raca-dica" class="select" id="raca" name="raca" required>
                 <option value="">Escolha</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option><option>Prefiro não declarar</option>
               </select>
-              <span class="field__hint">Como você se declara (classificação do IBGE).</span>
-              <span class="field__error">Escolha uma opção.</span>
+              <span class="field__hint" id="raca-dica">Como você se declara (classificação do IBGE).</span>
+              <span class="field__error" id="raca-erro">Escolha uma opção.</span>
             </div>
           </div>
 
@@ -1194,7 +1264,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <label class="choice__opt"><input type="radio" name="pcd" value="nao" required><span>Não</span></label>
               <label class="choice__opt"><input type="radio" name="pcd" value="sim"><span>Sim</span></label>
             </div>
-            <span class="field__error">Responda Sim ou Não.</span>
+            <span class="field__error" id="pcd-q-erro">Responda Sim ou Não.</span>
           </fieldset>
 
           <!-- Só aparece com "Sim" -->
@@ -1205,13 +1275,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
                 <select class="select" id="pcd-tipo" name="pcdTipo">
                   <option value="">Escolha</option><option>Física</option><option>Auditiva</option><option>Visual</option><option>Intelectual</option><option>Múltipla</option><option>Transtorno do Espectro Autista (TEA)</option>
                 </select>
-                <span class="field__error">Escolha o tipo de deficiência.</span>
+                <span class="field__error" id="pcd-tipo-erro">Escolha o tipo de deficiência.</span>
               </div>
               <div class="field">
                 <label for="laudo">Laudo médico</label>
-                <input class="input input--file" id="laudo" name="laudo" type="file" accept=".pdf,.jpg,.jpeg,.png">
-                <span class="field__hint">PDF ou foto legível, com o CID e a assinatura do médico.</span>
-                <span class="field__error">Anexe o laudo médico.</span>
+                <input aria-describedby="laudo-dica" class="input input--file" id="laudo" name="laudo" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                <span class="field__hint" id="laudo-dica">PDF ou foto legível, com o CID e a assinatura do médico.</span>
+                <span class="field__error" id="laudo-erro">Anexe o laudo médico.</span>
               </div>
             </div>
             <fieldset class="choice" id="atend-q">
@@ -1220,12 +1290,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
                 <label class="choice__opt"><input type="radio" name="atend" value="nao"><span>Não</span></label>
                 <label class="choice__opt"><input type="radio" name="atend" value="sim"><span>Sim</span></label>
               </div>
-              <span class="field__error">Responda Sim ou Não.</span>
+              <span class="field__error" id="atend-q-erro">Responda Sim ou Não.</span>
             </fieldset>
             <div class="field" id="atend-more" hidden>
               <label for="atend-desc">Qual atendimento?</label>
               <textarea class="input textarea" id="atend-desc" name="atendDesc" rows="3" placeholder="Ex.: prova ampliada, sala de fácil acesso, intérprete de Libras, tempo adicional"></textarea>
-              <span class="field__error">Conte qual atendimento você precisa.</span>
+              <span class="field__error" id="atend-desc-erro">Conte qual atendimento você precisa.</span>
             </div>
           </div>
         </section>
@@ -1315,12 +1385,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <label class="check" data-required>
             <input type="checkbox" name="reqLgpd">
             <span>Declaro que concordo com o edital de abertura deste processo e suas retificações, e autorizo o tratamento dos meus dados pessoais, sensíveis ou não, para a execução deste processo, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Autorizo a divulgação do meu nome, número de inscrição, critérios de desempate e notas, em respeito à publicidade e à transparência da Administração Pública. Meus dados não serão repassados a terceiros.</span>
-            <span class="check__error">Para concluir, é preciso marcar esta declaração.</span>
+            <span class="check__error" id="chk-reqLgpd-erro">Para concluir, é preciso marcar esta declaração.</span>
           </label>
           <label class="check" data-required>
             <input type="checkbox" name="reqVerdade">
             <span>Declaro, sob as penas da lei, que os dados informados são verdadeiros e que conheço e aceito todas as regras deste processo previstas no edital de abertura e suas retificações.</span>
-            <span class="check__error">Para concluir, é preciso marcar esta declaração.</span>
+            <span class="check__error" id="chk-reqVerdade-erro">Para concluir, é preciso marcar esta declaração.</span>
           </label>
           <div class="form-actions">
             <a class="btn btn--outline btn--lg" id="back-proc" href="index.html#inscricoes">Voltar</a>
@@ -1356,7 +1426,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
 </dialog>
 
-<footer class="site-footer">
+<footer id="rodape" class="site-footer">
   <svg class="watermark watermark--footer" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <!-- Símbolo da Copec (mesma geometria de assets/Logos/copec-logo.svg): faces azuis em ciano, cinza em azul -->
         <polygon class="watermark__a" points="71.18,29.6 5.37,21.37 15.8,12.45 81.61,20.68"/>
@@ -1389,7 +1459,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
   <div class="container site-footer__bottom">
     <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
-    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a></span>
+    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="acessibilidade.html">Acessibilidade</a></span>
   </div>
 </footer>
 
@@ -1616,13 +1686,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     const ed = e.target.closest("[data-edital]"); if (ed) { e.preventDefault(); showToast(`Aqui abre o PDF: ${edital}.`); }
   });
 
-  // Tamanho do texto e tema: iguais aos da home (a escolha de tema é compartilhada)
-  let scale = 0;
-  document.querySelectorAll("[data-font]").forEach(b => b.addEventListener("click", () => {
-    const v = Number(b.dataset.font);
-    scale = v === 0 ? 0 : Math.max(-1, Math.min(3, scale + v));
-    document.documentElement.style.zoom = 1 + scale * 0.08;
-  }));
+  // Tema (a escolha é compartilhada entre as páginas; tamanho do texto e contraste ficam em acessibilidade.js)
   const themeBtn = document.getElementById("theme-toggle");
   const setTheme = mode => {
     document.body.dataset.theme = mode;
@@ -1641,5 +1705,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 }
 </script>
 <script src="leitor.js"></script>
+<script src="acessibilidade.js"></script>
+<!-- VLibras: tradutor de Libras do governo federal (trecho oficial de vlibras.gov.br) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
 </body>
 </html>
