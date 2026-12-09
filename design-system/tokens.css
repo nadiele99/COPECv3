@@ -88,5 +88,40 @@
   --container: 1200px;
   --font-sans: "Geist", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
 }
+/* Alto contraste (barra de acessibilidade): data-contrast="high" no <html>.
+   Vale por cima do tema claro ou escuro, por isso também repete nos elementos com data-theme. */
+[data-contrast="high"], [data-contrast="high"] [data-theme] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --muted: #000000;
+  --muted-foreground: #ffffff;
+  --brand: #ffff00;
+  --brand-heading: #ffff00;
+  --hero-from: #000000;
+  --hero-to: #000000;
+  --hero-foreground: #ffffff;
+  --hero-muted: #ffffff;
+  --alt: #ffff00;
+  --alt-foreground: #000000;
+  --primary: #ffff00;
+  --primary-foreground: #000000;
+  --primary-soft: #000000;
+  --secondary: #000000;
+  --secondary-foreground: #ffffff;
+  --accent: #262626;
+  --accent-foreground: #ffffff;
+  --success: #7dff9a;
+  --success-soft: #000000;
+  --warning: #ffd400;
+  --warning-soft: #000000;
+  --destructive: #ff8a8a;
+  --destructive-soft: #000000;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ffff00;
+}
 :root, [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
+[data-contrast="high"], [data-contrast="high"] [data-theme] { color-scheme: dark; }

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Acessibilidade" height=200 subtitle="Leitor de voz: botões da barra e painel de controle" -->
+<div style="padding:16px;font-family:var(--font-sans);background:var(--background);color:var(--foreground);display:grid;gap:16px">
+  <div class="a11y-bar"><div class="container"><span>Governo do Estado do Amazonas · CETAM</span>
+    <div class="a11y-bar__tools"><span>Tamanho do texto</span><button type="button">A−</button><button type="button">A</button><button type="button">A+</button>
+      <span class="a11y-bar__reader">
+        <button type="button" class="a11y-bar__listen" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Parar de ouvir</span></button>
+        <button type="button" class="a11y-bar__listen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </span></div></div></div>
+  <p class="is-reading" style="justify-self:start;padding:2px 4px">Trecho sendo lido em voz alta.</p>
+  <div class="reader" style="position:static;translate:none;justify-self:center">
+    <p class="reader__status"><span class="reader__wave" aria-hidden="true"><i></i><i></i><i></i></span><span>Lendo a página</span></p>
+    <div class="reader__controls">
+      <button type="button" class="btn btn--outline btn--sm">Voltar</button>
+      <button type="button" class="btn btn--default btn--sm">Pausar</button>
+      <button type="button" class="btn btn--outline btn--sm">Pular</button>
+      <label class="reader__speed"><span>Velocidade</span><select><option>Normal</option></select></label>
+      <button type="button" class="btn btn--ghost btn--sm">Parar</button>
+    </div>
+  </div>
+</div>

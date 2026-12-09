@@ -1,0 +1,11 @@
+Barra de acessibilidade: faixa `muted` no topo de todas as páginas, no padrão do eMAG (Modelo de Acessibilidade em Governo Eletrônico).
+
+- **Esquerda, atalhos de salto** (`.a11y-bar__skip`): Conteúdo `1`, Menu `2`, Busca `3`, Rodapé `4`, com `accesskey` (Alt+número no Chrome e Edge, Alt+Shift no Firefox, Control+Option no Safari). Texto visível curto; "Ir para o" fica em `sr-only` para o leitor de tela. Só entra o atalho cujo destino existe na página (Busca só onde há busca). É o primeiro item do Tab.
+- **Destinos**: `<main id="conteudo">` (na home, `id="inicio"`), `<nav class="main-nav" id="menu">` (no Portal, `#portal-menu`), o campo de busca, `<footer id="rodape">`. O script leva o foco ao destino, não só rola a tela.
+- **Direita, ferramentas** (`.a11y-bar__tools`): tamanho do texto (A− A A+), leitor de voz (ver Reader), **Alto contraste** (`.a11y-bar__contrast`, `aria-pressed`) e o link para `acessibilidade.html`.
+- **Alto contraste**: `data-contrast="high"` no `<html>`. As cores são um terceiro conjunto de tokens (`contrast` em tokens.json): fundo preto, texto branco, ações, links e foco em amarelo. Vale por cima do tema claro ou escuro. Em components.css, só o que cor não resolve: links sublinhados, foco de 3px, sem sombras, sem foto e marca d'água decorativas. O botão de tema some enquanto o contraste está ligado.
+- **Memória**: tamanho do texto e contraste ficam no `localStorage` (`copec-a11y-fonte`, `copec-a11y-contraste`) e são aplicados por um trecho curto no `<head>`, antes de desenhar a página, para não piscar.
+- **VLibras**: trecho oficial de vlibras.gov.br no fim de cada página (botão azul flutuante à direita). Precisa iniciar antes do evento `load`, por isso não é injetado pelo script.
+- **Erros de formulário**: as páginas só marcam `.is-invalid` em `.field`, `.choice` ou `.check`. O script põe o id da mensagem (`<id do campo>-erro`) no `aria-describedby` do campo enquanto ele está inválido, e `aria-invalid`. A dica (`<id do campo>-dica`) já vem no HTML.
+- **Celular**: o rótulo "Tamanho do texto" some abaixo de 1240px; os atalhos quebram em mais linhas, sem esconder nenhum.
+- Script em `fonte/acessibilidade.js` (copiado para `prototipo/` pelo `build.py`). Página que explica os recursos ao público: `prototipo/acessibilidade.html`.

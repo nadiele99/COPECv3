@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Aplica antes de desenhar a página as escolhas da barra de acessibilidade (ver acessibilidade.js) */try{var a=localStorage,h=document.documentElement;if(a.getItem("copec-a11y-contraste")==="1")h.dataset.contrast="high";var z=+a.getItem("copec-a11y-fonte");if(z)h.style.zoom=1+z*.08}catch(e){}</script>
+<title>Copec · Acessibilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Acessibilidade: o que o site oferece (barra, atalhos, leitor de voz, Libras) e como pedir ajuda.
+   Página exigida pelo eMAG (recomendação 1.x: página descrevendo os recursos de acessibilidade).
+   Mesmos tokens e componentes da home (Copec Design System), colados aqui para o arquivo funcionar sozinho. */
+
+/*@@DS@@*/
+/* Botão de tema: claro é o padrão */
+.theme-toggle .icon-sun{display:none}
+body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Barra de acessibilidade (padrão eMAG): atalhos de salto à esquerda; texto, leitor de voz,
+     alto contraste e a página de Acessibilidade à direita. Comportamento em acessibilidade.js -->
+<div class="a11y-bar" role="region" aria-label="Barra de acessibilidade">
+  <div class="container">
+    <nav class="a11y-bar__skip" aria-label="Atalhos de teclado">
+      <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
+      <a href="#menu" accesskey="2" aria-keyshortcuts="Alt+2"><span class="sr-only">Ir para o </span>Menu <kbd aria-hidden="true">2</kbd></a>
+      <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
+    </nav>
+    <div class="a11y-bar__tools">
+      <span class="a11y-bar__label">Tamanho do texto</span>
+      <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
+      <button type="button" data-font="0" aria-label="Texto normal">A</button>
+      <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
+      <!-- Leitor de voz (leitor.js): só aparece se o navegador tiver voz -->
+      <span class="a11y-bar__reader" data-reader-tools hidden>
+        <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
+        <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </span>
+      <button type="button" class="a11y-bar__contrast" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+      <a class="a11y-bar__link" href="acessibilidade.html" aria-current="page">Acessibilidade</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html#inicio" aria-label="Concursos COPEC, página inicial"><img class="brand__logo" src="assets/copec-logo.svg" alt="Concursos COPEC" width="132" height="40"></a>
+    <nav class="main-nav" id="menu" aria-label="Principal">
+      <a href="index.html#inicio" >Início</a>
+      <a href="index.html#inscricoes">Inscrições abertas</a>
+      <a href="processos.html">Acompanhe</a>
+      <a href="index.html#como-funciona">Como se inscrever</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+    <div class="site-header__actions">
+      <button class="btn btn--ghost theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Usar tema escuro" title="Usar tema escuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="theme-toggle__label">Escuro</span>
+      </button>
+      <!-- Um só atalho no topo: criar conta e entrar ficam no card do Portal, para não repetir as duas portas -->
+      <a class="btn btn--default" href="index.html#entrar" ><span>Portal<span class="btn__extra"> do Candidato</span></span></a>
+    </div>
+    <button class="btn btn--outline menu-toggle" type="button" aria-label="Abrir menu">Menu</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="page-head" aria-labelledby="a11y-title">
+    <svg class="watermark watermark--right" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <polygon class="watermark__a" points="71.18,29.6 5.37,21.37 15.8,12.45 81.61,20.68"/>
+      <polygon class="watermark__a" points="27.93,25.95 27.93,68.87 5.37,88.16 5.37,23.13"/>
+      <polygon class="watermark__a" points="28.82,70.4 94.63,78.63 84.2,87.55 18.39,79.32"/>
+      <polygon class="watermark__b" points="83.4,19.14 17.6,10.92 28.03,2 93.83,10.23"/>
+      <polygon class="watermark__b" points="72.07,74.05 72.07,31.13 94.63,11.84 94.63,76.87"/>
+      <polygon class="watermark__b" points="16.6,80.86 82.4,89.08 71.97,98 6.17,89.77"/>
+    </svg>
+    <div class="container">
+      <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><span aria-current="page">Acessibilidade</span></nav>
+      <h1 class="page-head__title" id="a11y-title">Acessibilidade</h1>
+      <p class="page-head__org">Este site foi feito para todas as pessoas, inclusive quem tem deficiência, enxerga pouco, tem dificuldade de leitura ou usa pouco a internet. Ele segue o Modelo de Acessibilidade em Governo Eletrônico (eMAG) e as diretrizes internacionais WCAG 2.2, nível AA.</p>
+    </div>
+  </section>
+
+  <!-- Recursos da barra do topo, um card por recurso -->
+  <section class="section" aria-labelledby="recursos">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2 class="section__title" id="recursos">O que você encontra no topo de cada página</h2>
+          <p class="section__lead">A faixa cinza no alto da tela reúne os recursos de acessibilidade. Eles valem para todas as páginas e o site lembra da sua escolha.</p>
+        </div>
+      </div>
+      <div class="about-cards">
+        <article class="box about-card">
+          <span class="about-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M7 19h4"/><path d="M14 13v-1h6v1M17 12v7M15.5 19h3"/></svg></span>
+          <h3 class="box__title">Tamanho do texto</h3>
+          <p>Use <strong>A+</strong> para aumentar as letras, <strong>A−</strong> para diminuir e <strong>A</strong> para voltar ao normal. Você também pode segurar a tecla <kbd>Ctrl</kbd> e apertar <kbd>+</kbd> ou <kbd>−</kbd>.</p>
+        </article>
+        <article class="box about-card">
+          <span class="about-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+          <h3 class="box__title">Ouvir a página</h3>
+          <p><strong>Ouvir a página</strong> lê o conteúdo em voz alta, do começo ao fim. <strong>Ouvir ao clicar</strong> lê só o trecho ou a imagem em que você clicar. Se você selecionar um texto, aparece o botão <strong>Ouvir trecho</strong>. Os botões só aparecem quando o seu navegador tem voz.</p>
+        </article>
+        <article class="box about-card">
+          <span class="about-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></span>
+          <h3 class="box__title">Alto contraste</h3>
+          <p>Deixa o fundo preto, o texto branco e os botões e links em amarelo, para quem enxerga pouco. Aperte de novo para voltar às cores normais. O botão <strong>Escuro</strong>, ao lado do Portal do Candidato, troca para o tema escuro, mais confortável à noite.</p>
+        </article>
+        <article class="box about-card">
+          <span class="about-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M16 11V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.3 14a1.5 1.5 0 0 1 2.4-1.8L7 14"/></svg></span>
+          <h3 class="box__title">Libras</h3>
+          <p>O botão azul com o símbolo de mãos, no lado direito da tela, abre o <strong>VLibras</strong>, tradutor gratuito do governo federal. Um intérprete virtual traduz para a Língua Brasileira de Sinais o texto que você clicar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atalhos de teclado do eMAG -->
+  <section class="section section--muted" aria-labelledby="teclado">
+    <div class="container about-intro">
+      <div>
+        <h2 class="section__title" id="teclado">Usar o site só com o teclado</h2>
+        <p class="about-intro__text">Todas as páginas funcionam sem mouse. A tecla <kbd>Tab</kbd> passa para o próximo link ou botão e <kbd>Shift</kbd> + <kbd>Tab</kbd> volta. <kbd>Enter</kbd> abre um link e <kbd>Espaço</kbd> marca uma opção. O item escolhido fica com um contorno azul.</p>
+        <p class="about-intro__text">Os atalhos ao lado levam direto para cada parte da página. No Chrome e no Edge, segure <kbd>Alt</kbd> e aperte o número. No Firefox, <kbd>Alt</kbd> + <kbd>Shift</kbd> + número. No Safari, <kbd>Control</kbd> + <kbd>Option</kbd> + número.</p>
+      </div>
+      <dl class="box shortcut-list">
+        <div><dt><kbd>Alt</kbd> + <kbd>1</kbd></dt><dd>Ir para o conteúdo da página</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>2</kbd></dt><dd>Ir para o menu</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>3</kbd></dt><dd>Ir para a busca, nas páginas que têm busca</dd></div>
+        <div><dt><kbd>Alt</kbd> + <kbd>4</kbd></dt><dd>Ir para o rodapé, com endereço e telefone</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leitores">
+    <div class="container about-cards">
+      <article class="box about-card">
+        <span class="about-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h2 class="box__title" id="leitores">Leitores de tela</h2>
+        <p>Quem usa leitor de tela navega pelos títulos, pelas regiões da página (menu, conteúdo, rodapé) e pelos campos dos formulários, que avisam quando há um erro. Opções gratuitas: NVDA no Windows, VoiceOver no iPhone e no Mac, TalkBack no Android.</p>
+      </article>
+      <article class="box about-card">
+        <span class="about-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h2 class="box__title">Atendimento especial na prova</h2>
+        <p>Pessoas com deficiência e quem precisa de algum apoio no dia da prova (prova ampliada, sala de fácil acesso, intérprete de Libras, tempo adicional) pedem isso no próprio formulário de inscrição, na parte <strong>Atendimento</strong>. Confira também o que diz o edital de cada processo.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Canal para relatar barreira: exigido pelo eMAG -->
+  <section class="section section--muted" aria-labelledby="ajuda-a11y">
+    <div class="container">
+      <article class="box">
+        <h2 class="box__title" id="ajuda-a11y">Encontrou alguma dificuldade?</h2>
+        <p style="margin-top:8px">Se alguma parte do site não funcionou para você, fale com a gente. Conte em qual página estava e o que tentou fazer, que corrigimos.</p>
+        <dl class="data-list" style="margin-top:16px">
+          <div><dt>Telefone</dt><dd>(92) 2126-7449, de segunda a sexta, horário comercial</dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:processoseletivocetam@cetam.am.gov.br">processoseletivocetam@cetam.am.gov.br</a></dd></div>
+          <div><dt>Pessoalmente</dt><dd>Av. Pedro Teixeira, 2354, Dom Pedro I, Manaus (AM)</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="rodape" class="site-footer">
+  <svg class="watermark watermark--footer" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <!-- Símbolo da Copec (mesma geometria de assets/Logos/copec-logo.svg): faces azuis em ciano, cinza em azul -->
+        <polygon class="watermark__a" points="71.18,29.6 5.37,21.37 15.8,12.45 81.61,20.68"/>
+        <polygon class="watermark__a" points="27.93,25.95 27.93,68.87 5.37,88.16 5.37,23.13"/>
+        <polygon class="watermark__a" points="28.82,70.4 94.63,78.63 84.2,87.55 18.39,79.32"/>
+        <polygon class="watermark__b" points="83.4,19.14 17.6,10.92 28.03,2 93.83,10.23"/>
+        <polygon class="watermark__b" points="72.07,74.05 72.07,31.13 94.63,11.84 94.63,76.87"/>
+        <polygon class="watermark__b" points="16.6,80.86 82.4,89.08 71.97,98 6.17,89.77"/>
+      </svg>
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="index.html#inicio" aria-label="Concursos COPEC"><img class="brand__logo" src="assets/copec-logo.svg" alt="" width="132" height="40"></a>
+      <p class="site-footer__org">Comissão Permanente de Concursos · CETAM</p>
+      <p style="margin-top:6px">Av. Pedro Teixeira, 2354, Dom Pedro I<br>Manaus (AM), CEP 69040-000</p>
+    </div>
+    <div>
+      <h3>Concursos</h3>
+      <ul><li><a href="index.html#inscricoes">Abertos</a></li><li><a href="processos.html#andamento">Em andamento</a></li><li><a href="processos.html#fechados">Fechados</a></li><li><a href="processos.html#antigos">Antigos</a></li></ul>
+    </div>
+    <div>
+      <h3>Portal do Candidato</h3>
+      <ul><li><a href="criar-conta.html">Criar conta</a></li><li><a href="index.html#entrar">Entrar</a></li><li><a href="index.html#esqueci">Esqueci minha senha</a></li><li><a href="index.html#como-funciona">Como se inscrever</a></li></ul>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <p>Segunda a sexta, horário comercial<br>(92) 2126-7449<br>processoseletivocetam@cetam.am.gov.br</p>
+      <!-- Atalho só do protótipo: sai em produção -->
+      <a class="site-footer__admin" href="admin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Área administrativa</a>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
+    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="acessibilidade.html" aria-current="page">Acessibilidade</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="sessao.js"></script>
+<script>
+{
+  const toast = document.getElementById("toast");
+  let tt;
+  const showToast = m => { toast.textContent = m; toast.classList.add("is-visible"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-visible"), 3200); };
+
+  // Tema (a escolha é compartilhada entre as páginas; tamanho do texto e contraste ficam em acessibilidade.js)
+  const themeBtn = document.getElementById("theme-toggle");
+  const setTheme = mode => {
+    document.body.dataset.theme = mode;
+    const dark = mode === "dark";
+    themeBtn.setAttribute("aria-pressed", dark);
+    themeBtn.setAttribute("aria-label", dark ? "Usar tema claro" : "Usar tema escuro");
+    themeBtn.title = themeBtn.getAttribute("aria-label");
+    themeBtn.querySelector(".theme-toggle__label").textContent = dark ? "Claro" : "Escuro";
+    try { localStorage.setItem("copec-theme", mode); } catch (e) {}
+  };
+  let saved = "light";
+  try { saved = localStorage.getItem("copec-theme") || "light"; } catch (e) {}
+  setTheme(saved);
+  themeBtn.addEventListener("click", () => setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+  document.querySelector(".menu-toggle").addEventListener("click", () => showToast("No celular, o menu abre como painel lateral."));
+}
+</script>
+<script src="leitor.js"></script>
+<script src="acessibilidade.js"></script>
+<!-- VLibras: tradutor de Libras do governo federal (trecho oficial de vlibras.gov.br) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
+</body>
+</html>

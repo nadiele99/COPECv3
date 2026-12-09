@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Aplica antes de desenhar a página as escolhas da barra de acessibilidade (ver acessibilidade.js) */try{var a=localStorage,h=document.documentElement;if(a.getItem("copec-a11y-contraste")==="1")h.dataset.contrast="high";var z=+a.getItem("copec-a11y-fonte");if(z)h.style.zoom=1+z*.08}catch(e){}</script>
 <title>Copec · Processo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,15 +24,28 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </head>
 <body data-theme="light">
 
-<!-- Barra de acessibilidade: controles reais de tamanho de fonte e contraste -->
-<div class="a11y-bar" role="region" aria-label="Acessibilidade">
+<!-- Barra de acessibilidade (padrão eMAG): atalhos de salto à esquerda; texto, leitor de voz,
+     alto contraste e a página de Acessibilidade à direita. Comportamento em acessibilidade.js -->
+<div class="a11y-bar" role="region" aria-label="Barra de acessibilidade">
   <div class="container">
-    <span>Governo do Estado do Amazonas · CETAM</span>
+    <nav class="a11y-bar__skip" aria-label="Atalhos de teclado">
+      <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
+      <a href="#menu" accesskey="2" aria-keyshortcuts="Alt+2"><span class="sr-only">Ir para o </span>Menu <kbd aria-hidden="true">2</kbd></a>
+      <a href="#find-q" accesskey="3" aria-keyshortcuts="Alt+3"><span class="sr-only">Ir para a </span>Busca <kbd aria-hidden="true">3</kbd></a>
+      <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
+    </nav>
     <div class="a11y-bar__tools">
-      <span>Tamanho do texto</span>
+      <span class="a11y-bar__label">Tamanho do texto</span>
       <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
       <button type="button" data-font="0" aria-label="Texto normal">A</button>
       <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
+      <!-- Leitor de voz (leitor.js): só aparece se o navegador tiver voz -->
+      <span class="a11y-bar__reader" data-reader-tools hidden>
+        <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
+        <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </span>
+      <button type="button" class="a11y-bar__contrast" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+      <a class="a11y-bar__link" href="acessibilidade.html">Acessibilidade</a>
     </div>
   </div>
 </div>
@@ -39,7 +53,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html#inicio" aria-label="Concursos COPEC, página inicial"><img class="brand__logo" src="assets/copec-logo.svg" alt="Concursos COPEC" width="132" height="40"></a>
-    <nav class="main-nav" aria-label="Principal">
+    <nav class="main-nav" id="menu" aria-label="Principal">
       <a href="index.html#inicio" >Início</a>
       <a href="index.html#inscricoes">Inscrições abertas</a>
       <a href="processos.html">Acompanhe</a>
@@ -127,7 +141,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </section>
 </main>
 
-<footer class="site-footer">
+<footer id="rodape" class="site-footer">
   <svg class="watermark watermark--footer" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <!-- Símbolo da Copec (mesma geometria de assets/Logos/copec-logo.svg): faces azuis em ciano, cinza em azul -->
         <polygon class="watermark__a" points="71.18,29.6 5.37,21.37 15.8,12.45 81.61,20.68"/>
@@ -160,7 +174,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
   <div class="container site-footer__bottom">
     <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
-    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a></span>
+    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="acessibilidade.html">Acessibilidade</a></span>
   </div>
 </footer>
 
@@ -341,13 +355,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
   render();
 
-  // Tamanho do texto e tema: iguais aos da home (a escolha de tema é compartilhada)
-  let scale = 0;
-  document.querySelectorAll("[data-font]").forEach(b => b.addEventListener("click", () => {
-    const v = Number(b.dataset.font);
-    scale = v === 0 ? 0 : Math.max(-1, Math.min(3, scale + v));
-    document.documentElement.style.zoom = 1 + scale * 0.08;
-  }));
+  // Tema (a escolha é compartilhada entre as páginas; tamanho do texto e contraste ficam em acessibilidade.js)
   const themeBtn = document.getElementById("theme-toggle");
   const setTheme = mode => {
     document.body.dataset.theme = mode;
@@ -365,5 +373,14 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   document.querySelector(".menu-toggle").addEventListener("click", () => showToast("No celular, o menu abre como painel lateral."));
 }
 </script>
+<script src="leitor.js"></script>
+<script src="acessibilidade.js"></script>
+<!-- VLibras: tradutor de Libras do governo federal (trecho oficial de vlibras.gov.br) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
 </body>
 </html>

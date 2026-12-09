@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Aplica antes de desenhar a página as escolhas da barra de acessibilidade (ver acessibilidade.js) */try{var a=localStorage,h=document.documentElement;if(a.getItem("copec-a11y-contraste")==="1")h.dataset.contrast="high";var z=+a.getItem("copec-a11y-fonte");if(z)h.style.zoom=1+z*.08}catch(e){}</script>
 <title>Copec · Portal do Candidato</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,15 +24,27 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </head>
 <body data-theme="light">
 
-<!-- Barra de acessibilidade: controles reais de tamanho de fonte e contraste -->
-<div class="a11y-bar" role="region" aria-label="Acessibilidade">
+<!-- Barra de acessibilidade (padrão eMAG): atalhos de salto à esquerda; texto, leitor de voz,
+     alto contraste e a página de Acessibilidade à direita. Comportamento em acessibilidade.js -->
+<div class="a11y-bar" role="region" aria-label="Barra de acessibilidade">
   <div class="container container--full">
-    <span>Governo do Estado do Amazonas · CETAM</span>
+    <nav class="a11y-bar__skip" aria-label="Atalhos de teclado">
+      <a href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1"><span class="sr-only">Ir para o </span>Conteúdo <kbd aria-hidden="true">1</kbd></a>
+      <a href="#portal-menu" accesskey="2" aria-keyshortcuts="Alt+2"><span class="sr-only">Ir para o </span>Menu <kbd aria-hidden="true">2</kbd></a>
+      <a href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4"><span class="sr-only">Ir para o </span>Rodapé <kbd aria-hidden="true">4</kbd></a>
+    </nav>
     <div class="a11y-bar__tools">
-      <span>Tamanho do texto</span>
+      <span class="a11y-bar__label">Tamanho do texto</span>
       <button type="button" data-font="-1" aria-label="Diminuir texto">A−</button>
       <button type="button" data-font="0" aria-label="Texto normal">A</button>
       <button type="button" data-font="1" aria-label="Aumentar texto">A+</button>
+      <!-- Leitor de voz (leitor.js): só aparece se o navegador tiver voz -->
+      <span class="a11y-bar__reader" data-reader-tools hidden>
+        <button type="button" class="a11y-bar__listen" data-reader="page" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Ouvir a página</span></button>
+        <button type="button" class="a11y-bar__listen" data-reader="pick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.04 9.68a.5.5 0 0 1 .64-.64l11 4.5a.5.5 0 0 1-.06.95l-4.21 1.09a2 2 0 0 0-1.43 1.43l-1.09 4.21a.5.5 0 0 1-.95.06z"/></svg><span>Ouvir ao clicar</span></button>
+      </span>
+      <button type="button" class="a11y-bar__contrast" data-contrast-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+      <a class="a11y-bar__link" href="acessibilidade.html">Acessibilidade</a>
     </div>
   </div>
 </div>
@@ -192,13 +205,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <section class="box" aria-labelledby="d-pessoais">
             <div class="box__head"><h2 class="box__title" id="d-pessoais">Dados pessoais</h2></div>
             <div class="form-grid">
-              <div class="field field--full"><label for="f-nome">Nome completo</label><input class="input" id="f-nome" name="nome" required><span class="field__error">Preencha o nome completo.</span></div>
+              <div class="field field--full"><label for="f-nome">Nome completo</label><input class="input" id="f-nome" autocomplete="name" name="nome" required><span class="field__error" id="f-nome-erro">Preencha o nome completo.</span></div>
               <div class="field"><label for="f-cpf">CPF</label><input class="input" id="f-cpf" name="cpf" readonly aria-describedby="cpf-hint"><span class="field__hint" id="cpf-hint">Para corrigir o CPF, fale com o atendimento.</span></div>
-              <div class="field"><label for="f-nasc">Data de nascimento</label><input class="input" id="f-nasc" name="nasc" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" required data-check="date"><span class="field__error">Use o formato dia/mês/ano.</span></div>
-              <div class="field"><label for="f-sexo">Sexo</label><select class="select" id="f-sexo" name="sexo"><option>Feminino</option><option>Masculino</option></select></div>
+              <div class="field"><label for="f-nasc">Data de nascimento</label><input class="input" id="f-nasc" autocomplete="bday" name="nasc" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" required data-check="date"><span class="field__error" id="f-nasc-erro">Use o formato dia/mês/ano.</span></div>
+              <div class="field"><label for="f-sexo">Sexo</label><select class="select" id="f-sexo" autocomplete="sex" name="sexo"><option>Feminino</option><option>Masculino</option></select></div>
               <div class="field"><label for="f-genero">Gênero</label><select class="select" id="f-genero" name="genero"><option>Mulher cisgênero</option><option>Homem cisgênero</option><option>Mulher transgênero</option><option>Homem transgênero</option><option>Não binário</option><option>Prefiro não informar</option></select></div>
               <div class="field"><label for="f-civil">Estado civil</label><select class="select" id="f-civil" name="civil"><option>Solteira</option><option>Casada</option><option>União estável</option><option>Divorciada</option><option>Viúva</option></select></div>
-              <div class="field"><label for="f-pais">País onde nasceu</label><input class="input" id="f-pais" name="pais" required><span class="field__error">Preencha o país.</span></div>
+              <div class="field"><label for="f-pais">País onde nasceu</label><input class="input" id="f-pais" name="pais" required><span class="field__error" id="f-pais-erro">Preencha o país.</span></div>
               <div class="field field--full"><label for="f-escola">Escolaridade</label><select class="select" id="f-escola" name="escola"><option>Ensino fundamental completo</option><option>Ensino médio completo</option><option>Ensino técnico completo</option><option>Ensino superior completo</option><option>Pós-graduação</option></select></div>
             </div>
           </section>
@@ -207,7 +220,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
             <div class="box__head"><h2 class="box__title" id="d-doc">Documento de identidade</h2></div>
             <div class="form-grid">
               <div class="field"><label for="f-rg">RG</label><input class="input" id="f-rg" name="rg" inputmode="numeric"></div>
-              <div class="field"><label for="f-rgData">Data de emissão</label><input class="input" id="f-rgData" name="rgData" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" data-check="date"><span class="field__error">Use o formato dia/mês/ano.</span></div>
+              <div class="field"><label for="f-rgData">Data de emissão</label><input class="input" id="f-rgData" name="rgData" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" data-check="date"><span class="field__error" id="f-rgData-erro">Use o formato dia/mês/ano.</span></div>
               <div class="field"><label for="f-rgOrgao">Órgão emissor</label><input class="input" id="f-rgOrgao" name="rgOrgao" placeholder="Ex.: SSP"></div>
               <div class="field field--sm"><label for="f-rgUf">UF do RG</label><select class="select" id="f-rgUf" name="rgUf"></select></div>
               <div class="field field--full"><label for="f-mae">Nome da mãe</label><input class="input" id="f-mae" name="mae"></div>
@@ -217,15 +230,15 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <section class="box" aria-labelledby="d-end">
             <div class="box__head"><h2 class="box__title" id="d-end">Endereço e contato</h2></div>
             <div class="form-grid">
-              <div class="field field--sm"><label for="f-cep">CEP</label><input class="input" id="f-cep" name="cep" inputmode="numeric" maxlength="9" required><span class="field__error">Preencha o CEP.</span></div>
-              <div class="field field--full"><label for="f-rua">Endereço</label><input class="input" id="f-rua" name="rua" required><span class="field__error">Preencha o endereço.</span></div>
-              <div class="field field--sm"><label for="f-num">Número</label><input class="input" id="f-num" name="num" required><span class="field__error">Preencha o número.</span></div>
-              <div class="field"><label for="f-comp">Complemento <span class="field__opt">(opcional)</span></label><input class="input" id="f-comp" name="comp"></div>
-              <div class="field"><label for="f-bairro">Bairro</label><input class="input" id="f-bairro" name="bairro" required><span class="field__error">Preencha o bairro.</span></div>
-              <div class="field"><label for="f-cidade">Cidade</label><input class="input" id="f-cidade" name="cidade" required><span class="field__error">Preencha a cidade.</span></div>
-              <div class="field field--sm"><label for="f-uf">UF</label><select class="select" id="f-uf" name="uf"></select></div>
-              <div class="field"><label for="f-tel">Telefone principal</label><input class="input" id="f-tel" name="tel" inputmode="tel" required><span class="field__error">Preencha o telefone.</span></div>
-              <div class="field"><label for="f-email">E-mail</label><input class="input" id="f-email" name="email" type="email" required><span class="field__error">Informe um e-mail válido.</span></div>
+              <div class="field field--sm"><label for="f-cep">CEP</label><input class="input" id="f-cep" autocomplete="postal-code" name="cep" inputmode="numeric" maxlength="9" required><span class="field__error" id="f-cep-erro">Preencha o CEP.</span></div>
+              <div class="field field--full"><label for="f-rua">Endereço</label><input class="input" id="f-rua" autocomplete="address-line1" name="rua" required><span class="field__error" id="f-rua-erro">Preencha o endereço.</span></div>
+              <div class="field field--sm"><label for="f-num">Número</label><input class="input" id="f-num" name="num" required><span class="field__error" id="f-num-erro">Preencha o número.</span></div>
+              <div class="field"><label for="f-comp">Complemento <span class="field__opt">(opcional)</span></label><input class="input" id="f-comp" autocomplete="address-line2" name="comp"></div>
+              <div class="field"><label for="f-bairro">Bairro</label><input class="input" id="f-bairro" autocomplete="address-level3" name="bairro" required><span class="field__error" id="f-bairro-erro">Preencha o bairro.</span></div>
+              <div class="field"><label for="f-cidade">Cidade</label><input class="input" id="f-cidade" autocomplete="address-level2" name="cidade" required><span class="field__error" id="f-cidade-erro">Preencha a cidade.</span></div>
+              <div class="field field--sm"><label for="f-uf">UF</label><select class="select" id="f-uf" autocomplete="address-level1" name="uf"></select></div>
+              <div class="field"><label for="f-tel">Telefone principal</label><input class="input" id="f-tel" autocomplete="tel-national" name="tel" inputmode="tel" required><span class="field__error" id="f-tel-erro">Preencha o telefone.</span></div>
+              <div class="field"><label for="f-email">E-mail</label><input class="input" id="f-email" autocomplete="email" name="email" type="email" required><span class="field__error" id="f-email-erro">Informe um e-mail válido.</span></div>
             </div>
           </section>
           <div class="form-actions form-actions--end"><button class="btn btn--default btn--lg" type="submit">Salvar alterações</button></div>
@@ -242,19 +255,19 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <div class="field">
             <label for="s-atual">Senha atual</label>
             <div class="input-group"><input class="input" id="s-atual" type="password" autocomplete="current-password" required><button class="input-group__btn" type="button" data-show="s-atual" aria-pressed="false">Mostrar</button></div>
-            <span class="field__error">Digite sua senha atual.</span>
+            <span class="field__error" id="s-atual-erro">Digite sua senha atual.</span>
           </div>
           <!-- Linha tracejada separa a senha atual da nova -->
           <hr class="form-divider">
           <div class="field">
             <label for="s-nova">Nova senha</label>
             <div class="input-group"><input class="input" id="s-nova" type="password" autocomplete="new-password" required aria-describedby="pw-rules"><button class="input-group__btn" type="button" data-show="s-nova" aria-pressed="false">Mostrar</button></div>
-            <span class="field__error">A nova senha ainda não cumpre todas as regras abaixo.</span>
+            <span class="field__error" id="s-nova-erro">A nova senha ainda não cumpre todas as regras abaixo.</span>
           </div>
           <div class="field">
             <label for="s-conf">Confirme a nova senha</label>
             <div class="input-group"><input class="input" id="s-conf" type="password" autocomplete="new-password" required><button class="input-group__btn" type="button" data-show="s-conf" aria-pressed="false">Mostrar</button></div>
-            <span class="field__error">As senhas não são iguais.</span>
+            <span class="field__error" id="s-conf-erro">As senhas não são iguais.</span>
           </div>
           <!-- Regras da nova senha ficam depois da confirmação, valendo para os dois campos -->
           <ul class="pw-rules" id="pw-rules" aria-live="polite">
@@ -270,7 +283,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 </main>
 
 
-<footer class="site-footer site-footer--compact">
+<footer id="rodape" class="site-footer site-footer--compact">
   <svg class="watermark watermark--footer" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <!-- Símbolo da Copec (mesma geometria de assets/Logos/copec-logo.svg): faces azuis em ciano, cinza em azul -->
         <polygon class="watermark__a" points="71.18,29.6 5.37,21.37 15.8,12.45 81.61,20.68"/>
@@ -282,7 +295,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       </svg>
   <div class="container container--full site-footer__bottom">
     <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
-    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a> · <a href="admin.html">Área administrativa</a></span>
+    <span><a href="sobre.html">Sobre a Copec</a> · <a href="#privacidade">Política de privacidade</a> · <a href="acessibilidade.html">Acessibilidade</a> · <a href="admin.html">Área administrativa</a></span>
   </div>
 </footer>
 
@@ -551,13 +564,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     route();
   }
 
-  // Tamanho do texto e tema: iguais aos da home (a escolha de tema é compartilhada)
-  let scale = 0;
-  document.querySelectorAll("[data-font]").forEach(b => b.addEventListener("click", () => {
-    const v = Number(b.dataset.font);
-    scale = v === 0 ? 0 : Math.max(-1, Math.min(3, scale + v));
-    document.documentElement.style.zoom = 1 + scale * 0.08;
-  }));
+  // Tema (a escolha é compartilhada entre as páginas; tamanho do texto e contraste ficam em acessibilidade.js)
   const themeBtn = document.getElementById("theme-toggle");
   const setTheme = mode => {
     document.body.dataset.theme = mode;
@@ -574,5 +581,14 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   themeBtn.addEventListener("click", () => setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
 }
 </script>
+<script src="leitor.js"></script>
+<script src="acessibilidade.js"></script>
+<!-- VLibras: tradutor de Libras do governo federal (trecho oficial de vlibras.gov.br) -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
 </body>
 </html>
