@@ -76,10 +76,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <span class="portal-nav__cpf" id="nav-cpf"></span>
       </div>
       <nav class="portal-nav__list">
-        <a href="#abertas" data-nav="abertas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Inscrições abertas</a>
         <a href="#inscricoes" data-nav="inscricoes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Minhas inscrições<span class="portal-nav__count" id="nav-count"></span></a>
+        <a href="#abertas" data-nav="abertas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Fazer nova inscrição</a>
         <a href="#dados" data-nav="dados">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Dados cadastrais</a>
         <a href="#senha" data-nav="senha">
@@ -96,8 +96,9 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       <!-- 1. Inscrições abertas: o mesmo componente da home (abertos.js) -->
       <section class="portal-view" data-view="abertas" id="inscricoes-abertas" aria-labelledby="v-abertas">
         <div class="portal-view__head">
-          <h1 class="portal-view__title" id="v-abertas">Inscrições abertas</h1>
-          <p class="portal-view__lead">Concursos, processos seletivos e cursos com inscrição aberta agora. Toque em um para ver os detalhes.</p>
+          <p class="portal-view__kicker">Inscrições abertas agora</p>
+          <h1 class="portal-view__title" id="v-abertas">Fazer nova inscrição</h1>
+          <p class="portal-view__lead">Escolha um concurso, processo seletivo ou curso para se inscrever. Os que você já se inscreveu ficam em Minhas inscrições.</p>
         </div>
         <div class="toolbar">
           <form class="search" role="search" id="search-form">
@@ -133,9 +134,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
       <!-- 2. Minhas inscrições -->
       <section class="portal-view" data-view="inscricoes" aria-labelledby="v-insc" hidden>
-        <div class="portal-view__head">
-          <h1 class="portal-view__title" id="v-insc">Minhas inscrições</h1>
-          <p class="portal-view__lead">Só os processos e cursos em que você se inscreveu. Abra uma inscrição para ver eventos, arquivos, pagamento e pedir correção de dados.</p>
+        <div class="portal-view__head portal-view__head--action">
+          <div>
+            <h1 class="portal-view__title" id="v-insc">Minhas inscrições</h1>
+            <p class="portal-view__lead">Acompanhe as inscrições que você já fez: o que falta fazer, resultados, arquivos e pagamento.</p>
+          </div>
+          <a class="btn btn--outline" href="#abertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Fazer nova inscrição</a>
         </div>
         <ul class="my-list" id="my-list"></ul>
       </section>
@@ -352,21 +356,35 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     });
 
     // 2. Minhas inscrições
+    // Próximo passo de cada inscrição: o que a pessoa precisa fazer ou esperar agora
+    const nextStep = (x, p) => {
+      if (p.phase === "aberto" && x.pay === "pendente") return {cls: "warn", text: `Pague a taxa de ${p.fee} para confirmar a inscrição`, action: "Pagar agora", tab: "pagamento"};
+      if (p.phase === "aberto") return {cls: "ok", text: `Inscrição confirmada. As inscrições terminam em ${fmt(p.end)}; depois saem os resultados`, action: "Ver cronograma", tab: "resumo"};
+      if (p.phase === "andamento") return {cls: "info", text: p.events[0] ? `Novo: ${p.events[0][1]}` : "Acompanhe os resultados e recursos", action: "Ver eventos", tab: "eventos"};
+      if (p.phase === "fechado") return {cls: "done", text: "Resultado final publicado", action: "Ver arquivos", tab: "arquivos"};
+      return {cls: "done", text: "Processo arquivado, só para consulta", action: "Ver arquivos", tab: "arquivos"};
+    };
     const renderMine = () => {
       const list = S.enrollments();
       document.getElementById("my-list").innerHTML = list.length ? list.map(x => {
         const p = procOf(x.proc); if (!p) return "";
-        const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay];
-        return `<li><a class="my-card" href="#inscricao/${esc(x.num)}">
-          <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
-          <span class="my-card__body">
-            <span class="org__name">${esc(p.orgName)}</span>
-            <strong class="my-card__title">${esc(p.title)}</strong>
-            <span class="my-card__meta"><span>${esc(x.cargo)}</span><span>Inscrição ${esc(x.num)}</span><span>Feita em ${fmt(x.date)}</span></span>
-          </span>
-          <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span><span class="badge badge--${yc}">${yl}</span></span>
-        </a></li>`;
-      }).join("") : `<li class="empty">Você ainda não tem inscrições.<br><a class="btn btn--link" href="#abertas">Ver inscrições abertas</a></li>`;
+        const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay], n = nextStep(x, p);
+        return `<li class="my-card">
+          <a class="my-card__main" href="#inscricao/${esc(x.num)}">
+            <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
+            <span class="my-card__body">
+              <span class="org__name">${esc(p.orgName)}</span>
+              <strong class="my-card__title">${esc(p.title)}</strong>
+              <span class="my-card__meta"><span>${esc(x.cargo)}</span><span>Inscrição ${esc(x.num)}</span><span>Feita em ${fmt(x.date)}</span></span>
+            </span>
+            <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span><span class="badge badge--${yc}">${yl}</span></span>
+          </a>
+          <a class="my-card__next my-card__next--${n.cls}" href="#inscricao/${esc(x.num)}/${n.tab}">
+            <span class="my-card__next-label">Próximo passo</span><span class="my-card__next-text">${esc(n.text)}</span>
+            <span class="my-card__next-action">${n.action}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+          </a>
+        </li>`;
+      }).join("") : `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`;
     };
 
     // 2a. Detalhe de uma inscrição, em abas
@@ -518,17 +536,17 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
     // Telas pelo endereço
     const route = () => {
-      const [view, arg] = (location.hash.slice(1) || "abertas").split("/");
-      const key = ["abertas", "inscricoes", "inscricao", "dados", "senha"].includes(view) ? view : "abertas";
+      const [view, arg, sub] = (location.hash.slice(1) || "inscricoes").split("/");
+      const key = ["abertas", "inscricoes", "inscricao", "dados", "senha"].includes(view) ? view : "inscricoes";
       document.querySelectorAll(".portal-view").forEach(v => v.hidden = v.dataset.view !== key);
       document.querySelectorAll("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (key === "inscricao" ? "inscricoes" : key)));
       document.querySelectorAll("[data-nav][aria-current]").forEach(a => a.setAttribute("aria-current", "page"));
       if (key === "abertas") abertos.refresh();
       if (key === "inscricoes") renderMine();
-      if (key === "inscricao") { if (cur !== arg) tab = "resumo"; cur = decodeURIComponent(arg || ""); renderDetail(); }
+      if (key === "inscricao") { if (cur !== arg || sub) tab = tabs[sub] ? sub : "resumo"; cur = decodeURIComponent(arg || ""); renderDetail(); }
       if (key === "dados") { fillDados(); renderPhoto(); }
       renderUser();
-      document.title = `Copec · Portal do Candidato · ${{abertas:"Inscrições abertas", inscricoes:"Minhas inscrições", inscricao:"Inscrição", dados:"Dados cadastrais", senha:"Alterar senha"}[key]}`;
+      document.title = `Copec · Portal do Candidato · ${{abertas:"Fazer nova inscrição", inscricoes:"Minhas inscrições", inscricao:"Inscrição", dados:"Dados cadastrais", senha:"Alterar senha"}[key]}`;
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", route);
