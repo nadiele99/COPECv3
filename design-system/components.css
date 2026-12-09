@@ -807,3 +807,6 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 .auth__help a{color:var(--primary);font-weight:500}
 .watermark--auth{width:clamp(320px,36vw,520px);left:auto;right:-120px;bottom:-180px;opacity:.06}
 @media (max-width:560px){.auth{padding-block:var(--space-6) 48px;align-items:start}.auth__title{font-size:22px}}
+
+/* Separador tracejado entre grupos de campos do mesmo formulário (ex.: senha atual / nova senha) */
+.form-divider{border:0;border-top:1.5px dashed color-mix(in srgb,var(--muted-foreground) 45%,transparent);margin:var(--space-4) 0 var(--space-3);height:0}
