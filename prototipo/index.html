@@ -750,6 +750,109 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
 .doc-preview__actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
 @media (max-width:560px){.doc-preview__actions .btn{flex:1 1 100%}}
 
+/* Portal do Candidato: menu lateral fixo ao rolar + área de conteúdo.
+   Foto (ou iniciais), nome e CPF ficam em evidência no topo do menu. */
+.portal{display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;align-items:start;padding-block:28px 64px}
+.portal-nav{position:sticky;top:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 12px 12px}
+.portal-nav__user{display:grid;justify-items:center;text-align:center;gap:4px;padding:0 8px 18px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+.portal-nav__photo{border-radius:50%;margin-bottom:8px;outline-offset:3px}
+.portal-nav__avatar{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--primary-foreground);font-size:28px;font-weight:700;box-shadow:0 0 0 4px var(--primary-soft)}
+.portal-nav__avatar--photo{object-fit:cover;background:var(--muted)}
+.portal-nav__name{font-size:16px;line-height:1.3;color:var(--foreground)}
+.portal-nav__cpf{font-size:13px;color:var(--muted-foreground)}
+.portal-nav__list{display:grid;gap:2px}
+.portal-nav__list a,.portal-nav__out{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--foreground);font:500 15px var(--font-sans);text-decoration:none;text-align:left;cursor:pointer}
+.portal-nav__list svg{width:20px;height:20px;flex:none;color:var(--muted-foreground)}
+.portal-nav__list a:hover,.portal-nav__out:hover{background:var(--accent)}
+.portal-nav__list a[aria-current]{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.portal-nav__list a[aria-current] svg{color:var(--primary)}
+.portal-nav__count{margin-left:auto;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--muted);font-size:12px;font-weight:600;display:grid;place-items:center;color:var(--muted-foreground)}
+.portal-nav__count:empty{display:none}
+.portal-nav__sep{height:1px;background:var(--border);margin:8px 4px}
+.portal-nav__out{color:var(--destructive);width:100%}
+.portal-nav__out svg{color:var(--destructive)}
+.portal-view__head{margin-bottom:20px}
+.portal-view__title{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--brand-heading)}
+.portal-view__lead{margin-top:6px;color:var(--muted-foreground);max-width:68ch}
+.portal .browse{grid-template-columns:minmax(0,1fr) minmax(280px,360px)}
+.portal-narrow{max-width:560px}
+.portal-gate{max-width:560px;margin:0 auto;text-align:center}
+.portal-gate .done-actions{justify-content:center}
+.portal-back{margin-bottom:12px;padding-left:6px}
+.portal-back svg{width:18px;height:18px}
+.form-actions--end{justify-content:flex-end}
+.field__opt{font-weight:400;color:var(--muted-foreground)}
+.site-footer--compact .site-footer__bottom{border-top:0}
+.user-menu__avatar--photo{object-fit:cover;padding:0}
+
+/* Minhas inscrições: um card por inscrição, com situação do processo e do pagamento */
+.my-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.my-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);color:var(--card-foreground);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.my-card:hover{border-color:color-mix(in srgb,var(--primary) 35%,var(--border));box-shadow:var(--shadow-md)}
+.my-card__body{display:grid;gap:4px;min-width:0}
+.my-card__title{font-size:17px;line-height:1.3;font-weight:600}
+.my-card__meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted-foreground)}
+.my-card__side{display:grid;gap:6px;justify-items:end}
+.insc-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px}
+.insc-head .org__logo{width:56px;height:56px}
+.insc-head__title{font-size:clamp(19px,2.4vw,23px);font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.insc-head__meta{color:var(--muted-foreground);font-size:14px;margin-top:4px}
+.insc-head__badges{display:grid;gap:6px;justify-items:end}
+#det-tabs{margin-bottom:12px}
+.det-sub{font-size:16px;font-weight:600;margin:22px 0 8px}
+.det-empty{color:var(--muted-foreground)}
+.notice--warn{background:var(--warning-soft);border-left-color:var(--warning)}
+.pay{display:grid;gap:4px;padding:18px;border-radius:var(--radius-md);background:var(--muted)}
+.pay__label{font-size:13px;color:var(--muted-foreground)}
+.pay__value{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.pay--ok{background:var(--success-soft);color:var(--success)}
+.pay--ok span{color:var(--foreground)}
+.pay__code{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:12px 14px;border:1px dashed var(--border);border-radius:var(--radius-sm)}
+.pay__code span{font-size:13px;color:var(--muted-foreground);width:100%}
+.pay__code code{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.box ul.fix-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.fix-list:empty{display:none}
+.fix-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--muted)}
+.fix-list li div{display:grid;gap:2px}
+.fix-list small{color:var(--muted-foreground)}
+
+/* Foto do candidato em Dados cadastrais */
+.photo-edit{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.photo-edit__img{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--primary-foreground);font-size:36px;font-weight:700;box-shadow:0 0 0 4px var(--primary-soft)}
+.photo-edit__img--photo{object-fit:cover;background:var(--muted)}
+.photo-edit__body{flex:1;min-width:220px;display:grid;gap:12px;color:var(--muted-foreground)}
+.photo-edit__actions{display:flex;gap:8px;flex-wrap:wrap}
+.photo-edit__actions label{cursor:pointer}
+.photo-edit__actions label:focus-within{outline:2px solid var(--ring);outline-offset:2px}
+
+@media (max-width:900px){
+  .portal{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}
+  .portal-nav{position:static;padding:14px}
+  .portal-nav__user{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:12px;padding:0 4px 12px}
+  .portal-nav__photo{grid-row:span 2;margin:0}
+  .portal-nav__avatar{width:52px;height:52px;font-size:18px}
+  .portal-nav__list{display:flex;overflow-x:auto;gap:4px;scrollbar-width:thin}
+  .portal-nav__list a,.portal-nav__out{flex:none;white-space:nowrap}
+  .portal-nav__sep{width:1px;height:auto;margin:6px 2px}
+  .my-card,.insc-head{grid-template-columns:auto minmax(0,1fr)}
+  .my-card__side,.insc-head__badges{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-items:start}
+}
+
+/* Inscrições abertas em modo gaveta (Portal): lista em largura total; o painel abre pela direita */
+.browse.browse--sheet{grid-template-columns:minmax(0,1fr)}
+.browse--sheet .proc-panel{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(520px,100vw);z-index:40;max-height:none;border-radius:0;border:0;border-left:1px solid var(--border);box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .25s ease;visibility:hidden}
+.browse--sheet .proc-panel.is-open{transform:none;visibility:visible}
+.browse--sheet .proc-panel.is-revealed{animation:none}
+.browse--sheet .proc-panel.is-empty{display:none}
+.browse--sheet .proc-panel__close{display:inline-flex;position:absolute;top:12px;left:12px;z-index:1}
+.browse--sheet .proc-panel__head{padding-top:56px}
+body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:39;background:rgb(15 23 42 / .45)}
+.portal .done-actions{justify-content:flex-start}
+.portal .portal-gate .done-actions{justify-content:center}
+.portal-nav__photo{text-decoration:none}
+.portal-view>.box+.signup,.portal-view>.box+form{margin-top:16px}
+.input[readonly]{background:var(--muted);color:var(--muted-foreground)}
+
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -833,7 +936,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
         <div class="portal-card__signed">
           <p>Olá, <strong data-user-first></strong>. Suas inscrições, boletos e local de prova estão no Portal.</p>
-          <a class="btn btn--default btn--lg" href="#portal" data-toast="Aqui abre o Portal do Candidato: suas inscrições, boletos e local de prova.">Ir para o Portal do Candidato</a>
+          <a class="btn btn--default btn--lg" href="portal.html">Ir para o Portal do Candidato</a>
         </div>
 
         <p class="portal-card__or">ou entre com sua conta</p>
@@ -1003,165 +1106,21 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
 <script src="processos.js"></script>
 <script src="sessao.js"></script>
+<script src="abertos.js"></script>
 <script>
 {
-  // Dados de exemplo montados a partir de processos reais publicados pela Copec,
-  // com datas ajustadas para simular inscrições abertas. Na integração, vêm da API.
-  const today = new Date(2026, 11, 4);
-  // dados em processos.js (compartilhado com processo.html); a home lista só os com inscrição aberta
-  const procs = window.COPEC.procs.filter(p => p.phase === "aberto");
-
+  const dialog = document.getElementById("auth-dialog");
+  // Inscrições abertas: componente compartilhado com o Portal do Candidato (abertos.js)
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const parse = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); };
-  const fmt = dt => dt.toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit"});
-  const DAY = 864e5;
-  const num = s => Number(String(s).replace(/\D/g, "")) || 0;
-
-  // O prazo decide o badge: até 7 dias vira "Termina em N dias"
-  const status = p => {
-    const left = Math.round((parse(p.end) - today) / DAY);
-    if (left <= 0) return {cls:"closing", label:"Último dia", left:0};
-    if (left <= 7) return {cls:"closing", label:`Termina em ${left} ${left === 1 ? "dia" : "dias"}`, left};
-    if (p.exemption) return {cls:"open", label:"Inscrição isenta", left};
-    return {cls:"open", label:"Inscrições abertas", left};
-  };
-
-  const listEl = document.getElementById("open-list");
-  const panel = document.getElementById("proc-panel");
-  const countEl = document.getElementById("result-count");
-  const mqSheet = window.matchMedia("(max-width:1000px)");
-  const state = {q:"", type:"", sort:"deadline", sel:null};
-
-  const visible = () => {
-    const q = state.q.trim().toLowerCase();
-    let r = procs.filter(p => (!state.type || p.type === state.type) &&
-      (!q || [p.title, p.orgName, p.city, p.roles.join(" ")].join(" ").toLowerCase().includes(q)));
-    const by = {deadline:(a,b) => parse(a.end) - parse(b.end), recent:(a,b) => parse(b.published) - parse(a.published), spots:(a,b) => num(b.spots) - num(a.spots)};
-    return r.sort(by[state.sort]);
-  };
-
-  const renderList = () => {
-    const r = visible();
-    countEl.textContent = r.length === 1 ? "1 processo encontrado" : `${r.length} processos encontrados`;
-    if (!r.length) {
-      listEl.innerHTML = `<div class="empty">Nenhum processo com inscrição aberta para essa busca.<br><button class="btn btn--link" type="button" data-clear>Limpar busca e filtros</button></div>`;
-      return;
+  const abertos = window.CopecAbertos.mount(document.getElementById("inscricoes"), {
+    // Logado: vai direto para o formulário de inscrição; sem login, o diálogo explica o caminho
+    onEnroll: p => {
+      if (window.CopecSession.get()) { location.href = `inscricao.html#${p.id}`; return; }
+      document.getElementById("auth-target").textContent = `Inscrição escolhida: ${p.title}`;
+      abertos.closeSheet();
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
     }
-    // nada vem selecionado: o painel só abre quando a pessoa escolhe um processo
-    if (!r.some(p => p.id === state.sel)) state.sel = null;
-    listEl.innerHTML = r.map(p => {
-      const st = status(p);
-      return `<button class="proc-card" type="button" data-id="${esc(p.id)}" aria-current="${p.id === state.sel}" aria-controls="proc-panel">
-        <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
-        <span class="org__name">${esc(p.orgName)}</span>
-        <span class="proc-card__side"><span class="badge badge--${st.cls}">${esc(st.label)}</span><span class="proc-card__fee">Taxa<strong>${esc(p.fee)}</strong></span></span>
-        <span class="proc-card__title">${esc(p.title)}</span>
-        <span class="proc-card__meta"><span>${esc(p.city)}</span><span>${esc(p.spots)} vagas</span><span>Inscrições até ${esc(fmt(parse(p.end)))}</span></span>
-      </button>`;
-    }).join("");
-  };
-
-  const renderPanel = () => {
-    const p = procs.find(x => x.id === state.sel);
-    if (!p) {
-      panel.classList.add("is-empty");
-      panel.removeAttribute("aria-labelledby");
-      panel.innerHTML = `
-        <div class="proc-panel__empty">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <p class="proc-panel__empty-title">Escolha um processo na lista</p>
-          <p>Os detalhes, o cronograma e o botão de inscrição aparecem aqui.</p>
-        </div>`;
-      return;
-    }
-    panel.classList.remove("is-empty");
-    panel.setAttribute("aria-labelledby", "panel-title");
-    const todayKey = `${String(today.getDate()).padStart(2,"0")}/${String(today.getMonth()+1).padStart(2,"0")}`;
-    // marca no cronograma o que já passou e a próxima etapa
-    const toDate = dm => { const [d,m] = dm.split("/").map(Number); return new Date(m < today.getMonth()+1 - 6 ? today.getFullYear()+1 : today.getFullYear(), m-1, d); };
-    let nowSet = false;
-    const steps = p.steps.map(([d,t]) => {
-      const past = toDate(d) < today && d !== todayKey;
-      let cls = past ? "is-past" : "";
-      if (!past && !nowSet) { cls = "is-now"; nowSet = true; }
-      return `<li class="${cls}"><time>${esc(d)}</time><span>${esc(t)}</span></li>`;
-    }).join("");
-    panel.innerHTML = `
-      <button class="btn btn--outline proc-panel__close" type="button" data-close-panel>Voltar à lista</button>
-      <div class="proc-panel__head">
-        <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
-        <h3 class="proc-panel__title" id="panel-title">${esc(p.title)}</h3>
-        <p class="org__name" style="margin-top:6px">${esc(p.orgName)}</p>
-      </div>
-      <div class="proc-panel__body">
-        <dl class="facts">
-          <div><dt>Inscrições</dt><dd>${esc(fmt(parse(p.start)))} a ${esc(fmt(parse(p.end)))}</dd></div>
-          <div><dt>Taxa</dt><dd>${esc(p.fee)}</dd></div>
-          <div><dt>Vagas</dt><dd>${esc(p.spots)}</dd></div>
-          <div><dt>Escolaridade</dt><dd>${esc(p.level)}</dd></div>
-        </dl>
-        <h4>Sobre o processo</h4>
-        <p>${esc(p.about)}</p>
-        <h4>Cargos e cursos</h4>
-        <ul>${p.roles.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-        <h4>Requisitos</h4>
-        <ul>${p.reqs.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-        <h4>Cronograma</h4>
-        <ul class="timeline">${steps}</ul>
-        <!-- Hiperlink para a página do processo, onde ficam todos os eventos e arquivos -->
-        <a class="proc-link" href="processo.html#${esc(p.id)}">
-          <span class="proc-link__text"><strong>Ver andamento e todos os arquivos</strong>
-          <span>${p.events.length} ${p.events.length === 1 ? "evento" : "eventos"} · ${p.files.length} ${p.files.length === 1 ? "arquivo" : "arquivos"}</span></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </a>
-        <h4>Dúvidas sobre este processo</h4>
-        <p>${esc(p.contact)}</p>
-      </div>
-      <div class="proc-panel__foot">
-        <button class="btn btn--default btn--lg btn--block" type="button" data-enroll="${esc(p.id)}">Inscreva-se</button>
-      </div>`;
-  };
-
-  const openSheet = () => { if (mqSheet.matches) { panel.classList.add("is-open"); document.body.classList.add("has-sheet"); panel.focus(); } };
-  const closeSheet = () => { panel.classList.remove("is-open"); document.body.classList.remove("has-sheet"); };
-
-  listEl.addEventListener("click", e => {
-    if (e.target.closest("[data-clear]")) { clearAll(); return; }
-    const c = e.target.closest(".proc-card");
-    if (!c) return;
-    state.sel = c.dataset.id;
-    listEl.querySelectorAll(".proc-card").forEach(x => x.setAttribute("aria-current", x === c));
-    renderPanel();
-    panel.querySelector(".proc-panel__body").scrollTop = 0;
-    // reinicia a entrada a cada escolha, para a troca de processo ficar visível
-    panel.classList.remove("is-revealed"); void panel.offsetWidth; panel.classList.add("is-revealed");
-    openSheet();
   });
-  panel.addEventListener("click", e => { if (e.target.closest("[data-close-panel]")) closeSheet(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("is-open")) closeSheet(); });
-
-  // Busca, filtros e ordenação
-  const chips = document.getElementById("chips");
-  const searchInput = document.getElementById("search-input");
-  const sortSel = document.getElementById("sort");
-  const refresh = () => { renderList(); renderPanel(); };
-  const clearAll = () => {
-    state.q = ""; state.type = ""; searchInput.value = "";
-    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.type === ""));
-    refresh();
-  };
-  chips.addEventListener("click", e => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
-    state.type = b.dataset.type;
-    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
-    refresh();
-  });
-  searchInput.addEventListener("input", () => { state.q = searchInput.value; refresh(); });
-  document.getElementById("search-form").addEventListener("submit", e => e.preventDefault());
-  sortSel.addEventListener("change", () => { state.sort = sortSel.value; refresh(); });
-
-  refresh();
 
 
   // Toast para ações que, no sistema real, levam a outras telas
@@ -1187,17 +1146,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   });
 
   // Inscreva-se: com login abre o formulário; sem login, diálogo explica o que fazer
-  const dialog = document.getElementById("auth-dialog");
-  panel.addEventListener("click", e => {
-    const b = e.target.closest("[data-enroll]");
-    if (!b) return;
-    // Logado: vai direto para o formulário de inscrição; sem login, o diálogo explica o caminho
-    if (window.CopecSession.get()) { location.href = `inscricao.html#${b.dataset.enroll}`; return; }
-    const p = procs.find(x => x.id === b.dataset.enroll);
-    document.getElementById("auth-target").textContent = `Inscrição escolhida: ${p.title}`;
-    closeSheet();
-    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
-  });
   dialog.addEventListener("click", e => {
     if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
   });
@@ -1212,9 +1160,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     else if (d.length > 3) v = `${d.slice(0,3)}.${d.slice(3)}`;
     cpf.value = v;
   });
-  // Protótipo: qualquer CPF e senha entram, para demonstrar o estado logado (topo vira o menu do usuário).
-  // No sistema real, aqui valida no servidor e, logado, redireciona direto para o Portal do Candidato;
-  // o card "Olá, Nome" só aparece quando a pessoa logada volta para a home.
+  // Protótipo: qualquer CPF e senha entram. No sistema real, aqui valida no servidor.
+  // Logado, redireciona para o Portal do Candidato; o card "Olá, Nome" aparece quando a pessoa volta para a home.
   document.getElementById("login-form").addEventListener("submit", e => {
     e.preventDefault();
     const d = cpf.value.replace(/\D/g, "").padEnd(11, "0").slice(0, 11);
@@ -1222,7 +1169,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     document.getElementById("field-cpf").classList.remove("is-invalid");
     document.getElementById("field-senha").classList.remove("is-invalid");
     e.target.reset();
-    showToast("Você entrou. Seu nome aparece no topo da página.");
+    // Logado, vai direto para o Portal do Candidato
+    location.href = "portal.html";
   });
 
   // Tamanho do texto: muda só a escala raiz, sem gravar estilo em cada elemento

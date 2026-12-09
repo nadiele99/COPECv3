@@ -15,3 +15,6 @@ Painel de detalhes do processo, com rolagem própria e o botão **Inscreva-se** 
 - Perguntas frequentes não entram no painel.
 
 - O prazo ("Termina em N dias") aparece **só no card da lista**. Painel e rodapé não repetem o badge nem o "Faltam N dias".
+
+
+A lista, os filtros e o painel ficam em `abertos.js` (`CopecAbertos.mount(raiz, opções)`), usado pela home e pelo Portal do Candidato. No Portal o painel abre sempre como gaveta lateral (`sheet: true`, classe `.browse--sheet`).

@@ -3,6 +3,8 @@
    aberto (inscrições abertas) → andamento (resultados e recursos) → fechado (resultado final homologado) → antigo (arquivado, só consulta).
    events: [data, título, "open"|"closed", tipo do ícone]; files: [data, nome]. Sempre do mais recente para o mais antigo. */
 window.COPEC = {
+  // "Hoje" fixo do protótipo, para os prazos baterem com os dados de exemplo
+  today: new Date(2026, 11, 4),
   phases: [["aberto","Aberto"],["andamento","Em andamento"],["fechado","Fechado"],["antigo","Antigo"]],
   procs: [
     {

@@ -1,9 +1,28 @@
 /* Sessão do candidato no protótipo (no sistema real vem do login no servidor).
    Logado, o botão "Portal do Candidato" do topo vira o menu do usuário: nome + seta;
-   ao abrir, mostra "Portal do Candidato" e "Sair". Compartilhado por todas as páginas. */
+   ao abrir, mostra "Portal do Candidato" e "Sair". Compartilhado por todas as páginas.
+   Também guarda, no protótipo, a foto do candidato, os dados cadastrais e as inscrições feitas. */
 (() => {
-  const KEY = "copec-user";
-  const get = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const KEY = "copec-user", PHOTO = "copec-photo", PROFILE = "copec-profile", ENROLL = "copec-inscricoes";
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const get = () => read(KEY);
+  const photo = () => { try { return localStorage.getItem(PHOTO); } catch (e) { return null; } };
+
+  // Cadastro de exemplo (no sistema real vem da conta); o que a pessoa edita no portal fica por cima
+  const BASE_PROFILE = {
+    nasc: "05/03/1990", sexo: "Feminino", genero: "Mulher cisgênero", civil: "Solteira", pais: "Brasil", escola: "Ensino superior completo",
+    cep: "69040-000", rua: "Av. Pedro Teixeira", num: "100", comp: "", bairro: "Dom Pedro I", cidade: "Manaus", uf: "AM",
+    tel: "(92) 99123-4567", email: "maria.souza@email.com"
+  };
+  const profile = () => ({...BASE_PROFILE, ...(read(PROFILE) || {}), nome: (get() || {}).name || "", cpf: (get() || {}).cpf || ""});
+
+  // Inscrições: começa com três de exemplo, uma em cada situação, para o portal ter o que mostrar
+  const SAMPLE = [
+    {num: "PMM-2026-48213", proc: "pss-manaquiri", cargo: "Professor de Ensino Fundamental I e II", date: "2026-11-26", pay: "pendente"},
+    {num: "SEMSA-2026-30917", proc: "pss-itacoatiara", cargo: "Técnico em Enfermagem", date: "2026-10-14", pay: "pago"},
+    {num: "CETAM-2026-11542", proc: "cetam-2026-1", cargo: "Técnico em Informática", date: "2026-02-03", pay: "isento"}
+  ];
+  const enrollments = () => read(ENROLL) || SAMPLE;
   const say = msg => {
     const t = document.getElementById("toast"); if (!t) return;
     t.textContent = msg; t.classList.add("is-visible");
@@ -11,6 +30,12 @@
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const initials = n => n.trim().split(/\s+/).filter(w => w.length > 2 || /^[A-ZÀ-Ý]/.test(w)).map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase();
+
+  // Avatar: a foto do candidato, quando tiver; senão as iniciais. Usado no topo e no menu do portal
+  const avatar = (user, cls = "user-menu__avatar") => {
+    const ph = photo();
+    return ph ? `<img class="${cls} ${cls}--photo" src="${ph}" alt="">` : `<span class="${cls}" aria-hidden="true">${esc(initials(user.name))}</span>`;
+  };
 
   const render = () => {
     const user = get();
@@ -28,13 +53,13 @@
     menu.className = "user-menu";
     menu.innerHTML = `
       <button class="user-menu__btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu-panel">
-        <span class="user-menu__avatar" aria-hidden="true">${esc(initials(user.name))}</span>
+        ${avatar(user)}
         <span class="user-menu__name">${esc(first)}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="user-menu__panel" id="user-menu-panel" role="menu" hidden>
         <div class="user-menu__head"><strong>${esc(user.name)}</strong><span>CPF ${esc(user.cpf)}</span></div>
-        <a class="user-menu__item" role="menuitem" href="#portal" data-portal>
+        <a class="user-menu__item" role="menuitem" href="portal.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg>Portal do Candidato</a>
         <button class="user-menu__item user-menu__item--out" role="menuitem" type="button" data-logout>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Sair</button>
@@ -54,14 +79,18 @@
         items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
       }
     });
-    menu.querySelector("[data-portal]").addEventListener("click", e => { e.preventDefault(); open(false); say("Aqui abre o Portal do Candidato: suas inscrições, boletos e local de prova."); });
     menu.querySelector("[data-logout]").addEventListener("click", () => { window.CopecSession.logout(); say("Você saiu da sua conta."); });
   };
 
   window.CopecSession = {
-    get,
+    get, photo, profile, enrollments, avatar, initials, render,
     login: (name, cpf) => { localStorage.setItem(KEY, JSON.stringify({name, cpf})); render(); },
-    logout: () => { localStorage.removeItem(KEY); render(); }
+    logout: () => { localStorage.removeItem(KEY); render(); },
+    setPhoto: dataUrl => { if (dataUrl) localStorage.setItem(PHOTO, dataUrl); else localStorage.removeItem(PHOTO); render(); },
+    saveProfile: data => { const {nome, cpf, ...rest} = data; localStorage.setItem(PROFILE, JSON.stringify({...(read(PROFILE) || {}), ...rest}));
+      const u = get(); if (u && nome) localStorage.setItem(KEY, JSON.stringify({...u, name: nome})); render(); },
+    addEnrollment: e => localStorage.setItem(ENROLL, JSON.stringify([e, ...enrollments().filter(x => x.proc !== e.proc)])),
+    updateEnrollment: (num, patch) => localStorage.setItem(ENROLL, JSON.stringify(enrollments().map(x => x.num === num ? {...x, ...patch} : x)))
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
 })();

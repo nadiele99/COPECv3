@@ -23,6 +23,7 @@ Fonte única de estilo do novo front da Copec (site público e Portal do Candida
 - **Acompanhe os processos** (`processos.html`, componente TrackList): abas Concursos / Processos seletivos em andamento, fechados e antigos, com busca.
 - **Inscrição** (`inscricao.html#<id>`, componente EnrollForm): formulário em 5 blocos (dados pessoais, endereço e contato, dados da inscrição, documentos, requerimento); reaproveita o cadastro.
 - **Criar minha conta** (`criar-conta.html`, componente SignupForm): cadastro em 3 passos; os dados são reaproveitados nas inscrições.
+- **Portal do Candidato** (`portal.html`, componente Portal): menu lateral com foto; inscrições abertas (mesmo componente da home), minhas inscrições com eventos, arquivos, pagamento e correção de dados, dados cadastrais com foto e alterar senha.
 - **Página do processo** (`processo.html#<id>`, componente ProcessPage): substitui o Saiba mais; eventos, cronograma e arquivos de qualquer processo, em qualquer status (Aberto, Em andamento, Fechado, Antigo).
 
 ## Princípio de uso

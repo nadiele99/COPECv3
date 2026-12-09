@@ -15,8 +15,9 @@ Páginas:
 | Acompanhe os processos (em andamento, fechados, antigos) | `prototipo/processos.html` |
 | Criar minha conta | `prototipo/criar-conta.html` |
 | Formulário de inscrição (com anexos) | `prototipo/inscricao.html#<id>` |
+| Portal do Candidato (menu lateral, minhas inscrições, dados cadastrais com foto) | `prototipo/portal.html` |
 
-No protótipo, qualquer CPF e senha entram na conta de exemplo (a sessão fica no `localStorage`).
+No protótipo, qualquer CPF e senha entram na conta de exemplo e levam ao Portal do Candidato (a sessão, a foto, o cadastro e as inscrições ficam no `localStorage`).
 
 ## Estrutura
 
@@ -24,6 +25,7 @@ No protótipo, qualquer CPF e senha entram na conta de exemplo (a sessão fica n
 prototipo/       páginas prontas (CSS do Design System já colado em cada uma)
 design-system/   tokens.css e components.css (fonte única de estilo) + documentação dos componentes
 fonte/           modelos das páginas internas (*.tpl.html) e os scripts compartilhados
+                 (processos.js: dados; sessao.js: login, foto e inscrições; abertos.js: lista de inscrições abertas)
 build.py         monta prototipo/ a partir de design-system/ e fonte/
 ```
 

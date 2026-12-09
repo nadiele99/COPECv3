@@ -86,7 +86,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <!-- 1. Dados pessoais -->
         <section class="box" aria-labelledby="b1-title">
           <div class="box__head"><h2 class="box__title" id="b1-title"><span class="block-num">1</span>Dados pessoais</h2>
-            <a class="btn btn--ghost btn--sm" href="#editar-cadastro" data-toast="Aqui abre Meus dados no Portal do Candidato.">Editar no cadastro</a></div>
+            <a class="btn btn--ghost btn--sm" href="portal.html#dados">Editar no cadastro</a></div>
           <dl class="data-list" id="personal"></dl>
 
           <!-- Complemento: aparece só enquanto não foi preenchido; depois vira resumo dentro do bloco -->
@@ -131,7 +131,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <!-- 2. Endereço e contato -->
         <section class="box" aria-labelledby="b2-title">
           <div class="box__head"><h2 class="box__title" id="b2-title"><span class="block-num">2</span>Endereço e contato</h2>
-            <a class="btn btn--ghost btn--sm" href="#editar-cadastro" data-toast="Aqui abre Meus dados no Portal do Candidato.">Editar no cadastro</a></div>
+            <a class="btn btn--ghost btn--sm" href="portal.html#dados">Editar no cadastro</a></div>
           <dl class="data-list" id="contact"></dl>
         </section>
 
@@ -321,7 +321,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <h2 class="box__title" id="done-title">Inscrição registrada</h2>
         <p id="done-text"></p>
         <div class="done-actions">
-          <a class="btn btn--default btn--lg" href="#portal" data-toast="Aqui abre Minhas inscrições no Portal do Candidato, com o boleto e o comprovante.">Ver no Portal do Candidato</a>
+          <a class="btn btn--default btn--lg" id="done-portal" href="portal.html#inscricoes">Ver em Minhas inscrições</a>
           <a class="btn btn--outline btn--lg" id="done-proc" href="index.html">Voltar ao processo</a>
         </div>
       </section>
@@ -416,9 +416,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     form.hidden = false;
 
     // Dados do cadastro (no sistema real vêm da conta; aqui, exemplo)
+    const pf = window.CopecSession.profile();
     const profile = {
-      nome: user.name, cpf: user.cpf, nasc: "05/03/1990", sexo: "Feminino", civil: "Solteira", pais: "Brasil", escola: "Ensino superior completo",
-      endereco: "Av. Pedro Teixeira, 100 · Dom Pedro I", cidade: "Manaus/AM · CEP 69040-000", tel: "(92) 99123-4567", email: "maria.souza@email.com"
+      nome: pf.nome, cpf: pf.cpf, nasc: pf.nasc, sexo: pf.sexo, civil: pf.civil, pais: pf.pais, escola: pf.escola,
+      endereco: `${pf.rua}, ${pf.num}${pf.comp ? " · " + pf.comp : ""} · ${pf.bairro}`, cidade: `${pf.cidade}/${pf.uf} · CEP ${pf.cep}`, tel: pf.tel, email: pf.email
     };
     const row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
     const KEY = "copec-profile-extra";
@@ -553,6 +554,8 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       document.getElementById("done-text").innerHTML = `Sua inscrição em <strong>${esc(p.title)}</strong> (${esc(form.cargo.value)}) foi registrada com o número <strong>${num}</strong>. ` +
         (hasFee ? "Gere o boleto no Portal do Candidato e pague até a data limite do edital. A inscrição só vale depois do pagamento confirmado."
                 : "Este processo não tem taxa: a inscrição já está valendo.") + " Enviamos a confirmação para o seu e-mail.";
+      window.CopecSession.addEnrollment({num, proc: p.id, cargo: form.cargo.value, date: new Date().toISOString().slice(0, 10), pay: hasFee ? "pendente" : "isento"});
+      document.getElementById("done-portal").href = `portal.html#inscricao/${num}`;
       form.hidden = true;
       const done = document.getElementById("insc-done"); done.hidden = false; done.focus(); done.scrollIntoView({behavior: "smooth", block: "start"});
     });

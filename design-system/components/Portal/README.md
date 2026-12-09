@@ -1,0 +1,12 @@
+Portal do Candidato (`portal.html`): área logada com menu lateral e telas trocadas pelo endereço, sem recarregar.
+
+- **Layout** (`.portal`): menu lateral de 264px (`.portal-nav`, fixo ao rolar) + conteúdo (`.portal__main`). Abaixo de 900px o menu sobe para o topo: foto e nome em linha, opções em faixa com rolagem lateral.
+- **Topo do menu** (`.portal-nav__user`): foto do candidato em círculo de 88px com anel `primary-soft` (sem foto, as iniciais em `primary`), nome completo e CPF mascarado. A foto é link para Dados cadastrais.
+- **Opções** (`.portal-nav__list`): Inscrições abertas (tela inicial), Minhas inscrições (com contador), Dados cadastrais, Alterar senha; separador; Voltar ao site e Sair (em `destructive`). A atual fica com fundo `primary-soft` e `aria-current="page"`.
+- **Inscrições abertas** (`#abertas`): o mesmo componente da home (`abertos.js`, ver ProcPanel), em modo gaveta (`.browse--sheet`): lista em largura total e detalhes abrindo pela direita. Se a pessoa já se inscreveu, o botão do painel vira "Você já está inscrito · Ver inscrição".
+- **Minhas inscrições** (`#inscricoes`): um `.my-card` por inscrição, com órgão, título, cargo, número e data, e dois badges: situação do processo (Inscrições abertas, Em andamento, Fechado, Antigo) e do pagamento (Aguardando pagamento, Pagamento confirmado, Sem taxa).
+- **Detalhe da inscrição** (`#inscricao/<número>`): cabeçalho `.insc-head` + abas (`.tabs--fit`): **Resumo** (dados, aviso se falta pagar, cronograma, comprovante), **Eventos** (mesma lista `.events` da página do processo), **Arquivos** (comprovante + arquivos do processo, `.files`), **Pagamento** (`.pay`: valor, código de barras com copiar, gerar boleto; ou confirmação) e **Correção de dados** (pedidos enviados em `.fix-list` + diálogo para pedir correção com anexo opcional).
+- **Dados cadastrais** (`#dados`): bloco **Foto** (`.photo-edit`: prévia de 112px, Adicionar/Trocar foto e Remover; JPG ou PNG até 5 MB, recortada em quadrado e reduzida no navegador) e o cadastro em três blocos (dados pessoais, documento de identidade, endereço e contato). CPF só leitura. Salvar atualiza o nome no menu e no topo.
+- **Alterar senha** (`#senha`): senha atual, nova (mesmas regras `.pw-rules` do cadastro, mais "diferente da atual") e confirmação.
+- **Sem login:** mostra só o aviso para entrar ou criar conta.
+- **Foto em todo o site:** a foto salva aparece no avatar do menu do usuário no topo (`.user-menu__avatar--photo`) em todas as páginas.
