@@ -19,6 +19,6 @@ for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("pro
     t = (fonte / f"{modelo}.tpl.html").read_text().replace("/*@@DS@@*/", ds)
     (saida / f"{pagina}.html").write_text(t)
 
-for js in ["processos.js", "sessao.js", "abertos.js"]:
+for js in ["processos.js", "sessao.js", "abertos.js", "paginacao.js"]:
     shutil.copy(fonte / js, saida / js)
 print("ok")

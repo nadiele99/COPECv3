@@ -56,6 +56,42 @@ window.COPEC = {
       contact:"pssindigena@cetam.am.gov.br"
     },
     {
+      id:"pss-tefe", phase:"aberto", org:"PMT", orgName:"Prefeitura Municipal de Tefé · SEMSA", city:"Tefé",
+      title:"Processo Seletivo Simplificado nº 003/2026 · Saúde", type:"Processo seletivo simplificado",
+      published:"2026-11-25", start:"2026-11-28", end:"2026-12-12", fee:"R$ 50,00", spots:"74", level:"Médio, técnico e superior",
+      about:"Processo seletivo simplificado para contratação temporária de profissionais para as unidades de saúde do município de Tefé/AM.",
+      roles:["Enfermeiro","Técnico em Enfermagem","Farmacêutico","Agente de Endemias"],
+      reqs:["Escolaridade e registro no conselho de classe, quando exigido","Ter 18 anos completos na data da contratação"],
+      steps:[["28/11","Abertura das inscrições"],["12/12","Fim das inscrições"],["19/12","Resultado preliminar da análise curricular"],["09/01","Resultado final"]],
+      events:[["28/11/2026","Link de inscrição","open","link"],["28/11/2026","Reimpressão do comprovante de inscrição","open","print"]],
+      files:[["25/11/2026","Edital de abertura · SEMSA Tefé"],["25/11/2026","Anexo I · Quadro de vagas"]],
+      contact:"psstefe@cetam.am.gov.br"
+    },
+    {
+      id:"pss-parintins", phase:"aberto", org:"PMP", orgName:"Prefeitura Municipal de Parintins · SEMED", city:"Parintins",
+      title:"Processo Seletivo Simplificado nº 001/2026 · Educação", type:"Processo seletivo simplificado",
+      published:"2026-11-27", start:"2026-12-01", end:"2026-12-15", fee:"R$ 40,00", spots:"96", level:"Médio e superior",
+      about:"Processo seletivo simplificado para contratação temporária de professores e apoio escolar para a rede municipal de ensino de Parintins/AM.",
+      roles:["Professor de Educação Infantil","Professor de Ensino Fundamental","Auxiliar de Sala","Merendeira"],
+      reqs:["Escolaridade exigida para o cargo","Ter 18 anos completos na data da contratação"],
+      steps:[["01/12","Abertura das inscrições"],["15/12","Fim das inscrições"],["22/12","Resultado preliminar"],["12/01","Resultado final"]],
+      events:[["01/12/2026","Link de inscrição","open","link"]],
+      files:[["27/11/2026","Edital de abertura · SEMED Parintins"],["27/11/2026","Anexo I · Quadro de vagas"]],
+      contact:"pssparintins@cetam.am.gov.br"
+    },
+    {
+      id:"cetam-fic", phase:"aberto", org:"CETAM", orgName:"Centro de Educação Tecnológica do Amazonas", city:"Manaus e interior",
+      title:"Cursos de Qualificação Profissional · Dezembro de 2026", type:"Cursos",
+      published:"2026-12-01", start:"2026-12-02", end:"2026-12-20", fee:"Gratuito", spots:"1.200", level:"Fundamental",
+      about:"Cursos rápidos de qualificação profissional, gratuitos, em Manaus e no interior. Leia o edital para ver os cursos, as turmas e os pré-requisitos de cada um.",
+      roles:["Assistente Administrativo","Eletricista Instalador Predial","Cuidador de Idosos","Operador de Computador"],
+      reqs:["Ter 16 anos completos","Ensino fundamental, conforme o curso"],
+      steps:[["02/12","Abertura das inscrições"],["20/12","Fim das inscrições"],["06/01","Resultado do sorteio das vagas"],["12/01","Início das aulas"]],
+      events:[["02/12/2026","Link de inscrição","open","link"]],
+      files:[["01/12/2026","Edital de abertura"],["01/12/2026","Quadro de cursos e turmas"]],
+      contact:"processoseletivocetam@cetam.am.gov.br"
+    },
+    {
       id:"pss-itacoatiara", phase:"andamento", org:"PMI", orgName:"Prefeitura Municipal de Itacoatiara · SEMSA", city:"Itacoatiara",
       title:"Processo Seletivo Simplificado nº 002/2026 · Saúde", type:"Processo seletivo simplificado",
       published:"2026-10-01", start:"2026-10-06", end:"2026-10-27", fee:"R$ 50,00", spots:"96", level:"Médio, técnico e superior",

@@ -10,3 +10,5 @@ Portal do Candidato (`portal.html`): área logada com menu lateral e telas troca
 - **Alterar senha** (`#senha`): senha atual, nova (mesmas regras `.pw-rules` do cadastro, mais "diferente da atual") e confirmação.
 - **Sem login:** mostra só o aviso para entrar ou criar conta.
 - **Foto em todo o site:** a foto salva aparece no avatar do menu do usuário no topo (`.user-menu__avatar--photo`) em todas as páginas.
+
+- **Paginação:** Minhas inscrições e Fazer nova inscrição paginam de 5 em 5 (componente Pagination). Em Minhas inscrições a ordem é ativas e depois encerradas; o rótulo "Encerradas" aparece na página onde elas começam.

@@ -133,6 +133,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <div>
             <p class="browse__count" id="result-count" aria-live="polite"></p>
             <div class="proc-list" id="open-list"></div>
+            <nav class="pagination" id="open-pager" aria-label="Páginas da lista" hidden></nav>
           </div>
           <aside class="proc-panel is-empty" id="proc-panel" aria-label="Detalhes do processo" tabindex="-1"></aside>
         </div>
@@ -148,6 +149,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <a class="btn btn--outline" href="#abertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Fazer nova inscrição</a>
         </div>
         <ul class="my-list" id="my-list"></ul>
+        <nav class="pagination" id="my-pager" aria-label="Páginas da lista" hidden></nav>
       </section>
 
       <!-- 2a. Detalhe de uma inscrição -->
@@ -307,6 +309,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
 <script src="processos.js"></script>
 <script src="sessao.js"></script>
+<script src="paginacao.js"></script>
 <script src="abertos.js"></script>
 <script>
 {
@@ -354,6 +357,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     // 1. Inscrições abertas: mesmo componente da home; se já está inscrito, o botão leva à inscrição
     const abertos = window.CopecAbertos.mount(document.getElementById("inscricoes-abertas"), {
       sheet: true,
+      pageSize: 5,
       enrollButton: p => {
         const mine = S.enrollments().find(x => x.proc === p.id);
         return mine ? `<button class="btn btn--outline btn--lg btn--block" type="button" data-enroll="${esc(p.id)}">Você já está inscrito · Ver inscrição</button>`
@@ -389,12 +393,24 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           </a>
         </li>`;
     };
+    const PAGE = 5;
+    let myPage = 1;
     const renderMine = () => {
       const list = S.enrollments().filter(x => procOf(x.proc));
-      const active = list.filter(x => !CLOSED.includes(procOf(x.proc).phase)), closed = list.filter(x => CLOSED.includes(procOf(x.proc).phase));
-      document.getElementById("my-list").innerHTML = !list.length
-        ? `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`
-        : active.map(myCard).join("") + (closed.length ? `<li class="my-list__group">Encerradas</li>${closed.map(myCard).join("")}` : "");
+      const isClosed = x => CLOSED.includes(procOf(x.proc).phase);
+      const ordered = [...list.filter(x => !isClosed(x)), ...list.filter(isClosed)];
+      const pager = document.getElementById("my-pager");
+      if (!ordered.length) {
+        document.getElementById("my-list").innerHTML = `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`;
+        window.CopecPager.render(pager, {page: 1, total: 0, size: PAGE}); return;
+      }
+      myPage = Math.min(Math.max(1, myPage), Math.ceil(ordered.length / PAGE));
+      const page = ordered.slice((myPage - 1) * PAGE, myPage * PAGE);
+      // O rótulo "Encerradas" entra antes da primeira encerrada que aparece na página
+      const firstClosed = page.findIndex(isClosed);
+      document.getElementById("my-list").innerHTML = page.map((x, i) => (i === firstClosed ? `<li class="my-list__group">Encerradas</li>` : "") + myCard(x)).join("");
+      window.CopecPager.render(pager, {page: myPage, total: ordered.length, size: PAGE,
+        onChange: n => { myPage = n; renderMine(); document.getElementById("v-insc").scrollIntoView({behavior: "smooth", block: "start"}); }});
     };
 
     // 2a. Detalhe de uma inscrição, em abas

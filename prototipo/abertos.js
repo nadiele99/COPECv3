@@ -2,6 +2,7 @@
    O mesmo componente serve a home e a tela inicial do Portal do Candidato; cada página monta com
    CopecAbertos.mount(raiz, opções) e decide o que o botão do painel faz.
    Opções: enrollButton(p) → HTML do rodapé do painel; onEnroll(p, botão) → clique em [data-enroll];
+   pageSize: N → pagina a lista de N em N (precisa de paginacao.js e de um #open-pager na raiz);
    sheet: true → o painel abre sempre como gaveta lateral (o Portal usa assim, porque a coluna de conteúdo é mais estreita).
    A marcação esperada (ids dentro da raiz): search-form, search-input, chips, sort, result-count, open-list, proc-panel. */
 window.CopecAbertos = {
@@ -45,11 +46,21 @@ window.CopecAbertos = {
     countEl.textContent = r.length === 1 ? "1 processo encontrado" : `${r.length} processos encontrados`;
     if (!r.length) {
       listEl.innerHTML = `<div class="empty">Nenhum processo com inscrição aberta para essa busca.<br><button class="btn btn--link" type="button" data-clear>Limpar busca e filtros</button></div>`;
+      if (opts.pageSize) window.CopecPager.render($("open-pager"), {page: 1, total: 0, size: opts.pageSize});
       return;
     }
     // nada vem selecionado: o painel só abre quando a pessoa escolhe um processo
     if (!r.some(p => p.id === state.sel)) state.sel = null;
-    listEl.innerHTML = r.map(p => {
+    // Paginação opcional: só a página atual vai para a lista
+    let shown = r;
+    if (opts.pageSize) {
+      const pages = Math.ceil(r.length / opts.pageSize);
+      state.page = Math.min(Math.max(1, state.page || 1), pages);
+      shown = r.slice((state.page - 1) * opts.pageSize, state.page * opts.pageSize);
+      window.CopecPager.render($("open-pager"), {page: state.page, total: r.length, size: opts.pageSize,
+        onChange: n => { state.page = n; renderList(); listEl.scrollIntoView({behavior: "smooth", block: "start"}); }});
+    }
+    listEl.innerHTML = shown.map(p => {
       const st = status(p);
       return `<button class="proc-card" type="button" data-id="${esc(p.id)}" aria-current="${p.id === state.sel}" aria-controls="proc-panel">
         <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
@@ -144,7 +155,7 @@ window.CopecAbertos = {
   const chips = $("chips");
   const searchInput = $("search-input");
   const sortSel = $("sort");
-  const refresh = () => { renderList(); renderPanel(); };
+  const refresh = () => { state.page = 1; renderList(); renderPanel(); };
   const clearAll = () => {
     state.q = ""; state.type = ""; searchInput.value = "";
     chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.type === ""));
