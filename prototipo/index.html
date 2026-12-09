@@ -238,10 +238,10 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .a11y-dock__btn svg{width:18px;height:18px;flex:none}
 .a11y-dock__btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
 .a11y-dock__btn--listen{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,var(--input));color:var(--primary)}
-/* Um atalho por linha: teclas numa coluna de largura fixa, para os nomes ficarem alinhados */
-.a11y-dock__keys{display:grid;gap:var(--space-2);margin:0;font-size:15px}
-.a11y-dock__keys div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:var(--space-3)}
-.a11y-dock__keys dt{white-space:nowrap}
+/* Atalhos lado a lado, na mesma grade dos botões A− A A+: número em cima, destino embaixo */
+.a11y-dock__keys{display:flex;gap:var(--space-2);margin:0}
+.a11y-dock__keys div{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:4px;padding:var(--space-2) 2px;border:1px solid var(--border);border-radius:var(--radius-sm);text-align:center}
+.a11y-dock__keys dd{margin:0;font-size:13px;font-weight:600}
 .a11y-dock__keys dd{margin:0}
 .a11y-dock__more{display:block;margin-top:var(--space-3);font-weight:600;color:var(--primary)}
 @media (max-width:600px){.a11y-dock{top:auto;bottom:calc(var(--space-16) + var(--space-12));align-items:flex-end}.a11y-dock__toggle{width:44px}.a11y-dock__toggle span{display:none}.a11y-dock__keys,.a11y-dock__keys-label{display:none}.a11y-dock__more{margin-top:0}.a11y-dock__panel{max-height:calc(100vh - var(--space-16) - var(--space-16) - var(--space-12))}}
@@ -1158,12 +1158,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       </div>
     </div>
     <div class="a11y-dock__group">
-      <span class="a11y-dock__label a11y-dock__keys-label" id="dock-keys">Atalhos de teclado</span>
+      <span class="a11y-dock__label a11y-dock__keys-label" id="dock-keys">Atalhos de teclado (Alt + número)</span>
       <dl class="a11y-dock__keys" aria-labelledby="dock-keys">
-          <div><dt><kbd>Alt</kbd> + <kbd>1</kbd></dt><dd>Conteúdo</dd></div>
-          <div><dt><kbd>Alt</kbd> + <kbd>2</kbd></dt><dd>Menu</dd></div>
-          <div><dt><kbd>Alt</kbd> + <kbd>3</kbd></dt><dd>Busca</dd></div>
-          <div><dt><kbd>Alt</kbd> + <kbd>4</kbd></dt><dd>Rodapé</dd></div>
+          <div><dt><kbd>1</kbd></dt><dd>Conteúdo</dd></div>
+          <div><dt><kbd>2</kbd></dt><dd>Menu</dd></div>
+          <div><dt><kbd>3</kbd></dt><dd>Busca</dd></div>
+          <div><dt><kbd>4</kbd></dt><dd>Rodapé</dd></div>
       </dl>
       <a class="a11y-dock__more" href="acessibilidade.html">Todos os recursos de acessibilidade</a>
     </div>
