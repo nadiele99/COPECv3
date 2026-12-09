@@ -1,9 +1,9 @@
-Símbolo da Copec (moldura quadrada em perspectiva) redesenhado em SVG, sem o texto, para uso como motivo visual.
+Símbolo da Copec (cubo em perspectiva) em SVG, sem o texto, para uso como motivo visual. Mesma geometria de `assets/Logos/copec-simbolo.svg`, encaixada no `viewBox` 0 0 100 100.
 
-- Faces de cima e esquerda em `brand`, direita e base em `brand-heading`.
+- As três faces azuis do símbolo em `brand` (`.watermark__a`), as três cinza em `brand-heading` (`.watermark__b`).
 - Como marca d'água: `.watermark` dentro de uma seção com `position:relative; overflow:hidden`, opacidade .07 a .09 no claro e .12 no escuro, girada entre -10° e 12°, sempre atrás do conteúdo (`pointer-events:none`, `aria-hidden`).
 - Nunca atrás de texto pequeno em opacidade maior que .1. No máximo duas por seção.
-- É um redesenho aproximado do PNG atual: substituir pelos vetores oficiais quando chegarem.
+- Para regerar os polígonos, use `cubo()` de `assets/Logos/fonte/gerar_logo.py`.
 
 
 

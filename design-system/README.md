@@ -40,7 +40,9 @@ O público inclui pessoas com pouca experiência com internet. Cada tela respond
 
 **Forma.** Cantos médios, bordas finas, sombras discretas, muito respiro. Sem gradientes chamativos: a única faixa de cor forte é a linha `brand` de 4px no topo do hero.
 
-**Marca d'água.** O quadrado da logo, redesenhado em vetor (componente Watermark), aparece em baixa opacidade atrás do hero e do rodapé. Fotos reais de pessoas entram só como **faixa de fundo no fim da página** (`.photo-band`, hoje na seção "Como se inscrever"), sempre com véu na cor de fundo. No hero, a foto só entra **tingida no azul da marca** (`.hero__tint`: preto e branco + `brand-heading` em modo color, opacidade .2, metade direita, sumindo em direção ao texto), junto com uma marca d'água à esquerda. Uma foto por página, pessoas em situação de estudo ou atendimento, licença livre e crédito no comentário do código.
+**Logo.** Em SVG (`assets/Logos/copec-logo.svg`, componente Logo), cópia fiel da logo antiga com o cubo reconstruído por geometria e o nome no azul `primary`.
+
+**Marca d'água.** O cubo da logo (componente Watermark, mesma geometria de `copec-simbolo.svg`) aparece em baixa opacidade atrás do hero e do rodapé. Fotos reais de pessoas entram só como **faixa de fundo no fim da página** (`.photo-band`, hoje na seção "Como se inscrever"), sempre com véu na cor de fundo. No hero, a foto só entra **tingida no azul da marca** (`.hero__tint`: preto e branco + `brand-heading` em modo color, opacidade .2, metade direita, sumindo em direção ao texto), junto com uma marca d'água à esquerda. Uma foto por página, pessoas em situação de estudo ou atendimento, licença livre e crédito no comentário do código.
 
 **Ícones.** Traço de 2px, 24×24, estilo Lucide (o mesmo do shadcn/ui), sempre com texto ao lado em ações.
 
@@ -53,6 +55,5 @@ O público inclui pessoas com pouca experiência com internet. Cada tela respond
 
 ## Pendências
 
-- Logo oficial em SVG (hoje usamos o PNG 143×40 do site atual).
 - Estados de carregamento (skeleton) e toast como componentes formais.
 - Telas do Portal do Candidato (menu lateral, minhas inscrições, local de prova) usando estes componentes.
