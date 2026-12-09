@@ -1287,7 +1287,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     cpf.value = v;
   });
   // Protótipo: qualquer CPF e senha entram. No sistema real, aqui valida no servidor.
-  // Logado, redireciona para o Portal do Candidato; o card "Olá, Nome" aparece quando a pessoa volta para a home.
+  // Logado, a pessoa continua na home: o card troca para "Olá, Nome" com o botão "Ir para o Portal do Candidato".
   document.getElementById("login-form").addEventListener("submit", e => {
     e.preventDefault();
     const d = cpf.value.replace(/\D/g, "").padEnd(11, "0").slice(0, 11);
@@ -1295,8 +1295,9 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     document.getElementById("field-cpf").classList.remove("is-invalid");
     document.getElementById("field-senha").classList.remove("is-invalid");
     e.target.reset();
-    // Logado, vai direto para o Portal do Candidato
-    location.href = "portal.html";
+    showToast("Você entrou na sua conta.");
+    const go = document.querySelector(".portal-card__signed .btn");
+    if (go) go.focus({preventScroll: true});
   });
 
   // Tamanho do texto: muda só a escala raiz, sem gravar estilo em cada elemento

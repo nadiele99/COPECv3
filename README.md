@@ -21,7 +21,7 @@ Páginas:
 | Sobre a Copec | `prototipo/sobre.html` |
 | Área administrativa (login; atalho no rodapé só no protótipo) | `prototipo/admin.html` |
 
-No protótipo, qualquer CPF e senha entram na conta de exemplo e levam ao Portal do Candidato (a sessão, a foto, o cadastro e as inscrições ficam no `localStorage`).
+No protótipo, qualquer CPF e senha entram na conta de exemplo. A pessoa continua na home e o card passa a mostrar "Ir para o Portal do Candidato" (a sessão, a foto, o cadastro e as inscrições ficam no `localStorage`).
 
 ## Estrutura
 
