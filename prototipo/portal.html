@@ -822,11 +822,6 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
 .pay__code{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:12px 14px;border:1px dashed var(--border);border-radius:var(--radius-sm)}
 .pay__code span{font-size:13px;color:var(--muted-foreground);width:100%}
 .pay__code code{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
-.box ul.fix-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
-.fix-list:empty{display:none}
-.fix-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--muted)}
-.fix-list li div{display:grid;gap:2px}
-.fix-list small{color:var(--muted-foreground)}
 
 /* Foto do candidato em Dados cadastrais */
 .photo-edit{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -885,6 +880,24 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
   .pagination__btn span{display:none}
   .pagination__info{width:100%;text-align:center}
 }
+
+/* Detalhe da inscrição: convite para alterar (inscrições abertas e taxa não paga) ou aviso de bloqueio */
+.edit-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:20px;padding:16px 18px;border-radius:var(--radius-md);background:var(--primary-soft)}
+.edit-note div{display:grid;gap:2px;flex:1;min-width:240px}
+.edit-note span{font-size:14px;color:var(--muted-foreground)}
+.edit-lock{margin-top:16px;font-size:14px;color:var(--muted-foreground)}
+
+/* Badge compacto (.badge--sm): usado em todo o Portal do Candidato, onde aparecem vários status juntos */
+.badge--sm,.portal .badge{gap:5px;padding:1px 8px;font-size:12px;font-weight:500;line-height:18px;letter-spacing:.01em}
+.badge--sm::before,.portal .badge::before{width:5px;height:5px}
+
+/* Status do pagamento (.pay-status): texto com ícone, sem fundo, abaixo do status do processo na hierarquia */
+.pay-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap;color:var(--muted-foreground)}
+.pay-status svg{width:14px;height:14px;flex:none}
+.pay-status--pending{color:var(--warning)}
+.pay-status--paid{color:var(--success)}
+.pay-status--free{color:var(--muted-foreground)}
+.data-list .pay-status{font-size:14px}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -1015,7 +1028,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <div class="portal-view__head portal-view__head--action">
           <div>
             <h1 class="portal-view__title" id="v-insc">Minhas inscrições</h1>
-            <p class="portal-view__lead">As inscrições que você já fez. Abra uma para ver eventos, arquivos, pagamento e pedir correção de dados.</p>
+            <p class="portal-view__lead">As inscrições que você já fez. Abra uma para ver eventos, arquivos e pagamento, ou para alterar enquanto as inscrições estiverem abertas.</p>
           </div>
           <a class="btn btn--outline" href="#abertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Fazer nova inscrição</a>
         </div>
@@ -1033,7 +1046,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <button role="tab" aria-selected="false" data-tab="eventos">Eventos</button>
           <button role="tab" aria-selected="false" data-tab="arquivos">Arquivos</button>
           <button role="tab" aria-selected="false" data-tab="pagamento">Pagamento</button>
-          <button role="tab" aria-selected="false" data-tab="correcao">Correção de dados</button>
         </div>
         <div class="box" role="tabpanel" id="det-panel"></div>
       </section>
@@ -1139,28 +1151,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
 </main>
 
-<!-- Pedido de correção de dados de uma inscrição -->
-<dialog class="dialog dialog--wide" id="fix-dialog" aria-labelledby="fix-title">
-  <form class="dialog__body" id="fix-form" method="dialog" novalidate>
-    <button type="button" class="dialog__close" data-close aria-label="Fechar">×</button>
-    <h2 class="dialog__title" id="fix-title">Pedir correção de dados</h2>
-    <p class="dialog__desc">A comissão analisa o pedido e responde aqui, em Correção de dados. Anexe um documento que comprove a informação certa.</p>
-    <div class="form-grid" style="margin-top:16px">
-      <div class="field field--full"><label for="fix-campo">O que precisa corrigir</label>
-        <select class="select" id="fix-campo" required><option value="">Escolha</option><option>Nome</option><option>Data de nascimento</option><option>Cargo ou curso</option><option>Vaga reservada (PcD, cotas)</option><option>Atendimento especial</option><option>Documento anexado</option><option>Outro</option></select>
-        <span class="field__error">Escolha o que precisa corrigir.</span></div>
-      <div class="field field--full"><label for="fix-texto">Como deve ficar</label>
-        <textarea class="input textarea" id="fix-texto" rows="3" required></textarea>
-        <span class="field__error">Explique como a informação deve ficar.</span></div>
-      <div class="field field--full"><label for="fix-anexo">Documento que comprova <span class="field__opt">(opcional)</span></label>
-        <input class="input input--file" id="fix-anexo" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
-    </div>
-    <div class="dialog__actions">
-      <button type="button" class="btn btn--outline" data-close>Cancelar</button>
-      <button type="submit" class="btn btn--default">Enviar pedido</button>
-    </div>
-  </form>
-</dialog>
 
 <footer class="site-footer site-footer--compact">
   <svg class="watermark watermark--footer" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -1195,7 +1185,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
   const procOf = id => window.COPEC.procs.find(p => p.id === id);
   const PHASE = {aberto:["open","Inscrições abertas"], andamento:["progress","Em andamento"], fechado:["done","Fechado"], antigo:["soon","Antigo"]};
-  const PAY = {pendente:["closing","Aguardando pagamento"], pago:["open","Pagamento confirmado"], isento:["done","Sem taxa"]};
+  const PAY = {pendente:["pending","Aguardando pagamento"], pago:["paid","Pagamento confirmado"], isento:["free","Sem taxa"]};
+  // Pagamento não usa badge: texto com ícone, para não disputar atenção com o status do processo
+  const PAY_ICON = {pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', paid:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', free:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'};
+  const payStatus = x => `<span class="pay-status pay-status--${PAY[x.pay][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${PAY_ICON[PAY[x.pay][0]]}</svg>${PAY[x.pay][1]}</span>`;
 
   // Sair e sessão encerrada: volta para a home
   document.addEventListener("click", e => { if (e.target.closest("[data-logout-portal]")) { S.logout(); location.href = "index.html"; } });
@@ -1251,7 +1244,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     const CLOSED = ["fechado", "antigo"];
     const myCard = x => {
       const p = procOf(x.proc); if (!p) return "";
-      const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay];
+      const [pc, pl] = PHASE[p.phase];
       return `<li class="my-card${CLOSED.includes(p.phase) ? " my-card--closed" : ""}">
           <a class="my-card__main" href="#inscricao/${esc(x.num)}">
             <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
@@ -1260,7 +1253,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <strong class="my-card__title">${esc(p.title)}</strong>
               <span class="my-card__meta"><span>${esc(x.cargo)}</span><span>Inscrição ${esc(x.num)}</span><span>Feita em ${fmt(x.date)}</span></span>
             </span>
-            <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span>${CLOSED.includes(p.phase) ? "" : `<span class="badge badge--${yc}">${yl}</span>`}</span>
+            <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span>${CLOSED.includes(p.phase) ? "" : payStatus(x)}</span>
           </a>
         </li>`;
     };
@@ -1293,17 +1286,22 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     const isEdital = t => /edital/i.test(t);
     const editalTag = t => isEdital(t) ? `<span class="tag-edital">Edital</span>` : "";
     let cur = null, tab = "resumo";
+    // Alterar a inscrição: só com inscrições abertas e antes do pagamento (inscrição sem taxa pode alterar até o fim do prazo)
+    const canEdit = (x, p) => p.phase === "aberto" && x.pay !== "pago";
     const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const tabs = {
       resumo: (x, p) => `
         <dl class="data-list">
           ${row("Número da inscrição", esc(x.num))}${row("Cargo ou curso", esc(x.cargo))}${row("Feita em", fmt(x.date))}
           ${row("Situação do processo", `<span class="badge badge--${PHASE[p.phase][0]}">${PHASE[p.phase][1]}</span>`)}
-          ${row("Pagamento", `<span class="badge badge--${PAY[x.pay][0]}">${PAY[x.pay][1]}</span>`)}${row("Taxa", esc(p.fee))}
+          ${row("Pagamento", payStatus(x))}${row("Taxa", esc(p.fee))}
         </dl>
         ${x.pay === "pendente" ? `<div class="notice notice--warn" style="margin-top:18px"><strong>Falta pagar a taxa.</strong> A inscrição só vale depois do pagamento confirmado. <a href="#" data-goto="pagamento">Ir para o pagamento</a></div>` : ""}
         <h3 class="det-sub">Cronograma</h3>
         <ul class="timeline">${p.steps.map(([d, t]) => `<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join("")}</ul>
+        ${canEdit(x, p) ? `<div class="edit-note"><div><strong>Precisa mudar algo?</strong><span>Enquanto as inscrições estão abertas${x.pay === "pendente" ? " e a taxa não foi paga" : ""}, você pode voltar ao formulário e alterar cargo, dados da inscrição e documentos.</span></div>
+          <a class="btn btn--default" href="inscricao.html?editar=${encodeURIComponent(x.num)}#${esc(p.id)}">Alterar inscrição</a></div>`
+          : p.phase === "aberto" && x.pay === "pago" ? `<p class="edit-lock">Depois do pagamento, a inscrição não pode mais ser alterada.</p>` : ""}
         <div class="done-actions"><a class="btn btn--outline" href="#" data-toast="Aqui baixa o comprovante de inscrição em PDF.">Baixar comprovante de inscrição</a>
           <a class="btn btn--ghost" href="processo.html#${esc(p.id)}">Página do processo</a></div>`,
       eventos: (x, p) => `<ul class="events">${p.events.map(([d, t, s, kind]) => `
@@ -1323,13 +1321,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
            <div class="pay__code"><span>Código de barras</span><code id="pay-code">34191.79001 01043.510047 91020.150008 1 ${x.num.replace(/\D/g, "").slice(-8).padStart(8, "0")}</code>
              <button class="btn btn--outline btn--sm" type="button" data-copy>Copiar código</button></div>
            <div class="done-actions"><a class="btn btn--default" href="#" data-toast="Aqui gera o boleto em PDF.">Gerar boleto</a>
-             <button class="btn btn--ghost" type="button" data-paid>Simular pagamento confirmado</button></div>`,
-      correcao: x => {
-        const fixes = x.fixes || [];
-        return `<p>Viu alguma informação errada nesta inscrição? Peça a correção. A comissão analisa e responde aqui.</p>
-          <ul class="fix-list">${fixes.map(f => `<li><div><strong>${esc(f.campo)}</strong><span>${esc(f.texto)}</span><small>Enviado em ${fmt(f.date)}</small></div><span class="badge badge--progress">Em análise</span></li>`).join("")}</ul>
-          <div class="done-actions"><button class="btn btn--default" type="button" data-fix>Pedir correção</button></div>`;
-      }
+             <button class="btn btn--ghost" type="button" data-paid>Simular pagamento confirmado</button></div>`
     };
     const detTabs = document.getElementById("det-tabs"), detPanel = document.getElementById("det-panel");
     const renderDetail = () => {
@@ -1339,7 +1331,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
         <div><p class="org__name">${esc(p.orgName)}</p><h1 class="insc-head__title" id="v-det">${esc(p.title)}</h1>
         <p class="insc-head__meta">${esc(x.cargo)} · Inscrição ${esc(x.num)}</p></div>
-        <span class="insc-head__badges"><span class="badge badge--${PHASE[p.phase][0]}">${PHASE[p.phase][1]}</span><span class="badge badge--${PAY[x.pay][0]}">${PAY[x.pay][1]}</span></span>`;
+        <span class="insc-head__badges"><span class="badge badge--${PHASE[p.phase][0]}">${PHASE[p.phase][1]}</span>${payStatus(x)}</span>`;
       detTabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
       detPanel.innerHTML = tabs[tab](x, p);
     };
@@ -1348,21 +1340,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       const g = e.target.closest("[data-goto]"); if (g) { e.preventDefault(); tab = g.dataset.goto; renderDetail(); return; }
       if (e.target.closest("[data-copy]")) { navigator.clipboard && navigator.clipboard.writeText(document.getElementById("pay-code").textContent); showToast("Código copiado."); }
       if (e.target.closest("[data-paid]")) { S.updateEnrollment(cur, {pay: "pago"}); renderDetail(); showToast("Pagamento confirmado."); }
-      if (e.target.closest("[data-fix]")) { fixForm.reset(); fixForm.querySelectorAll(".is-invalid").forEach(f => f.classList.remove("is-invalid")); fixDlg.showModal(); }
     });
-    // Pedido de correção
-    const fixDlg = document.getElementById("fix-dialog"), fixForm = document.getElementById("fix-form");
-    fixDlg.addEventListener("click", e => { if (e.target === fixDlg || e.target.closest("[data-close]")) fixDlg.close(); });
-    fixForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const campo = fixForm.querySelector("#fix-campo"), texto = fixForm.querySelector("#fix-texto");
-      [campo, texto].forEach(i => i.closest(".field").classList.toggle("is-invalid", !i.value.trim()));
-      if (!campo.value || !texto.value.trim()) return;
-      const x = S.enrollments().find(e => e.num === cur);
-      S.updateEnrollment(cur, {fixes: [...(x.fixes || []), {campo: campo.value, texto: texto.value.trim(), date: new Date().toISOString().slice(0, 10)}]});
-      fixDlg.close(); renderDetail(); showToast("Pedido de correção enviado.");
-    });
-
     // 3. Dados cadastrais
     const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
     ["f-uf", "f-rgUf"].forEach(id => document.getElementById(id).innerHTML = UFS.map(u => `<option${u === "AM" ? " selected" : ""}>${u}</option>`).join(""));

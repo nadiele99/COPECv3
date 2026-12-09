@@ -310,7 +310,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           </label>
           <div class="form-actions">
             <a class="btn btn--outline btn--lg" id="back-proc" href="index.html#inscricoes">Voltar</a>
-            <button class="btn btn--default btn--lg" type="submit">Confirmar inscrição</button>
+            <button class="btn btn--default btn--lg" type="submit" id="submit-btn">Confirmar inscrição</button>
           </div>
         </section>
       </form>
@@ -392,6 +392,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   const id = location.hash.slice(1);
   const p = window.COPEC.procs.find(x => x.id === id && x.phase === "aberto") || window.COPEC.procs.find(x => x.phase === "aberto");
   const user = window.CopecSession.get();
+  // Alterar inscrição (inscricao.html?editar=<número>#<id>): só com inscrições abertas e antes do pagamento
+  const editNum = new URLSearchParams(location.search).get("editar");
+  const mine = editNum && user ? window.CopecSession.enrollments().find(x => x.num === editNum && x.proc === p.id) : null;
+  const editing = !!(mine && p.phase === "aberto" && mine.pay !== "pago");
   const edital = (p.files.find(([, n]) => /edital de abertura/i.test(n)) || p.files.find(([, n]) => /edital/i.test(n)) || [, "edital de abertura"])[1];
   const hasFee = !/gratuito|isento/i.test(p.fee);
 
@@ -401,13 +405,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     <div class="page-head__main">
       <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
       <div>
-        <p class="page-head__kicker">Formulário de inscrição</p>
+        <p class="page-head__kicker">${editing ? `Alterar inscrição nº ${esc(mine.num)}` : "Formulário de inscrição"}</p>
         <h1 class="page-head__title" id="insc-title">${esc(p.title)}</h1>
         <p class="page-head__org">${esc(p.orgName)} · Inscrições até ${fmt(p.end)} · Taxa: ${esc(p.fee)}</p>
       </div>
     </div>`;
   document.title = `Copec · Inscrição · ${p.title}`;
-  document.getElementById("back-proc").href = `processo.html#${p.id}`;
+  document.getElementById("back-proc").href = editing ? `portal.html#inscricao/${mine.num}` : `processo.html#${p.id}`;
   document.getElementById("done-proc").href = `processo.html#${p.id}`;
 
   if (!user) { document.getElementById("need-login").hidden = false; }
@@ -526,6 +530,23 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       if (gone && gone.url && gone.url.startsWith("blob:")) URL.revokeObjectURL(gone.url);
       renderDoc(key);
     });
+    // Alterando: o formulário volta preenchido com o que foi enviado na inscrição
+    if (editing) {
+      const a = mine.answers || {cargo: mine.cargo};
+      [...form.elements].forEach(el => {
+        if (!el.name || el.type === "file" || el.type === "checkbox" || a[el.name] === undefined) return;
+        if (el.type === "radio") { if (el.value === a[el.name]) { el.checked = true; el.dispatchEvent(new Event("change", {bubbles: true})); } }
+        else el.value = a[el.name];
+      });
+      // Laudo já enviado não precisa ser anexado de novo
+      if (a.laudo) { const l = document.getElementById("laudo"); l.required = false; l.insertAdjacentHTML("afterend", `<span class="field__hint">Já enviado: ${esc(a.laudo)}. Anexe outro só se quiser trocar.</span>`); }
+      const docs = mine.docs || {escolaridade: [{name: "Comprovante_escolaridade.pdf", size: 412000}]};
+      Object.entries(docs).forEach(([key, list]) => { if (!form.querySelector(`[data-doc="${key}"]`)) return;
+        docFiles[key] = [...(docFiles[key] || []).filter(f => f.saved), ...list.map(f => ({...f, img: true, url: sampleDoc(f.name)}))]; renderDoc(key); });
+      document.getElementById("submit-btn").textContent = "Salvar alterações";
+      document.getElementById("done-title").textContent = "Inscrição alterada";
+    }
+
     // Pré-visualização: imagem na própria janela; PDF num visualizador embutido, com opção de abrir em nova aba
     const preview = document.getElementById("doc-preview");
     const openPreview = f => {
@@ -550,11 +571,22 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       if (!validBlock(form)) return;
       if (missing.length) { missing[0].querySelector("input").focus(); missing[0].scrollIntoView({behavior: "smooth", block: "center"}); return; }
       if (!complete.hidden) saveExtra();
-      const num = `${p.org}-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 90000) + 10000)}`;
-      document.getElementById("done-text").innerHTML = `Sua inscrição em <strong>${esc(p.title)}</strong> (${esc(form.cargo.value)}) foi registrada com o número <strong>${num}</strong>. ` +
-        (hasFee ? "Gere o boleto no Portal do Candidato e pague até a data limite do edital. A inscrição só vale depois do pagamento confirmado."
-                : "Este processo não tem taxa: a inscrição já está valendo.") + " Enviamos a confirmação para o seu e-mail.";
-      window.CopecSession.addEnrollment({num, proc: p.id, cargo: form.cargo.value, date: new Date().toISOString().slice(0, 10), pay: hasFee ? "pendente" : "isento"});
+      // O que foi respondido e anexado fica guardado, para a pessoa poder voltar e alterar
+      const answers = Object.fromEntries([...form.elements].filter(el => el.name && el.type !== "file" && el.type !== "checkbox" && (el.type !== "radio" || el.checked)).map(el => [el.name, el.value]));
+      const laudoEl = document.getElementById("laudo");
+      answers.laudo = laudoEl.files[0] ? laudoEl.files[0].name : (mine && mine.answers && mine.answers.laudo) || "";
+      const docs = Object.fromEntries(Object.entries(docFiles).map(([k, l]) => [k, l.filter(f => !f.saved).map(f => ({name: f.name, size: f.size}))]).filter(([, l]) => l.length));
+      const num = editing ? mine.num : `${p.org}-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 90000) + 10000)}`;
+      if (editing) {
+        document.getElementById("done-text").innerHTML = `Sua inscrição nº <strong>${num}</strong> em <strong>${esc(p.title)}</strong> (${esc(form.cargo.value)}) foi alterada. ` +
+          (mine.pay === "pendente" ? "O boleto continua o mesmo: pague até a data limite do edital." : "") + " Enviamos a confirmação para o seu e-mail.";
+        window.CopecSession.updateEnrollment(num, {cargo: form.cargo.value, answers, docs});
+      } else {
+        document.getElementById("done-text").innerHTML = `Sua inscrição em <strong>${esc(p.title)}</strong> (${esc(form.cargo.value)}) foi registrada com o número <strong>${num}</strong>. ` +
+          (hasFee ? "Gere o boleto no Portal do Candidato e pague até a data limite do edital. A inscrição só vale depois do pagamento confirmado."
+                  : "Este processo não tem taxa: a inscrição já está valendo.") + " Enviamos a confirmação para o seu e-mail.";
+        window.CopecSession.addEnrollment({num, proc: p.id, cargo: form.cargo.value, date: new Date().toISOString().slice(0, 10), pay: hasFee ? "pendente" : "isento", answers, docs});
+      }
       document.getElementById("done-portal").href = `portal.html#inscricao/${num}`;
       form.hidden = true;
       const done = document.getElementById("insc-done"); done.hidden = false; done.focus(); done.scrollIntoView({behavior: "smooth", block: "start"});

@@ -9,3 +9,6 @@ Formulário de inscrição de um processo aberto (`inscricao.html#<id>`), em 5 b
 - Sem login, a página mostra "Entre na sua conta para se inscrever" com o link para o card do Portal.
 - Confirmação: "Inscrição registrada" com número, orientação de boleto (se houver taxa) ou aviso de que já vale (gratuito/isento), e os botões Ver no Portal do Candidato e Voltar ao processo.
 - Validação igual ao cadastro: erro ao sair do campo ou ao confirmar, foco no primeiro erro.
+
+
+**Alterar inscrição** (`inscricao.html?editar=<número>#<id>`): só com inscrições abertas e antes do pagamento. O formulário volta preenchido com as respostas e os documentos enviados (o laudo já enviado não precisa ser anexado de novo); o topo diz "Alterar inscrição nº …", o botão vira **Salvar alterações** e a confirmação, **Inscrição alterada**. O número da inscrição não muda. As declarações do requerimento são marcadas de novo.

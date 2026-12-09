@@ -822,11 +822,6 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
 .pay__code{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:12px 14px;border:1px dashed var(--border);border-radius:var(--radius-sm)}
 .pay__code span{font-size:13px;color:var(--muted-foreground);width:100%}
 .pay__code code{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
-.box ul.fix-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
-.fix-list:empty{display:none}
-.fix-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--muted)}
-.fix-list li div{display:grid;gap:2px}
-.fix-list small{color:var(--muted-foreground)}
 
 /* Foto do candidato em Dados cadastrais */
 .photo-edit{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -885,6 +880,24 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
   .pagination__btn span{display:none}
   .pagination__info{width:100%;text-align:center}
 }
+
+/* Detalhe da inscrição: convite para alterar (inscrições abertas e taxa não paga) ou aviso de bloqueio */
+.edit-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:20px;padding:16px 18px;border-radius:var(--radius-md);background:var(--primary-soft)}
+.edit-note div{display:grid;gap:2px;flex:1;min-width:240px}
+.edit-note span{font-size:14px;color:var(--muted-foreground)}
+.edit-lock{margin-top:16px;font-size:14px;color:var(--muted-foreground)}
+
+/* Badge compacto (.badge--sm): usado em todo o Portal do Candidato, onde aparecem vários status juntos */
+.badge--sm,.portal .badge{gap:5px;padding:1px 8px;font-size:12px;font-weight:500;line-height:18px;letter-spacing:.01em}
+.badge--sm::before,.portal .badge::before{width:5px;height:5px}
+
+/* Status do pagamento (.pay-status): texto com ícone, sem fundo, abaixo do status do processo na hierarquia */
+.pay-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap;color:var(--muted-foreground)}
+.pay-status svg{width:14px;height:14px;flex:none}
+.pay-status--pending{color:var(--warning)}
+.pay-status--paid{color:var(--success)}
+.pay-status--free{color:var(--muted-foreground)}
+.data-list .pay-status{font-size:14px}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}

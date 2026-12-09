@@ -7,3 +7,8 @@ Selo de situação com ponto + texto. Nunca usar só a cor para dizer o estado.
 | `badge--progress` | Em andamento, recurso aberto |
 | `badge--done` | Fechado, período encerrado |
 | `badge--soon` | Antigo (arquivado) |
+
+
+**Compacto** (`.badge--sm`): 12px, peso 500, ponto de 5px. É o padrão dentro do Portal do Candidato, onde aparecem vários status juntos.
+
+**Pagamento não é badge:** use `.pay-status` (texto com ícone, sem fundo) para Aguardando pagamento, Pagamento confirmado e Sem taxa. Badge fica só para o status do processo (Aberto, Em andamento, Fechado, Antigo).
