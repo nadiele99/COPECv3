@@ -14,3 +14,5 @@ Portal do Candidato (`portal.html`): área logada com menu lateral e telas troca
 - **Paginação:** Minhas inscrições e Fazer nova inscrição paginam de 5 em 5 (componente Pagination). Em Minhas inscrições a ordem é ativas e depois encerradas; o rótulo "Encerradas" aparece na página onde elas começam.
 
 - **Status no Portal:** o do processo é badge compacto (`.badge--sm`, aplicado a todo `.portal`); o do pagamento não é badge: texto com ícone (`.pay-status`: relógio em `warning` para Aguardando pagamento, check em `success` para Pagamento confirmado, traço neutro para Sem taxa), para os dois não disputarem atenção.
+
+**Largura total (em teste):** com `.portal--full` e `.container--full`, o portal ocupa a tela toda. O menu fica preso à esquerda, na altura da tela, só com a borda direita, e o conteúdo usa o resto da largura. O topo, a barra de acessibilidade e o rodapé também perdem o limite de 1200px. No celular continua igual ao centralizado. Para voltar ao centralizado, basta tirar as duas classes.
