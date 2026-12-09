@@ -21,4 +21,9 @@ for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("pro
 
 for js in ["processos.js", "sessao.js", "abertos.js", "paginacao.js"]:
     shutil.copy(fonte / js, saida / js)
+
+# Logo: o SVG mora no Design System; as páginas apontam para prototipo/assets/
+(saida / "assets").mkdir(exist_ok=True)
+for svg in ["copec-logo.svg", "copec-simbolo.svg"]:
+    shutil.copy(ds_dir / "assets" / "Logos" / svg, saida / "assets" / svg)
 print("ok")
