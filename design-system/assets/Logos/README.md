@@ -20,7 +20,7 @@ Cópia fiel da logo antiga (PNG de 143×40 do rodapé do site), reconstruída po
 | Faces azuis e "COPEC" | `#0072b2` | `--primary` (tema claro) |
 | Faces cinza e "CONCURSOS" | `#aaacb0` | cinza da marca, só na logo |
 
-As cores ficam fixas no arquivo. No tema escuro a logo continua sobre o fundo branco de `.brand__logo` (`radius-sm`), então não troca de cor.
+As cores ficam fixas no arquivo e a logo vai direto sobre o fundo, sem card branco: tem contraste nos dois temas.
 
 ## Tipografia
 

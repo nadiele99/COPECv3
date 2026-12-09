@@ -55,7 +55,8 @@ img{max-width:100%}
 /* Três colunas: marca | menu centralizado na página | ações à direita */
 .site-header .container{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:24px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
-.brand__logo{display:block;height:36px;width:auto;padding:2px 4px;border-radius:6px;background:#ffffff}
+/* Logo direto sobre o fundo: o SVG tem contraste próprio nos dois temas */
+.brand__logo{display:block;height:36px;width:auto}
 .brand__mark{width:30px;height:30px;border-radius:8px;background:var(--primary);display:grid;place-items:center}
 .brand__mark span{width:12px;height:12px;border:3px solid var(--primary-foreground);border-radius:2px}
 .brand__name{font-size:18px;line-height:1}
