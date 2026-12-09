@@ -53,9 +53,9 @@
   --card: #121a22;
   --card-foreground: #e8edf3;
   --muted: #18222c;
-  --muted-foreground: #9aa8b8;
+  --muted-foreground: #c3cdd8;
   --brand: #09afdf;
-  --brand-heading: #7fb4ea;
+  --brand-heading: #8cc4f5;
   --hero-from: #040e1a;
   --hero-to: #0a2d4f;
   --hero-foreground: #f1f6fb;
@@ -921,6 +921,10 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 .site-footer .site-footer__admin{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-4);padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);color:var(--foreground);font-size:14px;font-weight:500;text-decoration:none}
 .site-footer .site-footer__admin:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
 .site-footer__admin svg{width:14px;height:14px}
+
+/* Tema escuro como modo de contraste: o órgão dos cards vai para o azul de título,
+   assim fica diferente do título do processo (branco) e dos textos de apoio (cinza claro) */
+[data-theme="dark"] .org__name{color:var(--brand-heading);font-weight:500}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}

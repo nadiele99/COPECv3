@@ -33,7 +33,7 @@ O público inclui pessoas com pouca experiência com internet. Cada tela respond
 
 ## Fundamentos
 
-**Cor.** Base neutra (branco e grafite) com a paleta Copec: o ciano `brand` (#09afdf) é a marca, usado em faixas e detalhes; o `primary` dos botões é o azul da logo (#0072b2, 5.2:1 com texto branco), porque branco sobre o ciano tem só 2.56:1; no tema escuro ele clareia para #4aa3e0 com texto escuro; o azul `brand-heading` (#2a6fb3) é a cor dos títulos de seção. `success`, `warning` e `destructive` só para estados. Tema claro é o padrão; o escuro entra com `data-theme="dark"`.
+**Cor.** Base neutra (branco e grafite) com a paleta Copec: o ciano `brand` (#09afdf) é a marca, usado em faixas e detalhes; o `primary` dos botões é o azul da logo (#0072b2, 5.2:1 com texto branco), porque branco sobre o ciano tem só 2.56:1; no tema escuro ele clareia para #4aa3e0 com texto escuro; o azul `brand-heading` (#2a6fb3) é a cor dos títulos de seção. `success`, `warning` e `destructive` só para estados. Tema claro é o padrão; o escuro entra com `data-theme="dark"`. O escuro também serve de modo de contraste: textos de apoio (`muted-foreground`) clareiam para #c3cdd8 e o nome do órgão nos cards (`.org__name`) usa o azul `brand-heading` (#8cc4f5), para não se confundir com o título branco do processo.
 
 **Tipografia.** Geist (mesma família do shadcn/ui), pesos 400 a 700. Títulos com tracking negativo e `text-wrap: balance`.
 
