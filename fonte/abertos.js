@@ -121,7 +121,7 @@ window.CopecAbertos = {
         <ul class="timeline">${steps}</ul>
         <!-- Hiperlink para a página do processo, onde ficam todos os eventos e arquivos -->
         <a class="proc-link" href="processo.html#${esc(p.id)}">
-          <span class="proc-link__text"><strong>Ver andamento e todos os arquivos</strong>
+          <span class="proc-link__text"><strong>Ver eventos e todos os arquivos</strong>
           <span>${p.events.length} ${p.events.length === 1 ? "evento" : "eventos"} · ${p.files.length} ${p.files.length === 1 ? "arquivo" : "arquivos"}</span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a>

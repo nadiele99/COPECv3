@@ -3,7 +3,7 @@ Página do processo: substitui o "Saiba mais" atual e serve para **qualquer stat
 - Endereço: `processo.html#<id>`. Abre pelo hiperlink do painel da home, pelos itens de "Acompanhe os processos" e por link direto (Portal, e-mail, redes).
 - Topo (`.page-head`): breadcrumb, logo do órgão, tipo, título, órgão e cidade, e a linha de status `.phases`.
 - **Status (`phase` nos dados), mesmos nomes do site atual da Copec:** **Aberto** (inscrições abertas) → **Em andamento** (resultados e recursos) → **Fechado** (resultado final homologado) → **Antigo** (arquivado, só consulta). Não existe "Em breve". O status atual fica em `primary` com uma linha de contexto; os anteriores em azul claro.
-- Coluna principal: **Andamento do processo** (`.events`, filtro Todos / Disponíveis / Encerrados) e **Arquivos para download** (`.files`, mostra 6 e botão "Ver todos").
+- Coluna principal: **Eventos** (`.events`, filtro Todos / Disponíveis / Encerrados) e **Arquivos para download** (`.files`, mostra 6 e botão "Ver todos").
 - Coluna lateral (sticky no desktop, vai para cima no celular), de cima para baixo: busca na página; card **Inscrição** (`.facts` com período, taxa, vagas e escolaridade, mais Inscreva-se), **só quando o status é Aberto**: nas outras fases não há mais inscrição, então o card some; **Cronograma** (`.timeline`) e o contato do processo.
 - Estados vazios (`.empty-note`) para processos ainda sem eventos ou arquivos.
 - Eventos: botão "Acessar" quando disponível; badge "Período encerrado" e fundo `muted` quando fechado. Tudo do mais recente para o mais antigo, no formato de data `dd/mm/aaaa`.

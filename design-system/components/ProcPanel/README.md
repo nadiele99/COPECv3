@@ -11,7 +11,7 @@ Painel de detalhes do processo, com rolagem própria e o botão **Inscreva-se** 
 ## O que fica no painel e o que vai para a página do processo
 
 - O painel serve para **decidir**: período, taxa, vagas, escolaridade, sobre, cargos, requisitos, cronograma resumido e o contato. Sem abas e sem lista de documentos.
-- Depois do cronograma vem o hiperlink `.proc-link` "Ver andamento e todos os arquivos", que abre `processo.html#<id>` (componente ProcessPage). Eventos e a lista completa de arquivos **não** ficam no painel.
+- Depois do cronograma vem o hiperlink `.proc-link` "Ver eventos e todos os arquivos", que abre `processo.html#<id>` (componente ProcessPage). Eventos e a lista completa de arquivos **não** ficam no painel.
 - Perguntas frequentes não entram no painel.
 
 - O prazo ("Termina em N dias") aparece **só no card da lista**. Painel e rodapé não repetem o badge nem o "Faltam N dias".
