@@ -3,11 +3,11 @@
 // Usa só a Web Speech API do navegador (speechSynthesis), em pt-BR: sem serviço externo,
 // sem conta e sem custo. Navegador sem suporte: os botões continuam escondidos.
 //
-// Marcação esperada na barra de acessibilidade (igual em todas as páginas):
-//   <span class="a11y-bar__reader" data-reader-tools hidden>
+// Marcação esperada na aba lateral de acessibilidade (igual em todas as páginas):
+//   <div class="a11y-dock__group" data-reader-tools hidden>
 //     <button data-reader="page">Ouvir a página</button>
 //     <button data-reader="pick">Ouvir ao clicar</button>
-//   </span>
+//   </div>
 // O painel de controle (.reader) e o botão "Ouvir trecho" (.reader-chip) são criados aqui.
 // Para tirar um bloco da leitura: data-reader="ignorar".
 (() => {
@@ -268,7 +268,7 @@
   // ---------- Ouvir ao clicar ----------
   // Com o modo ligado, o clique lê o bloco em vez de seguir o link. Campos de formulário
   // continuam funcionando: lê o rótulo e deixa o foco seguir.
-  const inUi = el => el.closest(".reader,.reader-chip,.a11y-bar");
+  const inUi = el => el.closest(".reader,.reader-chip,.a11y-dock,.skip-links");
   const targetOf = el => {
     const img = el.closest('img,[role="img"]');
     if (img) return img;

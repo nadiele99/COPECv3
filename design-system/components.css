@@ -44,39 +44,57 @@ img{max-width:100%}
 .btn svg{width:18px;height:18px;flex:none}
 
 /* ==========================================================================
-   Barra de acessibilidade + header
+   Acessibilidade: atalhos de salto + aba lateral (A11yDock) + header
    ========================================================================== */
-.a11y-bar{background:var(--muted);border-bottom:1px solid var(--border);font-size:13px;color:var(--muted-foreground)}
-.a11y-bar .container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;min-height:36px}
-.a11y-bar__tools{display:flex;gap:4px;align-items:center}
-.a11y-bar__tools button{min-width:32px;height:28px;border:1px solid var(--input);background:var(--card);color:var(--foreground);border-radius:6px;font:600 13px var(--font-sans);cursor:pointer}
-.a11y-bar__tools{flex-wrap:wrap}
-.a11y-bar__tools button:hover{background:var(--accent)}
-/* Leitor de voz na barra: mesmo controle dos botões A−/A+, com ícone e texto; destaque em primary-soft para ser achado */
-.a11y-bar__reader{display:flex;gap:4px;align-items:center;padding-left:var(--space-2);margin-left:var(--space-1);border-left:1px solid var(--input)}
-.a11y-bar__tools .a11y-bar__listen{display:inline-flex;align-items:center;gap:6px;padding:0 10px;background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,var(--input));color:var(--primary)}
-.a11y-bar__tools .a11y-bar__listen:hover{background:color-mix(in srgb,var(--primary-soft) 70%,var(--primary))}
-.a11y-bar__tools .a11y-bar__listen[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
-.a11y-bar__listen svg{width:16px;height:16px;flex:none}
-@media (max-width:600px){.a11y-bar__reader{border-left:0;margin-left:0;padding-left:0}}
-/* Tecla (atalhos na barra e na página de Acessibilidade) */
+/* Atalhos de salto (eMAG): primeiro item do Tab em todas as páginas. Ficam fora da tela
+   e descem como uma faixa no topo quando recebem foco. Alt+1 conteúdo, Alt+2 menu,
+   Alt+3 busca, Alt+4 rodapé (Alt+Shift no Firefox). */
+.skip-links{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);padding:var(--space-2);background:var(--card);border-bottom:2px solid var(--ring);box-shadow:var(--shadow-md);transform:translateY(-110%);transition:transform .15s}
+.skip-links:focus-within{transform:none}
+.skip-links a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--foreground);font-weight:600;text-decoration:none}
+.skip-links a:hover{background:var(--accent)}
+/* Tecla (atalhos e página de Acessibilidade) */
 kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid var(--input);border-bottom-width:2px;border-radius:4px;background:var(--card);color:var(--foreground);font:600 12px/1 var(--font-sans);vertical-align:.1em}
-.a11y-bar kbd{min-width:20px;height:20px;border-bottom-width:1px}
 /* Lista de atalhos (página de Acessibilidade): tecla à esquerda, destino à direita */
 .shortcut-list{display:grid;gap:var(--space-3);margin:0}
 .shortcut-list>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--space-3);align-items:center;padding-bottom:var(--space-3);border-bottom:1px solid var(--border)}
 .shortcut-list>div:last-child{border-bottom:0;padding-bottom:0}
 .shortcut-list dd{margin:0}
-/* Atalhos de salto (eMAG): Alt+1 conteúdo, Alt+2 menu, Alt+3 busca, Alt+4 rodapé (Alt+Shift no Firefox) */
-.a11y-bar__skip{display:flex;flex-wrap:wrap;gap:2px var(--space-4)}
-.a11y-bar__skip a{display:inline-flex;align-items:center;gap:6px;min-height:28px;color:var(--foreground);text-decoration:none}
-.a11y-bar__skip a:hover{text-decoration:underline}
-.a11y-bar__tools .a11y-bar__contrast{display:inline-flex;align-items:center;gap:6px;padding:0 10px;margin-left:var(--space-1)}
-.a11y-bar__tools .a11y-bar__contrast[aria-pressed="true"]{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
-.a11y-bar__contrast svg{width:16px;height:16px;flex:none}
-.a11y-bar__link{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--space-2);color:var(--foreground);font-weight:600}
-@media (max-width:600px){.a11y-bar .container{padding-block:6px}.a11y-bar__skip{gap:2px var(--space-3)}}
-@media (max-width:1240px){.a11y-bar__label{display:none}}
+
+/* Aba lateral de acessibilidade: botão fixo na borda direita, acima do VLibras.
+   Abre ao passar o mouse (computador), ao clicar ou tocar, e pelo teclado (Enter/Espaço).
+   Clicar fixa o painel aberto; Esc ou o X fecham e devolvem o foco ao botão. */
+.a11y-dock{--dock-top:max(var(--space-16),calc(50vh - 150px));position:fixed;right:0;top:var(--dock-top);z-index:65;display:flex;align-items:flex-start;flex-direction:row-reverse}
+.a11y-dock__toggle{display:grid;place-items:center;gap:2px;width:52px;padding:var(--space-2) 0;border:0;border-radius:var(--radius-md) 0 0 var(--radius-md);background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-md);font:600 11px/1.1 var(--font-sans);cursor:pointer}
+.a11y-dock__toggle svg{width:28px;height:28px}
+.a11y-dock__toggle:hover,.a11y-dock.is-open .a11y-dock__toggle{background:color-mix(in srgb,var(--primary) 85%,var(--foreground))}
+.a11y-dock__toggle:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.a11y-dock__panel{width:min(320px,calc(100vw - 72px));max-height:calc(100vh - var(--dock-top) - var(--space-4));overflow:auto;overscroll-behavior:contain;margin-right:var(--space-2);padding:var(--space-4);background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
+.a11y-dock__panel[hidden]{display:none}
+.a11y-dock__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)}
+.a11y-dock__title{margin:0;font-size:18px;font-weight:600;color:var(--brand-heading)}
+.a11y-dock__close{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--foreground);cursor:pointer}
+.a11y-dock__close:hover{background:var(--accent)}
+.a11y-dock__close svg{width:20px;height:20px}
+.a11y-dock__group{padding:var(--space-3) 0;border-top:1px solid var(--border)}
+.a11y-dock__group[hidden]{display:none}
+.a11y-dock__label{display:block;margin-bottom:var(--space-2);font-size:13px;font-weight:600;color:var(--muted-foreground)}
+.a11y-dock__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.a11y-dock__stack{display:grid;gap:var(--space-2)}
+/* Botão do painel: mesma altura de controle do sistema, ícone + texto */
+.a11y-dock__btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--control-height);padding:0 var(--space-3);border:1px solid var(--input);border-radius:var(--radius-sm);background:var(--card);color:var(--foreground);font:600 15px var(--font-sans);cursor:pointer;text-decoration:none}
+.a11y-dock__stack .a11y-dock__btn{justify-content:flex-start}
+.a11y-dock__btn:hover{background:var(--accent)}
+.a11y-dock__btn svg{width:18px;height:18px;flex:none}
+.a11y-dock__btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.a11y-dock__btn--listen{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,var(--input));color:var(--primary)}
+.a11y-dock__keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--space-3);margin:0;font-size:14px}
+.a11y-dock__keys div{display:flex;align-items:center;gap:var(--space-2)}
+.a11y-dock__keys dt{flex:none}
+.a11y-dock__keys dd{margin:0}
+.a11y-dock__more{display:block;margin-top:var(--space-3);font-weight:600;color:var(--primary)}
+@media (max-width:600px){.a11y-dock{top:auto;bottom:calc(var(--space-16) + var(--space-12));align-items:flex-end}.a11y-dock__toggle{width:44px}.a11y-dock__toggle span{display:none}.a11y-dock__keys,.a11y-dock__keys-label{display:none}.a11y-dock__more{margin-top:0}.a11y-dock__panel{max-height:calc(100vh - var(--space-16) - var(--space-16) - var(--space-12))}}
+@media (prefers-reduced-motion:reduce){.skip-links{transition:none}}
 
 /* Alto contraste: as cores vêm dos tokens (tokens.css). Aqui só o que cor não resolve:
    links sublinhados, foco mais grosso, sem sombras e sem a foto decorativa atrás do título. */

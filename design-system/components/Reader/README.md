@@ -1,6 +1,6 @@
 Leitor de voz: lê em voz alta a página, um trecho selecionado ou o que a pessoa clicar, inclusive as imagens pela descrição (`alt`). Feito para quem tem dificuldade de leitura, baixa visão ou pouca familiaridade com internet.
 
-- **Onde fica:** na barra de acessibilidade, ao lado do tamanho do texto, em todas as páginas. Dois botões com ícone e texto: **Ouvir a página** e **Ouvir ao clicar**.
+- **Onde fica:** na aba lateral de acessibilidade (ver A11yDock), no grupo "Ouvir", em todas as páginas. Dois botões com ícone e texto: **Ouvir a página** e **Ouvir ao clicar**.
 - **Ouvir a página:** lê o `<main>` de cima para baixo, bloco por bloco (títulos, parágrafos, itens, botões, imagens). O trecho em leitura ganha contorno `brand` e a página rola até ele. Com texto selecionado, lê só a seleção.
 - **Ouvir ao clicar:** o clique lê o bloco ou a imagem em vez de seguir o link (contorno tracejado `ring` mostra o que vai ser lido). Campos de formulário continuam funcionando e têm o rótulo lido. Desliga no mesmo botão, em Parar ou com Esc.
 - **Ouvir trecho:** ao selecionar um texto aparece um botão `btn--default btn--sm` logo abaixo da seleção.
