@@ -15,7 +15,7 @@ a, e = x.index("/* Copec — tokens."), x.index("\n/* Botão de tema: claro é o
 home.write_text(x[:a] + ds + "\n" + x[e:])
 
 # As outras páginas vêm dos modelos em fonte/, com o marcador /*@@DS@@*/ no <style>
-for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("processos", "processos"), ("inscricao", "inscricao"), ("portal", "portal")]:
+for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("processos", "processos"), ("inscricao", "inscricao"), ("portal", "portal"), ("admin", "admin")]:
     t = (fonte / f"{modelo}.tpl.html").read_text().replace("/*@@DS@@*/", ds)
     (saida / f"{pagina}.html").write_text(t)
 

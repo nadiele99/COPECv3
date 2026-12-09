@@ -905,6 +905,23 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 .pay-status--free{color:var(--muted-foreground)}
 .data-list .pay-status{font-size:14px}
 
+/* Área administrativa (admin.html): entrada dos servidores da Copec.
+   Reusa o .portal-card do login do candidato, centralizado sobre fundo muted com a marca d'água. */
+.auth{position:relative;overflow:hidden;background:var(--muted);min-height:calc(100vh - 162px);display:grid;align-items:center;padding-block:var(--space-8) 64px}
+.auth__inner{position:relative;z-index:1;display:grid;justify-items:center}
+.auth__card{width:min(100%,440px)}
+.auth__tag{display:inline-flex;align-items:center;gap:6px;margin-bottom:var(--space-3);padding:1px 8px;border-radius:var(--radius-full);background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:500;line-height:20px;letter-spacing:.01em}
+.auth__tag svg{width:13px;height:13px}
+.auth__title{font-size:24px;color:var(--brand-heading)}
+.auth__form{margin-top:var(--space-4);display:grid;gap:var(--space-3)}
+.auth__form .check--inline{margin-top:0;padding-block:2px}
+.auth__form .portal-card__actions{margin-top:var(--space-1)}
+.auth__forgot{margin-top:var(--space-4);display:grid;gap:var(--space-3)}
+.auth__help{padding-top:var(--space-4);border-top:1px solid var(--border)}
+.auth__help a{color:var(--primary);font-weight:500}
+.watermark--auth{width:clamp(320px,36vw,520px);left:auto;right:-120px;bottom:-180px;opacity:.06}
+@media (max-width:560px){.auth{padding-block:var(--space-6) 48px;align-items:start}.auth__title{font-size:22px}}
+
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -1136,7 +1153,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   </div>
   <div class="container site-footer__bottom">
     <span>© 2026 COPEC · CETAM · Governo do Estado do Amazonas</span>
-    <span><a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a></span>
+    <span><a href="#privacidade">Política de privacidade</a> · <a href="#acessibilidade">Acessibilidade</a> · <a href="admin.html">Área administrativa</a></span>
   </div>
 </footer>
 
