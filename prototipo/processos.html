@@ -787,19 +787,6 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
 .my-card__title{font-size:17px;line-height:1.3;font-weight:600}
 .my-card__meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted-foreground)}
 .my-card__side{display:grid;gap:6px;justify-items:end}
-/* Faixa "Próximo passo": é o que diferencia a inscrição feita de um processo à venda na lista de abertos */
-.my-card__next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:12px 18px;border-top:1px solid var(--border);background:var(--muted);color:var(--foreground);text-decoration:none;font-size:14px}
-.my-card__next-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}
-.my-card__next-text{font-weight:500}
-.my-card__next-action{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--primary);white-space:nowrap}
-.my-card__next-action svg{width:16px;height:16px}
-.my-card__next:hover .my-card__next-action{text-decoration:underline}
-.my-card__next--warn{background:var(--warning-soft)}
-.my-card__next--warn .my-card__next-label{color:var(--warning)}
-.my-card__next--ok{background:var(--success-soft)}
-.my-card__next--ok .my-card__next-label{color:var(--success)}
-.my-card__next--info{background:var(--primary-soft)}
-.my-card__next--info .my-card__next-label{color:var(--primary)}
 .portal-view__head--action{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
 .portal-view__kicker{font-size:13px;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 .insc-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:16px}
@@ -845,7 +832,6 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
   .portal-nav__sep{width:1px;height:auto;margin:6px 2px}
   .my-card__main,.insc-head{grid-template-columns:auto minmax(0,1fr)}
   .my-card__side,.insc-head__badges{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-items:start}
-  .my-card__next{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Inscrições abertas em modo gaveta (Portal): lista em largura total; o painel abre pela direita */

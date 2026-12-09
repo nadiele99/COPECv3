@@ -137,7 +137,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         <div class="portal-view__head portal-view__head--action">
           <div>
             <h1 class="portal-view__title" id="v-insc">Minhas inscrições</h1>
-            <p class="portal-view__lead">Acompanhe as inscrições que você já fez: o que falta fazer, resultados, arquivos e pagamento.</p>
+            <p class="portal-view__lead">As inscrições que você já fez. Abra uma para ver eventos, arquivos, pagamento e pedir correção de dados.</p>
           </div>
           <a class="btn btn--outline" href="#abertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Fazer nova inscrição</a>
         </div>
@@ -356,19 +356,11 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     });
 
     // 2. Minhas inscrições
-    // Próximo passo de cada inscrição: o que a pessoa precisa fazer ou esperar agora
-    const nextStep = (x, p) => {
-      if (p.phase === "aberto" && x.pay === "pendente") return {cls: "warn", text: `Pague a taxa de ${p.fee} para confirmar a inscrição`, action: "Pagar agora", tab: "pagamento"};
-      if (p.phase === "aberto") return {cls: "ok", text: `Inscrição confirmada. As inscrições terminam em ${fmt(p.end)}; depois saem os resultados`, action: "Ver cronograma", tab: "resumo"};
-      if (p.phase === "andamento") return {cls: "info", text: p.events[0] ? `Novo: ${p.events[0][1]}` : "Acompanhe os resultados e recursos", action: "Ver eventos", tab: "eventos"};
-      if (p.phase === "fechado") return {cls: "done", text: "Resultado final publicado", action: "Ver arquivos", tab: "arquivos"};
-      return {cls: "done", text: "Processo arquivado, só para consulta", action: "Ver arquivos", tab: "arquivos"};
-    };
     const renderMine = () => {
       const list = S.enrollments();
       document.getElementById("my-list").innerHTML = list.length ? list.map(x => {
         const p = procOf(x.proc); if (!p) return "";
-        const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay], n = nextStep(x, p);
+        const [pc, pl] = PHASE[p.phase], [yc, yl] = PAY[x.pay];
         return `<li class="my-card">
           <a class="my-card__main" href="#inscricao/${esc(x.num)}">
             <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
@@ -378,10 +370,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
               <span class="my-card__meta"><span>${esc(x.cargo)}</span><span>Inscrição ${esc(x.num)}</span><span>Feita em ${fmt(x.date)}</span></span>
             </span>
             <span class="my-card__side"><span class="badge badge--${pc}">${pl}</span><span class="badge badge--${yc}">${yl}</span></span>
-          </a>
-          <a class="my-card__next my-card__next--${n.cls}" href="#inscricao/${esc(x.num)}/${n.tab}">
-            <span class="my-card__next-label">Próximo passo</span><span class="my-card__next-text">${esc(n.text)}</span>
-            <span class="my-card__next-action">${n.action}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
           </a>
         </li>`;
       }).join("") : `<li class="empty">Você ainda não fez nenhuma inscrição.<br><a class="btn btn--default" href="#abertas" style="margin-top:12px">Fazer nova inscrição</a></li>`;
