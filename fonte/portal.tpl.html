@@ -238,7 +238,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <h1 class="portal-view__title" id="v-senha">Alterar senha</h1>
           <p class="portal-view__lead">Depois de alterar, use a nova senha no próximo acesso.</p>
         </div>
-        <form class="box signup portal-narrow" id="senha-form" novalidate>
+        <form class="box signup senha-form" id="senha-form" novalidate>
           <div class="field">
             <label for="s-atual">Senha atual</label>
             <div class="input-group"><input class="input" id="s-atual" type="password" autocomplete="current-password" required><button class="input-group__btn" type="button" data-show="s-atual" aria-pressed="false">Mostrar</button></div>
@@ -255,13 +255,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
             <label for="s-conf">Confirme a nova senha</label>
             <div class="input-group"><input class="input" id="s-conf" type="password" autocomplete="new-password" required><button class="input-group__btn" type="button" data-show="s-conf" aria-pressed="false">Mostrar</button></div>
             <span class="field__error">As senhas não são iguais.</span>
-            <!-- Regras da nova senha ficam depois da confirmação, valendo para os dois campos -->
-            <ul class="pw-rules" id="pw-rules" aria-live="polite">
-              <li data-rule="len">8 caracteres ou mais</li>
-              <li data-rule="num">Pelo menos 1 número</li>
-              <li data-rule="letter">Pelo menos 1 letra</li>
-            </ul>
           </div>
+          <!-- Regras da nova senha ficam depois da confirmação, valendo para os dois campos -->
+          <ul class="pw-rules" id="pw-rules" aria-live="polite">
+            <li data-rule="len">8 caracteres ou mais</li>
+            <li data-rule="num">Pelo menos 1 número</li>
+            <li data-rule="letter">Pelo menos 1 letra</li>
+          </ul>
           <div class="form-actions form-actions--end"><button class="btn btn--default btn--lg" type="submit">Alterar senha</button></div>
         </form>
       </section>
