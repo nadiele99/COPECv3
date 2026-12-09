@@ -918,6 +918,11 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 
 /* Separador tracejado entre grupos de campos do mesmo formulário (ex.: senha atual / nova senha) */
 .form-divider{border:0;border-top:1.5px dashed color-mix(in srgb,var(--muted-foreground) 45%,transparent);margin:var(--space-4) 0 var(--space-3);height:0}
+
+/* Atalho da área administrativa no rodapé (só no protótipo) */
+.site-footer .site-footer__admin{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-4);padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius-full);background:var(--card);color:var(--foreground);font-size:14px;font-weight:500;text-decoration:none}
+.site-footer .site-footer__admin:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+.site-footer__admin svg{width:14px;height:14px}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
