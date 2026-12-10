@@ -191,7 +191,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   const showToast = m => { toast.textContent = m; toast.classList.add("is-visible"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-visible"), 3200); };
 
   // Aba do endereço → status nos dados e badge
-  const tabsMap = {andamento:["andamento","progress","Em andamento"], fechados:["fechado","done","Fechado"], antigos:["antigo","soon","Antigo"]};
+  const tabsMap = {andamento:["andamento","progress","Em andamento"], fechados:["fechado","closed","Fechado"], antigos:["antigo","archived","Antigo"]};
   const tabs = document.getElementById("track-tabs");
   const list = document.getElementById("track-list");
   const count = document.getElementById("list-count");
