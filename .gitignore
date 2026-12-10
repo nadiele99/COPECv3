@@ -1,0 +1,7 @@
+# Cache do Python gerado ao rodar os scripts (build.py, gerar_logo.py)
+__pycache__/
+*.pyc
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

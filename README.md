@@ -2,6 +2,14 @@
 
 Protótipo navegável do novo front-end da Copec (Comissão Permanente de Concursos · CETAM), feito em HTML e CSS puros com tokens, seguindo o Copec Design System.
 
+## Branch oficial
+
+**`portal-do-candidato` é o único branch oficial e sempre tem a versão mais atualizada.** É o branch padrão do repositório e é o que a Vercel publica em produção.
+
+- Para começar: `git clone` já traz esse branch. Se já tem o repositório, rode `git checkout portal-do-candidato && git pull`.
+- Toda mudança nova sai de `portal-do-candidato` num branch temporário e volta por pull request para ele. Depois da mesclagem, o branch temporário é apagado.
+- Não existe outro branch de referência: o antigo `main` e os branches temporários já foram incorporados aqui.
+
 ## Como ver
 
 Online: https://copecv3prototype.vercel.app (a Vercel publica em produção cada envio ao branch `portal-do-candidato`; a raiz leva a `prototipo/index.html`).
