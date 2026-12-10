@@ -48,9 +48,27 @@
     el.scrollIntoView({ block: "start" });
     return true;
   };
-  document.querySelectorAll(".skip-links a[href^='#']").forEach(a => a.addEventListener("click", e => {
-    if (focusTarget(a.getAttribute("href").slice(1))) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); }
-  }));
+  const go = a => {
+    if (!focusTarget(a.getAttribute("href").slice(1))) return false;
+    history.replaceState(null, "", a.getAttribute("href"));
+    return true;
+  };
+  document.querySelectorAll(".skip-links a[href^='#']").forEach(a => a.addEventListener("click", e => { if (go(a)) e.preventDefault(); }));
+
+  /* Teclas dos atalhos. O accesskey sozinho muda de navegador para navegador (Alt no Chrome e Edge do
+     Windows, Alt+Shift no Firefox, Control+Option no Mac) e, no Mac, Option+número digita um
+     símbolo em vez de ativar o link. Aqui qualquer combinação com Alt/Option (com ou sem Shift ou
+     Control) mais o número da fileira de cima ou do teclado numérico leva ao destino.
+     e.code ("Digit1", "Numpad1") ignora o símbolo que o Mac geraria. */
+  document.addEventListener("keydown", e => {
+    if (!e.altKey || e.metaKey) return;
+    // Ctrl+Alt é o AltGr do teclado ABNT (¹ ² ³ £): dentro de campo de texto, deixa digitar
+    if (e.ctrlKey && e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    const m = /^(?:Digit|Numpad)([1-4])$/.exec(e.code || "");
+    if (!m) return;
+    const a = document.querySelector(`.skip-links a[accesskey="${m[1]}"]`);
+    if (a && go(a)) e.preventDefault();
+  });
   /* Aba lateral. Passar o mouse abre (só onde há mouse); clicar ou tocar abre e fixa;
      Esc, o X ou clicar fora fecham. Enquanto o foco está dentro do painel, ele não fecha sozinho. */
   const dock = document.querySelector("[data-a11y-dock]");
