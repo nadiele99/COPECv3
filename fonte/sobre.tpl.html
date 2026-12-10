@@ -90,7 +90,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       <!-- Um só atalho no topo: criar conta e entrar ficam no card do Portal, para não repetir as duas portas -->
       <a class="btn btn--default" href="index.html#entrar" ><span>Portal<span class="btn__extra"> do Candidato</span></span></a>
     </div>
-    <button class="btn btn--outline menu-toggle" type="button" aria-label="Abrir menu">Menu</button>
+    <button class="btn btn--outline menu-toggle" type="button" aria-label="Abrir menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
 </header>
 
@@ -310,10 +310,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   try { saved = localStorage.getItem("copec-theme") || "light"; } catch (e) {}
   setTheme(saved);
   themeBtn.addEventListener("click", () => setTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
-  document.querySelector(".menu-toggle").addEventListener("click", () => showToast("No celular, o menu abre como painel lateral."));
 }
 </script>
 <script src="leitor.js"></script>
+<script src="menu.js"></script>
 <script src="acessibilidade.js"></script>
 <!-- VLibras: tradutor de Libras do governo federal (trecho oficial de vlibras.gov.br) -->
 <div vw class="enabled">

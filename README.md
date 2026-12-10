@@ -30,7 +30,7 @@ No protótipo, qualquer CPF e senha entram na conta de exemplo. A pessoa continu
 prototipo/       páginas prontas (CSS do Design System já colado em cada uma)
 design-system/   tokens.css e components.css (fonte única de estilo) + documentação dos componentes
 fonte/           modelos das páginas internas (*.tpl.html) e os scripts compartilhados
-                 (processos.js: dados; sessao.js: login, foto e inscrições; abertos.js: lista de inscrições abertas; paginacao.js: paginação; acessibilidade.js: atalhos e aba lateral de acessibilidade)
+                 (processos.js: dados; sessao.js: login, foto e inscrições; abertos.js: lista de inscrições abertas; paginacao.js: paginação; acessibilidade.js: atalhos e aba lateral de acessibilidade; menu.js: menu lateral do celular)
 build.py         monta prototipo/ a partir de design-system/ e fonte/
 ```
 
