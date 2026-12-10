@@ -118,9 +118,9 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     <div class="container">
       <!-- Uma aba por status; o endereço guarda a aba (processos.html#fechados) para dar para mandar o link -->
       <div class="tabs tabs--fit" role="tablist" aria-label="Situação do processo" id="track-tabs">
-        <button role="tab" id="tab-andamento" aria-controls="track-panel" aria-selected="true" data-tab="andamento">Concursos / Processos seletivos em andamento</button>
-        <button role="tab" id="tab-fechados" aria-controls="track-panel" aria-selected="false" data-tab="fechados">Concursos / Processos seletivos fechados</button>
-        <button role="tab" id="tab-antigos" aria-controls="track-panel" aria-selected="false" data-tab="antigos">Concursos / Processos seletivos antigos</button>
+        <button role="tab" id="tab-andamento" aria-controls="track-panel" aria-selected="true" data-tab="andamento"><span class="tabs__full">Concursos / Processos seletivos em andamento</span><span class="tabs__short" aria-hidden="true">Em andamento</span></button>
+        <button role="tab" id="tab-fechados" aria-controls="track-panel" aria-selected="false" data-tab="fechados"><span class="tabs__full">Concursos / Processos seletivos fechados</span><span class="tabs__short" aria-hidden="true">Fechados</span></button>
+        <button role="tab" id="tab-antigos" aria-controls="track-panel" aria-selected="false" data-tab="antigos"><span class="tabs__full">Concursos / Processos seletivos antigos</span><span class="tabs__short" aria-hidden="true">Antigos</span></button>
       </div>
       <form class="search" role="search" id="list-search" style="margin-top:16px">
         <div class="search__field">
@@ -130,10 +130,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         </div>
       </form>
       <p class="list-count" id="list-count" aria-live="polite"></p>
-      <!-- Painel das abas: a lista continua sendo <ul> (o leitor de tela anuncia "lista, N itens") -->
+      <!-- Painel das abas: a lista continua sendo <ul> (o leitor de tela anuncia "lista, N itens"); cada item usa o mesmo card de processo da home (.proc-card) -->
       <div role="tabpanel" id="track-panel" aria-labelledby="tab-andamento">
         <h2 class="sr-only" id="track-title">Em andamento</h2>
-        <ul class="track" id="track-list" style="margin-top:8px"></ul>
+        <ul class="proc-list" id="track-list" style="margin-top:8px"></ul>
       </div>
     </div>
   </section>
@@ -204,18 +204,20 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     const items = window.COPEC.procs.filter(p => p.phase === phase)
       .filter(p => !term || norm(`${p.title} ${p.orgName} ${p.org} ${p.city} ${p.end.slice(0,4)}`).includes(term));
     count.textContent = `${items.length} ${items.length === 1 ? "processo" : "processos"}`;
-    list.innerHTML = items.length ? items.map(p => `<li><a class="track__link" href="processo.html#${esc(p.id)}">
-      <time>${esc(p.end.slice(0, 4))}</time>
-      <div><strong>${esc(p.title)}</strong><span class="sub">${esc(p.orgName)} · Inscrições de ${fmt(p.start)} a ${fmt(p.end)}</span></div>
-      <span class="badge badge--${cls}">${label}</span>
+    list.innerHTML = items.length ? items.map(p => `<li><a class="proc-card" href="processo.html#${esc(p.id)}">
+      <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
+      <span class="org__name">${esc(p.orgName)}</span>
+      <span class="proc-card__side"><span class="badge badge--${cls}">${label}</span><span class="proc-card__fact">Ano<strong>${esc(p.end.slice(0, 4))}</strong></span></span>
+      <span class="proc-card__title">${esc(p.title)}</span>
+      <span class="proc-card__meta"><span>${esc(p.city)}</span><span>${esc(p.spots)} vagas</span><span>Inscrições de ${fmt(p.start)} a ${fmt(p.end)}</span></span>
     </a></li>`).join("")
-      : `<li><span class="empty-note">${term ? "Nenhum processo encontrado com essa busca." : "Nenhum processo neste status agora."}</span></li>`;
+      : `<li class="empty-note">${term ? "Nenhum processo encontrado com essa busca." : "Nenhum processo neste status agora."}</li>`;
   };
   const select = key => {
     tab = tabsMap[key] ? key : "andamento";
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
     document.getElementById("track-panel").setAttribute("aria-labelledby", "tab-" + tab);
-    document.getElementById("track-title").textContent = tabs.querySelector(`[data-tab="${tab}"]`).textContent;
+    document.getElementById("track-title").textContent = tabs.querySelector(`[data-tab="${tab}"] .tabs__full`).textContent;
     render();
   };
   tabs.addEventListener("click", e => {

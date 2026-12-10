@@ -357,7 +357,10 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 /* Lista + painel */
 .browse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px;align-items:start}
 .browse__count{font-size:14px;color:var(--muted-foreground);margin-bottom:10px}
-.proc-list{display:grid;gap:12px}
+.proc-list{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+/* O card também pode ser link (<a class="proc-card">), como na lista de Acompanhe os processos */
+a.proc-card{text-decoration:none}
+a.proc-card:hover .proc-card__title{color:var(--primary)}
 .proc-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo org side" "logo title side" "logo meta side";gap:6px 16px;width:100%;padding:18px;text-align:left;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card);color:var(--card-foreground);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .proc-card:hover{border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
 .proc-card[aria-current=true]{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),var(--shadow-md)}
@@ -369,8 +372,8 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .org__name{font-size:14px;color:var(--muted-foreground);line-height:1.35}
 .proc-card__title{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .proc-card__side{grid-area:side;display:grid;justify-items:end;align-content:space-between;gap:10px;text-align:right}
-.proc-card__fee{font-size:13px;color:var(--muted-foreground)}
-.proc-card__fee strong{display:block;font-size:16px;color:var(--foreground);white-space:nowrap}
+.proc-card__fact{font-size:13px;color:var(--muted-foreground)}
+.proc-card__fact strong{display:block;font-size:16px;color:var(--foreground);white-space:nowrap}
 .proc-card__meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted-foreground)}
 .proc-card__meta span{white-space:nowrap}
 .empty{padding:40px 20px;text-align:center;border:1px dashed var(--input);border-radius:var(--radius-md);color:var(--muted-foreground)}
@@ -449,6 +452,8 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
    se não couber, a barra rola na horizontal em vez de quebrar */
 .tabs.tabs--fit{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:thin}
 .tabs.tabs--fit button{flex:none;white-space:nowrap;font-size:14px;padding:0 12px}
+/* Rótulo curto da aba: aparece só no celular; o nome completo continua para o leitor de tela */
+.tabs__short{display:none}
 .track{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
 .track li{border-top:1px solid var(--border)}
 .track li>*,.track__link{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px}
@@ -534,8 +539,12 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
   .proc-card .org__logo{width:40px;height:40px;font-size:11px}
   .proc-card .org__name{align-self:center}
   .proc-card__side{display:flex;align-items:center;justify-content:space-between;text-align:left;padding-top:10px;border-top:1px solid var(--border)}
-  .proc-card__fee strong{display:inline;margin-left:6px}
-  .track__link{grid-template-columns:minmax(0,1fr);gap:4px}
+  .proc-card__fact strong{display:inline;margin-left:6px}
+  .track li>*,.track__link{grid-template-columns:minmax(0,1fr);gap:4px}
+  .tabs.tabs--fit button{flex:1 1 auto;padding:0 6px}
+  .proc-card__meta span{white-space:normal}
+  .tabs--fit .tabs__full{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .tabs--fit .tabs__short{display:inline}
   .site-footer__grid{grid-template-columns:minmax(0,1fr)}
   .dialog__actions{grid-template-columns:minmax(0,1fr)}
 }
@@ -1226,9 +1235,9 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     <div class="container">
       <!-- Uma aba por status; o endereço guarda a aba (processos.html#fechados) para dar para mandar o link -->
       <div class="tabs tabs--fit" role="tablist" aria-label="Situação do processo" id="track-tabs">
-        <button role="tab" id="tab-andamento" aria-controls="track-panel" aria-selected="true" data-tab="andamento">Concursos / Processos seletivos em andamento</button>
-        <button role="tab" id="tab-fechados" aria-controls="track-panel" aria-selected="false" data-tab="fechados">Concursos / Processos seletivos fechados</button>
-        <button role="tab" id="tab-antigos" aria-controls="track-panel" aria-selected="false" data-tab="antigos">Concursos / Processos seletivos antigos</button>
+        <button role="tab" id="tab-andamento" aria-controls="track-panel" aria-selected="true" data-tab="andamento"><span class="tabs__full">Concursos / Processos seletivos em andamento</span><span class="tabs__short" aria-hidden="true">Em andamento</span></button>
+        <button role="tab" id="tab-fechados" aria-controls="track-panel" aria-selected="false" data-tab="fechados"><span class="tabs__full">Concursos / Processos seletivos fechados</span><span class="tabs__short" aria-hidden="true">Fechados</span></button>
+        <button role="tab" id="tab-antigos" aria-controls="track-panel" aria-selected="false" data-tab="antigos"><span class="tabs__full">Concursos / Processos seletivos antigos</span><span class="tabs__short" aria-hidden="true">Antigos</span></button>
       </div>
       <form class="search" role="search" id="list-search" style="margin-top:16px">
         <div class="search__field">
@@ -1238,10 +1247,10 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         </div>
       </form>
       <p class="list-count" id="list-count" aria-live="polite"></p>
-      <!-- Painel das abas: a lista continua sendo <ul> (o leitor de tela anuncia "lista, N itens") -->
+      <!-- Painel das abas: a lista continua sendo <ul> (o leitor de tela anuncia "lista, N itens"); cada item usa o mesmo card de processo da home (.proc-card) -->
       <div role="tabpanel" id="track-panel" aria-labelledby="tab-andamento">
         <h2 class="sr-only" id="track-title">Em andamento</h2>
-        <ul class="track" id="track-list" style="margin-top:8px"></ul>
+        <ul class="proc-list" id="track-list" style="margin-top:8px"></ul>
       </div>
     </div>
   </section>
@@ -1312,18 +1321,20 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     const items = window.COPEC.procs.filter(p => p.phase === phase)
       .filter(p => !term || norm(`${p.title} ${p.orgName} ${p.org} ${p.city} ${p.end.slice(0,4)}`).includes(term));
     count.textContent = `${items.length} ${items.length === 1 ? "processo" : "processos"}`;
-    list.innerHTML = items.length ? items.map(p => `<li><a class="track__link" href="processo.html#${esc(p.id)}">
-      <time>${esc(p.end.slice(0, 4))}</time>
-      <div><strong>${esc(p.title)}</strong><span class="sub">${esc(p.orgName)} · Inscrições de ${fmt(p.start)} a ${fmt(p.end)}</span></div>
-      <span class="badge badge--${cls}">${label}</span>
+    list.innerHTML = items.length ? items.map(p => `<li><a class="proc-card" href="processo.html#${esc(p.id)}">
+      <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
+      <span class="org__name">${esc(p.orgName)}</span>
+      <span class="proc-card__side"><span class="badge badge--${cls}">${label}</span><span class="proc-card__fact">Ano<strong>${esc(p.end.slice(0, 4))}</strong></span></span>
+      <span class="proc-card__title">${esc(p.title)}</span>
+      <span class="proc-card__meta"><span>${esc(p.city)}</span><span>${esc(p.spots)} vagas</span><span>Inscrições de ${fmt(p.start)} a ${fmt(p.end)}</span></span>
     </a></li>`).join("")
-      : `<li><span class="empty-note">${term ? "Nenhum processo encontrado com essa busca." : "Nenhum processo neste status agora."}</span></li>`;
+      : `<li class="empty-note">${term ? "Nenhum processo encontrado com essa busca." : "Nenhum processo neste status agora."}</li>`;
   };
   const select = key => {
     tab = tabsMap[key] ? key : "andamento";
     tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
     document.getElementById("track-panel").setAttribute("aria-labelledby", "tab-" + tab);
-    document.getElementById("track-title").textContent = tabs.querySelector(`[data-tab="${tab}"]`).textContent;
+    document.getElementById("track-title").textContent = tabs.querySelector(`[data-tab="${tab}"] .tabs__full`).textContent;
     render();
   };
   tabs.addEventListener("click", e => {
