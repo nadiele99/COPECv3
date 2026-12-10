@@ -65,7 +65,7 @@ window.CopecAbertos = {
       return `<button class="proc-card" type="button" data-id="${esc(p.id)}" aria-current="${p.id === state.sel}" aria-controls="proc-panel">
         <span class="org__logo" aria-hidden="true">${esc(p.org)}</span>
         <span class="org__name">${esc(p.orgName)}</span>
-        <span class="proc-card__side"><span class="badge badge--${st.cls}">${esc(st.label)}</span><span class="proc-card__fee">Taxa<strong>${esc(p.fee)}</strong></span></span>
+        <span class="proc-card__side"><span class="badge badge--${st.cls}">${esc(st.label)}</span><span class="proc-card__fact">Taxa<strong>${esc(p.fee)}</strong></span></span>
         <span class="proc-card__title">${esc(p.title)}</span>
         <span class="proc-card__meta"><span>${esc(p.city)}</span><span>${esc(p.spots)} vagas</span><span>Inscrições até ${esc(fmt(parse(p.end)))}</span></span>
       </button>`;
