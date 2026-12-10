@@ -81,14 +81,6 @@
     document.addEventListener("pointerdown", e => { if (isOpen() && !dock.contains(e.target)) setOpen(false); });
     dock.addEventListener("focusout", e => { if (isOpen() && !pinned && !dock.contains(e.relatedTarget)) setOpen(false); });
 
-    /* "Traduzir para Libras" abre o VLibras, quando o widget do governo carregou */
-    const libras = dock.querySelector("[data-libras]");
-    const vwBtn = () => document.querySelector("[vw-access-button]");
-    if (libras) {
-      const check = () => { if (window.VLibras && vwBtn()) libras.hidden = false; };
-      window.addEventListener("load", check); check();
-      libras.addEventListener("click", () => { setOpen(false); vwBtn().click(); });
-    }
   }
 
   /* Erros de formulário: cada página só marca .is-invalid no campo (.field, .choice, .check).
