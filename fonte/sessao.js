@@ -56,6 +56,8 @@
     if (!user) return;
 
     const first = user.name.split(" ")[0];
+    // Fora do Portal, o menu ganha o atalho "Portal do Candidato"; dentro dele o atalho seria redundante
+    const inPortal = /(^|\/)portal(\.html)?$/.test(location.pathname);
     const menu = document.createElement("div");
     menu.className = "user-menu";
     menu.innerHTML = `
@@ -65,7 +67,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="user-menu__panel" id="user-menu-panel" role="menu" hidden>
-        <div class="user-menu__head"><strong>${esc(user.name)}</strong><span>CPF ${esc(user.cpf)}</span></div>
+        <div class="user-menu__head"><strong>${esc(user.name)}</strong><span>CPF ${esc(user.cpf)}</span></div>${inPortal ? "" : `
+        <a class="user-menu__item" role="menuitem" href="portal.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portal do Candidato</a>`}
         <a class="user-menu__item" role="menuitem" href="portal.html#dados">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Dados cadastrais</a>
         <button class="user-menu__item user-menu__item--out" role="menuitem" type="button" data-logout>
