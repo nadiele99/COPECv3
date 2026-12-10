@@ -628,7 +628,8 @@ a.proc-card:hover .proc-card__title{color:var(--primary)}
 .phases li.is-done::before{background:color-mix(in srgb,var(--primary) 45%,var(--border))}
 .phases li.is-current{color:var(--foreground);font-weight:600}
 .phases li.is-current::before{background:var(--primary)}
-/* Etapa atual com a cor do selo de status: fechado em vermelho, antigo em cinza (ver .badge--closed e .badge--archived) */
+/* Etapa atual com a cor do selo de status: aberto verde, em andamento azul (padrão), fechado vermelho, antigo cinza (ver .badge--open, --progress, --closed, --archived) */
+.phases li.is-current[data-phase="aberto"]::before{background:var(--success)}
 .phases li.is-current[data-phase="fechado"]::before{background:var(--destructive)}
 .phases li.is-current[data-phase="antigo"]::before{background:var(--muted-foreground)}
 .phases small{display:block;font-size:13px;font-weight:400;color:var(--muted-foreground)}
