@@ -87,16 +87,6 @@ window.CopecAbertos = {
     }
     panel.classList.remove("is-empty");
     panel.setAttribute("aria-labelledby", "panel-title");
-    const todayKey = `${String(today.getDate()).padStart(2,"0")}/${String(today.getMonth()+1).padStart(2,"0")}`;
-    // marca no cronograma o que já passou e a próxima etapa
-    const toDate = dm => { const [d,m] = dm.split("/").map(Number); return new Date(m < today.getMonth()+1 - 6 ? today.getFullYear()+1 : today.getFullYear(), m-1, d); };
-    let nowSet = false;
-    const steps = p.steps.map(([d,t]) => {
-      const past = toDate(d) < today && d !== todayKey;
-      let cls = past ? "is-past" : "";
-      if (!past && !nowSet) { cls = "is-now"; nowSet = true; }
-      return `<li class="${cls}"><time>${esc(d)}</time><span>${esc(t)}</span></li>`;
-    }).join("");
     panel.innerHTML = `
       <button class="btn btn--outline proc-panel__close" type="button" data-close-panel>Voltar à lista</button>
       <div class="proc-panel__head">
@@ -117,9 +107,7 @@ window.CopecAbertos = {
         <ul>${p.roles.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
         <h4>Requisitos</h4>
         <ul>${p.reqs.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-        <h4>Cronograma</h4>
-        <ul class="timeline">${steps}</ul>
-        <!-- Hiperlink para a página do processo, onde ficam todos os eventos e arquivos -->
+        <!-- Hiperlink para a página do processo, onde ficam o cronograma, os eventos e os arquivos -->
         <a class="proc-link" href="processo.html#${esc(p.id)}">
           <span class="proc-link__text"><strong>Ver eventos e todos os arquivos</strong>
           <span>${p.events.length} ${p.events.length === 1 ? "evento" : "eventos"} · ${p.files.length} ${p.files.length === 1 ? "arquivo" : "arquivos"}</span></span>
