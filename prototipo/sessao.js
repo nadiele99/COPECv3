@@ -66,8 +66,6 @@
       </button>
       <div class="user-menu__panel" id="user-menu-panel" role="menu" hidden>
         <div class="user-menu__head"><strong>${esc(user.name)}</strong><span>CPF ${esc(user.cpf)}</span></div>
-        <a class="user-menu__item" role="menuitem" href="portal.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg>Portal do Candidato</a>
         <a class="user-menu__item" role="menuitem" href="portal.html#dados">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Dados cadastrais</a>
         <button class="user-menu__item user-menu__item--out" role="menuitem" type="button" data-logout>
