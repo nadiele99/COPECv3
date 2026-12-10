@@ -959,6 +959,8 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
   /* Abaixo do header (z-index 20): o menu do usuário, que abre do header, fica na frente */
   .portal-nav{position:relative;z-index:10;padding:0}
   .portal-nav__toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;border-radius:var(--radius-lg);background:transparent;color:var(--foreground);font:inherit;text-align:left;cursor:pointer}
+  .portal-nav__toggle-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:var(--radius-sm);background:var(--primary-soft);color:var(--primary)}
+  .portal-nav__toggle-icon svg{width:22px;height:22px}
   .portal-nav__toggle-text{flex:1;display:grid;line-height:1.25;min-width:0}
   .portal-nav__toggle-text strong{font-size:15px}
   .portal-nav__toggle-text span{font-size:13px;color:var(--muted-foreground)}
@@ -1224,10 +1226,11 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   <div class="container container--full portal portal--full" id="portal" hidden>
     <!-- Menu lateral: foto e nome em evidência, depois as áreas do portal -->
     <aside class="portal-nav" aria-label="Portal do Candidato">
-      <!-- No celular o menu fecha: este botão mostra foto, nome e a tela atual, e abre a lista -->
+      <!-- No celular o menu fecha: este botão mostra o ícone de menu e a tela atual, e abre a lista.
+           Foto e nome não se repetem aqui: já estão no menu do usuário, no topo -->
       <button class="portal-nav__toggle" type="button" aria-expanded="false" aria-controls="portal-menu">
-        <span id="nav-photo-sm"></span>
-        <span class="portal-nav__toggle-text"><strong id="nav-name-sm"></strong><span id="nav-current"></span></span>
+        <span class="portal-nav__toggle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+        <span class="portal-nav__toggle-text"><strong>Menu do Portal</strong><span id="nav-current"></span></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="portal-nav__user">
@@ -1479,8 +1482,6 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
       document.getElementById("nav-name").textContent = u.name;
       document.getElementById("nav-cpf").textContent = `CPF ${u.cpf}`;
       document.getElementById("nav-count").textContent = S.enrollments().length;
-      document.getElementById("nav-photo-sm").innerHTML = S.avatar(u, "user-menu__avatar");
-      document.getElementById("nav-name-sm").textContent = u.name.split(" ")[0];
     };
     renderUser();
 

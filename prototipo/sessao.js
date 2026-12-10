@@ -68,6 +68,8 @@
         <div class="user-menu__head"><strong>${esc(user.name)}</strong><span>CPF ${esc(user.cpf)}</span></div>
         <a class="user-menu__item" role="menuitem" href="portal.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg>Portal do Candidato</a>
+        <a class="user-menu__item" role="menuitem" href="portal.html#dados">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Dados cadastrais</a>
         <button class="user-menu__item user-menu__item--out" role="menuitem" type="button" data-logout>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Sair</button>
       </div>`;
@@ -86,6 +88,8 @@
         items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
       }
     });
+    // Link da mesma página (Dados cadastrais dentro do Portal) só troca a tela: fecha o menu
+    panel.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
     menu.querySelector("[data-logout]").addEventListener("click", () => { window.CopecSession.logout(); say("Você saiu da sua conta."); });
   };
 
