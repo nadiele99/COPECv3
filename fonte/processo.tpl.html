@@ -246,7 +246,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
         </div>
       </div>
       <ol class="phases" aria-label="Situação do processo">
-        ${phases.map(([k,label], i) => `<li class="${i < idx ? "is-done" : i === idx ? "is-current" : ""}"${i === idx ? ' aria-current="step"' : ""}>${esc(label)}${i === idx ? `<small>${esc(note[k])}</small>` : ""}</li>`).join("")}
+        ${phases.map(([k,label], i) => `<li data-phase="${k}" class="${i < idx ? "is-done" : i === idx ? "is-current" : ""}"${i === idx ? ' aria-current="step"' : ""}>${esc(label)}${i === idx ? `<small>${esc(note[k])}</small>` : ""}</li>`).join("")}
       </ol>`;
     document.title = `Copec · ${p.title}`;
   };
