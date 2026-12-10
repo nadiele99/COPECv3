@@ -5,8 +5,10 @@ Selo de situação com ponto + texto. Nunca usar só a cor para dizer o estado.
 | `badge--open` | Inscrições abertas, isenção, confirmada |
 | `badge--closing` | Prazo de até 7 dias ('Termina em N dias', 'Último dia') |
 | `badge--progress` | Em andamento, recurso aberto |
-| `badge--done` | Fechado, período encerrado |
-| `badge--soon` | Antigo (arquivado) |
+| `badge--closed` | Processo fechado (vermelho, `destructive`) |
+| `badge--archived` | Processo antigo, arquivado (cinza) |
+| `badge--done` | Período encerrado, homologado |
+| `badge--soon` | Em breve |
 
 
 **Compacto** (`.badge--sm`): 12px, peso 500, ponto de 5px. É o padrão dentro do Portal do Candidato, onde aparecem vários status juntos.

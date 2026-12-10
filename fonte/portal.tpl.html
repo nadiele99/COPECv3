@@ -341,7 +341,7 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   document.addEventListener("click", e => { const t = e.target.closest("[data-toast]"); if (t) { e.preventDefault(); showToast(t.dataset.toast); } });
 
   const procOf = id => window.COPEC.procs.find(p => p.id === id);
-  const PHASE = {aberto:["open","Inscrições abertas"], andamento:["progress","Em andamento"], fechado:["done","Fechado"], antigo:["soon","Antigo"]};
+  const PHASE = {aberto:["open","Inscrições abertas"], andamento:["progress","Em andamento"], fechado:["closed","Fechado"], antigo:["archived","Antigo"]};
   const PAY = {pendente:["pending","Aguardando pagamento"], pago:["paid","Pagamento confirmado"], isento:["free","Sem taxa"]};
   // Pagamento não usa badge: texto com ícone, para não disputar atenção com o status do processo
   const PAY_ICON = {pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', paid:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', free:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'};
