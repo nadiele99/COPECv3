@@ -114,6 +114,11 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
   <section class="section" id="area">
     <div class="container proc-layout">
       <div class="proc-layout__main">
+        <!-- Descrição e informações do processo: o mesmo conteúdo do painel de detalhes da home (.proc-info) -->
+        <section class="box proc-info" aria-labelledby="about-title">
+          <h2 class="box__title" id="about-title" style="margin-bottom:12px">Sobre o processo</h2>
+          <div id="about"></div>
+        </section>
         <section class="box" aria-labelledby="ev-title">
           <div class="box__head">
             <div><h2 class="box__title" id="ev-title">Eventos</h2><p class="box__hint">Do mais recente para o mais antigo.</p></div>
@@ -259,6 +264,15 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
     if (open) document.getElementById("enroll-facts").innerHTML = [
       ["Período", `${fmt(p.start)} a ${fmt(p.end)}`], ["Taxa", p.fee], ["Vagas", p.spots], ["Escolaridade", p.level]
     ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    // Com inscrições abertas os dados já ficam no quadro de Inscrição, ao lado; fechado/antigo mostram aqui
+    const facts = open ? "" : `<dl class="facts">${[
+      ["Inscrições", `${fmt(p.start)} a ${fmt(p.end)}`], ["Taxa", p.fee], ["Vagas", p.spots], ["Escolaridade", p.level]
+    ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+    const list = (title, items) => items && items.length ? `<h3>${title}</h3><ul>${items.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "";
+    document.getElementById("about").innerHTML = `${facts}
+      ${p.about ? `<p>${esc(p.about)}</p>` : ""}
+      ${list("Cargos e cursos", p.roles)}
+      ${list("Requisitos", p.reqs)}`;
     document.getElementById("contact").innerHTML = `Dúvidas sobre este processo: <strong>${esc(p.contact)}</strong>`;
   };
 
