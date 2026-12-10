@@ -815,6 +815,8 @@ body.is-signed-in .portal-card__signed{display:grid;gap:12px;margin-top:16px}
   /* Abaixo do header (z-index 20): o menu do usuário, que abre do header, fica na frente */
   .portal-nav{position:relative;z-index:10;padding:0}
   .portal-nav__toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;border-radius:var(--radius-lg);background:transparent;color:var(--foreground);font:inherit;text-align:left;cursor:pointer}
+  .portal-nav__toggle-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:var(--radius-sm);background:var(--primary-soft);color:var(--primary)}
+  .portal-nav__toggle-icon svg{width:22px;height:22px}
   .portal-nav__toggle-text{flex:1;display:grid;line-height:1.25;min-width:0}
   .portal-nav__toggle-text strong{font-size:15px}
   .portal-nav__toggle-text span{font-size:13px;color:var(--muted-foreground)}
