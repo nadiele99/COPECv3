@@ -28,7 +28,7 @@ Páginas:
 | Portal do Candidato (menu lateral, minhas inscrições, dados cadastrais com foto) | `prototipo/portal.html` |
 | Sobre a Copec | `prototipo/sobre.html` |
 | Acessibilidade (recursos do site, atalhos, Libras, como pedir ajuda) | `prototipo/acessibilidade.html` |
-| Resultado do processo (pré-avaliação, preliminar e final; filtros, PcD, impressão) | `prototipo/resultado.html#<id>` (exemplo com dados: `#cetam-2026-1`) |
+| Resultado do processo, uma página por publicação (filtros, PcD, impressão). Abre pelos eventos da página do processo | `prototipo/resultado-pre-avaliacao.html`, `resultado-preliminar.html`, `resultado-final.html` + `?pub=<publicação>#<id>` (exemplo: `#cetam-2026-1`) |
 | Área administrativa (login; atalho no rodapé só no protótipo) | `prototipo/admin.html` |
 
 No protótipo, qualquer CPF e senha entram na conta de exemplo. A pessoa continua na home e o card passa a mostrar "Ir para o Portal do Candidato" (a sessão, a foto, o cadastro e as inscrições ficam no `localStorage`).

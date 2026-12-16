@@ -1,4 +1,4 @@
-/* Dados de exemplo dos resultados, usados por resultado.html. No projeto real isso vem da API.
+/* Dados de exemplo dos resultados, usados pelas páginas resultado-<fase>.html. No projeto real isso vem da API.
    Nomes, números e notas são fictícios, gerados aqui com sorteio fixo (sempre os mesmos a cada abertura).
 
    Como funciona o resultado por notas (mesmo fluxo do sistema atual):
@@ -9,9 +9,11 @@
    - Resultado final: depois dos recursos. É a classificação que vale.
    Nota final = soma das médias. Empate: fica à frente quem tem mais idade.
 
+   Cada publicação é um evento do processo e tem a própria página. Pode haver mais de uma do mesmo tipo
+   (ex.: um resultado preliminar retificado para corrigir erros); cada uma tem id próprio.
    Formato entregue em window.COPEC_RESULTADOS[<id do processo>]:
-   { phases:[{key, label, date, text}], groups:[{city, place, courses:[{id, name, vagas, vagasPcd, disc:[nomes curtos],
-     rows:{<fase>:[{num, name, birth:"dd/mm/aaaa", pcd, notes:[...]}]}, out:{<fase>:[{num, name, reason}]}}]}] }
+   { phases:[{key (id da publicação), type ("pre"|"preliminar"|"final"), label, date, text}], groups:[{city, place, courses:[{id, name, vagas, vagasPcd, disc:[nomes curtos],
+     rows:{<id da publicação>:[{num, name, birth:"dd/mm/aaaa", pcd, notes:[...]}]}, out:{<id da publicação>:[{num, name, reason}]}}]}] }
    A página só ordena e numera: a classificação não vem pronta. */
 (() => {
   // Sorteio fixo (mulberry32): mesma semente, mesmos candidatos
@@ -56,9 +58,11 @@
     });
     // A lista mostra só o que a fase publica: tira os campos de apoio do sorteio
     const clean = l => l.map(({num, name, birth, pcd, notes}) => ({num, name, birth, pcd, notes}));
+    // Preliminar retificado: corrige erro de digitação em algumas notas do primeiro preliminar
+    const preliminar2 = preliminar.map(x => !x.fixed && rand() < .06 ? {...x, notes: x.notes.map(n => round2(Math.min(10, n + .5)))} : x);
     return {id, name: nm, vagas, vagasPcd: Math.max(1, Math.round(vagas * .05)), disc,
-      rows: {pre: clean(pre), preliminar: clean(preliminar), final: clean(final)},
-      out: {pre: [], preliminar: outPre, final: outFinal}};
+      rows: {pre: clean(pre), "preliminar-1": clean(preliminar), "preliminar-2": clean(preliminar2), final: clean(final)},
+      out: {pre: [], "preliminar-1": outPre, "preliminar-2": outPre, final: outFinal}};
   };
 
   // Inscrição de exemplo da conta do protótipo (sessao.js: CETAM-2026-11542, Técnico em Informática).
@@ -70,12 +74,14 @@
   window.COPEC_RESULTADOS = {
     "cetam-2026-1": {
       phases: [
-        {key: "pre", label: "Pré-avaliação", date: "28/11/2025",
+        {key: "pre", type: "pre", label: "Pré-avaliação", date: "28/11/2025",
           text: "Notas como cada candidato informou na inscrição, antes da conferência dos documentos. A classificação ainda pode mudar."},
-        {key: "preliminar", label: "Resultado preliminar", date: "19/12/2025",
-          text: "Notas conferidas com o histórico escolar enviado. Quem não concordou pôde entrar com recurso até 22/12/2025."},
-        {key: "final", label: "Resultado final", date: "12/01/2026",
-          text: "Resultado depois dos recursos, homologado em 20/01/2026. É esta classificação que vale para a matrícula."}
+        {key: "preliminar-1", type: "preliminar", label: "Resultado preliminar", date: "19/12/2025",
+          text: "Notas conferidas com o histórico escolar enviado. Substituído pelo resultado preliminar retificado de 20/12/2025."},
+        {key: "preliminar-2", type: "preliminar", label: "Resultado preliminar retificado", date: "20/12/2025",
+          text: "Corrige notas digitadas com erro no resultado preliminar de 19/12/2025. Quem não concordar pode entrar com recurso até 22/12/2025."},
+        {key: "final", type: "final", label: "Resultado final", date: "12/01/2026",
+          text: "Resultado depois dos recursos. É esta classificação que vale para a matrícula."}
       ],
       groups: [
         {city: "Manaus", place: "Escola Técnica Rio Negro", courses: [
