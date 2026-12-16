@@ -458,12 +458,13 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
           <a class="btn btn--default" href="inscricao.html?editar=${encodeURIComponent(x.num)}#${esc(p.id)}">Alterar inscrição</a></div>`
           : p.phase === "aberto" && x.pay === "pago" ? `<p class="edit-lock">Depois do pagamento, a inscrição não pode mais ser alterada.</p>` : ""}
         <div class="done-actions"><a class="btn btn--outline" href="#" data-toast="Aqui baixa o comprovante de inscrição em PDF.">Baixar comprovante de inscrição</a>
+          ${(r => r ? `<a class="btn btn--default" href="${esc(r[4])}">Ver meu resultado</a>` : "")(p.events.find(e => /resultado\.html/.test(e[4] || "")))}
           <a class="btn btn--ghost" href="processo.html#${esc(p.id)}">Página do processo</a></div>`,
-      eventos: (x, p) => `<ul class="events">${p.events.map(([d, t, s, kind]) => `
+      eventos: (x, p) => `<ul class="events">${p.events.map(([d, t, s, kind, href]) => `
         <li class="event${s === "closed" ? " is-closed" : ""}${isEdital(t) ? " is-edital" : ""}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icon[kind] || icon.link}</svg>
           <span class="event__text"><time>${esc(d)}${editalTag(t)}</time><span>${esc(t)}</span></span>
-          ${s === "closed" ? `<span class="badge badge--done">Período encerrado</span>` : `<a class="btn btn--outline btn--sm" href="#" data-toast="Aqui abre: ${esc(t)}.">Acessar</a>`}
+          ${s === "closed" ? `<span class="badge badge--done">Período encerrado</span>` : href ? `<a class="btn btn--outline btn--sm" href="${esc(href)}">Acessar</a>` : `<a class="btn btn--outline btn--sm" href="#" data-toast="Aqui abre: ${esc(t)}.">Acessar</a>`}
         </li>`).join("") || `<li class="empty-note">Os eventos aparecem aqui quando forem publicados.</li>`}</ul>`,
       arquivos: (x, p) => `<ul class="files">
         <li><a href="#" data-toast="Aqui baixa o comprovante de inscrição em PDF."><span class="file__text"><time>${fmt(x.date)}</time><span>Comprovante de inscrição nº ${esc(x.num)}</span></span><span class="file__action">Baixar PDF</span></a></li>

@@ -1,7 +1,7 @@
 /* Dados de exemplo dos processos, compartilhados pela home e pela página do processo.
    No projeto real isso vem da API. Status da Copec (phase), mesmos nomes do site atual:
    aberto (inscrições abertas) → andamento (resultados e recursos) → fechado (resultado final homologado) → antigo (arquivado, só consulta).
-   events: [data, título, "open"|"closed", tipo do ícone]; files: [data, nome]. Sempre do mais recente para o mais antigo. */
+   events: [data, título, "open"|"closed", tipo do ícone, link opcional]; files: [data, nome]. Sempre do mais recente para o mais antigo. */
 window.COPEC = {
   // "Hoje" fixo do protótipo, para os prazos baterem com os dados de exemplo
   today: new Date(2026, 11, 4),
@@ -107,12 +107,12 @@ window.COPEC = {
       id:"cetam-2026-1", phase:"fechado", org:"CETAM", orgName:"Centro de Educação Tecnológica do Amazonas", city:"Manaus e interior",
       title:"Cursos Técnicos e Especializações · 1º semestre de 2026", type:"Cursos",
       published:"2025-10-20", start:"2025-10-27", end:"2025-11-21", fee:"Gratuito", spots:"2.200", level:"Ensino médio",
-      about:"Processo seletivo para cursos técnicos e especializações técnicas do CETAM no 1º semestre de 2026, com prova objetiva. Resultado final homologado.",
+      about:"Processo seletivo para cursos técnicos e especializações técnicas do CETAM no 1º semestre de 2026, por análise das notas de Língua Portuguesa e Matemática (e Ciências, nos cursos da saúde) informadas na inscrição e conferidas com o histórico escolar. Resultado final homologado.",
       roles:["Técnico em Enfermagem","Técnico em Informática","Técnico em Logística","Especialização em Enfermagem do Trabalho"],
       reqs:["Ensino médio concluído ou em curso, conforme o curso escolhido"],
-      steps:[["27/10","Abertura das inscrições"],["21/11","Fim das inscrições"],["07/12","Prova objetiva"],["09/12","Gabarito preliminar"],["21/12","Resultado preliminar da prova objetiva"],["12/01","Resultado final"],["20/01","Homologação"]],
-      events:[["20/01/2026","Homologação do resultado final","open","pdf"],["12/01/2026","Resultado final","open","pdf"],["21/12/2025","Resultado preliminar da prova objetiva","open","pdf"],["09/12/2025","Gabarito preliminar","open","pdf"],["01/12/2025","Cartão de confirmação de inscrição (local de prova)","closed","print"],["27/10/2025","Link de inscrição","closed","link"]],
-      files:[["20/01/2026","Homologação do resultado final"],["12/01/2026","Resultado final por curso e município"],["21/12/2025","Resultado preliminar da prova objetiva"],["16/12/2025","Gabarito definitivo"],["09/12/2025","Gabarito preliminar"],["24/11/2025","Relação de inscritos por município"],["03/11/2025","Retificação nº 01"],["20/10/2025","Edital de abertura"]],
+      steps:[["27/10","Abertura das inscrições"],["21/11","Fim das inscrições"],["28/11","Pré-avaliação das notas informadas"],["19/12","Resultado preliminar"],["22/12","Recursos contra o resultado preliminar"],["12/01","Resultado final"],["20/01","Homologação"]],
+      events:[["20/01/2026","Homologação do resultado final","open","pdf"],["12/01/2026","Resultado final","open","link","resultado.html?fase=final#cetam-2026-1"],["22/12/2025","Entrada de recurso contra o resultado preliminar","closed","link"],["19/12/2025","Resultado preliminar","open","link","resultado.html?fase=preliminar#cetam-2026-1"],["28/11/2025","Pré-avaliação das notas informadas","open","link","resultado.html?fase=pre#cetam-2026-1"],["27/10/2025","Link de inscrição","closed","link"]],
+      files:[["20/01/2026","Homologação do resultado final"],["12/01/2026","Resultado final por curso e município"],["19/12/2025","Resultado preliminar por curso e município"],["28/11/2025","Pré-avaliação das notas informadas"],["24/11/2025","Relação de inscritos por município"],["03/11/2025","Retificação nº 01"],["20/10/2025","Edital de abertura"]],
       contact:"processoseletivocetam@cetam.am.gov.br"
     },
     {

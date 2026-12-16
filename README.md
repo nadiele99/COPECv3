@@ -28,6 +28,7 @@ Páginas:
 | Portal do Candidato (menu lateral, minhas inscrições, dados cadastrais com foto) | `prototipo/portal.html` |
 | Sobre a Copec | `prototipo/sobre.html` |
 | Acessibilidade (recursos do site, atalhos, Libras, como pedir ajuda) | `prototipo/acessibilidade.html` |
+| Resultado do processo (pré-avaliação, preliminar e final; filtros, PcD, impressão) | `prototipo/resultado.html#<id>` (exemplo com dados: `#cetam-2026-1`) |
 | Área administrativa (login; atalho no rodapé só no protótipo) | `prototipo/admin.html` |
 
 No protótipo, qualquer CPF e senha entram na conta de exemplo. A pessoa continua na home e o card passa a mostrar "Ir para o Portal do Candidato" (a sessão, a foto, o cadastro e as inscrições ficam no `localStorage`).
@@ -38,7 +39,7 @@ No protótipo, qualquer CPF e senha entram na conta de exemplo. A pessoa continu
 prototipo/       páginas prontas (CSS do Design System já colado em cada uma)
 design-system/   tokens.css e components.css (fonte única de estilo) + documentação dos componentes
 fonte/           modelos das páginas internas (*.tpl.html) e os scripts compartilhados
-                 (processos.js: dados; sessao.js: login, foto e inscrições; abertos.js: lista de inscrições abertas; paginacao.js: paginação; acessibilidade.js: atalhos e aba lateral de acessibilidade; menu.js: menu lateral do celular)
+                 (processos.js: dados; resultados.js: notas de exemplo do resultado; sessao.js: login, foto e inscrições; abertos.js: lista de inscrições abertas; paginacao.js: paginação; acessibilidade.js: atalhos e aba lateral de acessibilidade; menu.js: menu lateral do celular)
 build.py         monta prototipo/ a partir de design-system/ e fonte/
 ```
 
