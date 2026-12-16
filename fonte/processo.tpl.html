@@ -278,11 +278,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
   const renderEvents = () => {
     const list = p.events.filter(([,,s]) => st.f === "all" || s === st.f);
-    document.getElementById("events").innerHTML = list.length ? list.map(([d,t,s,kind]) => `
+    document.getElementById("events").innerHTML = list.length ? list.map(([d,t,s,kind,href]) => `
       <li class="event${s === "closed" ? " is-closed" : ""}${isEdital(t) ? " is-edital" : ""}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icon[kind] || icon.link}</svg>
         <span class="event__text"><time>${esc(d)}${editalTag(t)}</time><span>${esc(t)}</span></span>
         ${s === "closed" ? `<span class="badge badge--done">Período encerrado</span>`
+          : href ? `<a class="btn btn--outline btn--sm" href="${esc(href)}">Acessar</a>`
           : `<a class="btn btn--outline btn--sm" href="#evento" data-toast="Aqui abre: ${esc(t)}.">Acessar</a>`}
       </li>`).join("") : `<li class="empty-note">${p.events.length ? "Nenhum evento nesse filtro." : "Os eventos aparecem aqui quando o edital for publicado."}</li>`;
   };

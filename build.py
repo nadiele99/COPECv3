@@ -19,7 +19,12 @@ for modelo, pagina in [("processo", "processo"), ("conta", "criar-conta"), ("pro
     t = (fonte / f"{modelo}.tpl.html").read_text().replace("/*@@DS@@*/", ds)
     (saida / f"{pagina}.html").write_text(t)
 
-for js in ["processos.js", "sessao.js", "abertos.js", "paginacao.js", "leitor.js", "acessibilidade.js", "menu.js"]:
+# Resultado: uma página por fase (cada fase é um evento do processo), todas do mesmo modelo
+resultado = (fonte / "resultado.tpl.html").read_text().replace("/*@@DS@@*/", ds)
+for fase, pagina in [("pre", "resultado-pre-avaliacao"), ("preliminar", "resultado-preliminar"), ("final", "resultado-final")]:
+    (saida / f"{pagina}.html").write_text(resultado.replace("/*@@FASE@@*/", fase))
+
+for js in ["processos.js", "sessao.js", "abertos.js", "paginacao.js", "leitor.js", "acessibilidade.js", "menu.js", "resultados.js"]:
     shutil.copy(fonte / js, saida / js)
 
 # Logo: o SVG mora no Design System; as páginas apontam para prototipo/assets/

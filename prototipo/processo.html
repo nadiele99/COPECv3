@@ -1146,6 +1146,150 @@ body.has-sheet .browse--sheet::after{content:"";position:fixed;inset:0;z-index:3
 .reader-chip{position:fixed;z-index:61;box-shadow:var(--shadow-md)}
 @media (max-width:600px){.reader{bottom:var(--space-2);padding:var(--space-3)}.reader__controls .btn{padding:0 var(--space-3)}}
 @media (prefers-reduced-motion:reduce){.reader__wave i{animation:none;height:60%}}
+
+/* ==========================================================================
+   Resultado (resultado.html): fases do resultado, filtros, tabela de classificação
+   agrupada por município/local e curso, e versão para impressão.
+   A tabela vira cartões no celular (cada célula traz o próprio rótulo em data-label).
+   ========================================================================== */
+/* Topo: o nome da fase vai no kicker do page-head; abaixo do órgão, uma frase explica a fase */
+.result-head__note{max-width:70ch;margin-top:var(--space-3);font-size:15px;color:var(--muted-foreground)}
+.result-head__replaced{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-3);font-size:15px}
+.result-head__replaced a{color:var(--primary);font-weight:600}
+.result-mine{margin-bottom:var(--space-4)}
+.result-groups{margin-top:var(--space-6)}
+.result-empty__text{margin-top:var(--space-2)}
+.result-empty__btn{margin-top:var(--space-4)}
+
+/* Seu resultado: só com a conta do candidato aberta e inscrição neste processo */
+.result-mine{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-2) var(--space-4);padding:var(--space-4) var(--space-6);border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));border-left:4px solid var(--primary);border-radius:var(--radius-md);background:var(--primary-soft)}
+.result-mine__rank{display:grid;place-items:center;min-width:64px;height:64px;padding:0 var(--space-2);border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground);font-size:24px;font-weight:700;line-height:1}
+.result-mine__rank small{display:block;font-size:12px;font-weight:600}
+.result-mine__title{font-size:17px;font-weight:600}
+.result-mine__text{font-size:15px;color:var(--muted-foreground)}
+
+/* Filtros: rótulo sempre visível em cima de cada campo (mais fácil para quem usa pouco a internet) */
+.result-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.3fr);gap:0 var(--space-4);align-items:end}
+.result-filters .field{margin-top:0}
+.result-filters .search__field .input{padding-left:42px}
+.result-filters__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-4);margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--border)}
+.result-filters__count{font-size:15px;color:var(--muted-foreground)}
+.result-filters__count strong{color:var(--foreground)}
+.result-filters__actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.result-filters .check{padding:var(--space-2) var(--space-3);align-items:center}
+
+/* Grupo: município/local + curso, como no resultado impresso atual */
+.result-group+.result-group{margin-top:var(--space-6)}
+.result-group__head{display:grid;gap:var(--space-1);margin-bottom:var(--space-3)}
+.result-group__line{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-2);font-size:15px}
+.result-group__label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--primary)}
+.result-group__course{font-size:18px;font-weight:600;color:var(--brand-heading)}
+.result-group__meta{font-size:14px;color:var(--muted-foreground)}
+
+/* Tabela de classificação */
+.result-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
+.result-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.result-table caption{text-align:left}
+.result-table th{position:sticky;top:0;padding:var(--space-3);background:var(--muted);color:var(--foreground);font-size:13px;font-weight:600;line-height:1.25;text-align:center;vertical-align:bottom;border-bottom:1px solid var(--border)}
+.result-table td{padding:10px var(--space-3);border-bottom:1px solid var(--border);text-align:center;white-space:nowrap}
+/* Fundo branco (card) para dar contraste; a linha sob o mouse ganha fundo azul claro e marca à esquerda */
+.result-table td{background:var(--card);transition:background .12s}
+.result-table tbody tr:not(.result-table__cut):hover td{background:var(--primary-soft)}
+.result-table tbody tr:not(.result-table__cut):hover td:first-child{box-shadow:inset 4px 0 0 var(--primary)}
+.result-table tbody tr:not(.result-table__cut):hover .result-table__name{color:var(--primary)}
+.result-table tbody tr:last-child td{border-bottom:0}
+.result-table .result-table__name{text-align:left;white-space:normal;font-weight:500;min-width:200px}
+.result-table th.result-table__name{text-align:left}
+.result-table .result-table__rank{font-weight:700;width:56px}
+.result-table .result-table__total{font-weight:700;color:var(--foreground)}
+.result-table__you{display:inline-block;margin-left:var(--space-2);padding:1px var(--space-2);border-radius:var(--radius-full);background:var(--primary);color:var(--primary-foreground);font-size:12px;font-weight:600;vertical-align:1px}
+.result-table tr.is-mine td{background:var(--primary-soft)!important;border-bottom-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
+.result-table tr.is-mine td:first-child{box-shadow:inset 4px 0 0 var(--primary)}
+/* Linha de corte: termina o número de vagas; quem vem depois fica na lista de espera */
+.result-table tr.result-table__cut td{padding:var(--space-2) var(--space-3);background:var(--warning-soft)!important;color:var(--warning);font-size:13px;font-weight:600;text-align:left;white-space:normal}
+.result-out{margin-top:var(--space-3);border:1px dashed var(--input);border-radius:var(--radius-md)}
+.result-out summary{padding:var(--space-3) var(--space-4);font-size:15px;font-weight:600;cursor:pointer}
+.result-out ul{list-style:none;margin:0;padding:0 var(--space-4) var(--space-3)!important;display:grid;gap:var(--space-2)!important}
+.result-out li{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3);font-size:14px;color:var(--foreground)!important}
+.result-out li span{color:var(--muted-foreground)}
+.print-only{display:none}
+
+@media (max-width:900px){
+  .result-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .result-filters .field--search{grid-column:1/-1;margin-top:var(--space-3)}
+}
+@media (max-width:640px){
+  .result-filters{grid-template-columns:minmax(0,1fr)}
+  .result-filters .field+.field{margin-top:var(--space-3)}
+  .result-filters__actions,.result-filters__actions .btn{width:100%}
+  .result-mine{grid-template-columns:auto minmax(0,1fr);padding:var(--space-4)}
+  .result-mine .btn{grid-column:1/-1}
+}
+/* Celular: cada candidato vira um cartão (posição + nome em cima, dados em duas colunas).
+   Só na tela: na impressão a página continua como tabela, mesmo em papel estreito. */
+@media screen and (max-width:720px){
+  .result-table-wrap{overflow:visible;border:0;border-radius:0}
+  .result-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .result-table,.result-table tbody{display:block}
+  .result-table tbody{display:grid;gap:var(--space-2)}
+  .result-table tr{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-1);padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
+  .result-table td{display:flex;justify-content:space-between;gap:var(--space-2);padding:0;border:0;background:none!important;text-align:right;white-space:normal;font-size:14px}
+  .result-table tbody tr:hover td,.result-table tr.is-mine td{background:none!important;box-shadow:none!important}
+  .result-table td::before{content:attr(data-label);color:var(--muted-foreground);text-align:left}
+  /* No cartão, posição e nome sobem para o topo (a tabela larga segue a ordem do cabeçalho) */
+  .result-table td.result-table__rank{order:-2;grid-column:1/-1;justify-content:flex-start;align-items:baseline;width:auto;font-size:18px}
+  .result-table td.result-table__rank::before{content:none}
+  .result-table td.result-table__rank::after{content:"lugar";margin-left:var(--space-1);font-size:14px;font-weight:500;color:var(--muted-foreground)}
+  .result-table td.result-table__name{order:-1;grid-column:1/-1;display:block;min-width:0;margin-bottom:var(--space-1);text-align:left;font-weight:600}
+  .result-table td.result-table__name::before{content:none}
+  .result-table td.result-table__total{grid-column:1/-1;padding-top:var(--space-2);border-top:1px solid var(--border);font-size:16px}
+  .result-table tr.is-mine{border:2px solid var(--primary);background:var(--primary-soft)}
+  .result-table tr.is-mine td:first-child{box-shadow:none}
+  .result-table tr.result-table__cut{display:block;padding:var(--space-2) var(--space-3);border-color:color-mix(in srgb,var(--warning) 35%,var(--border));background:var(--warning-soft)}
+  .result-table tr.result-table__cut td{display:block;text-align:left}
+  .result-table tr.result-table__cut td::before{content:none}
+}
+
+/* Impressão: só o cabeçalho do documento e as tabelas do que está filtrado na tela.
+   Cores fixas de papel (claro, sem fundo), independente do tema e do alto contraste. */
+@media print{
+  @page{size:A4;margin:12mm 10mm 14mm}
+  @page{@bottom-right{content:"Página " counter(page) " de " counter(pages);font:9pt var(--font-sans);color:#444}}
+  :root,body,[data-theme],[data-contrast]{--background:#fff;--foreground:#000;--card:#fff;--muted:#f1f1f1;--muted-foreground:#333;--border:#9a9a9a;--input:#9a9a9a;--primary:#000;--primary-soft:#fff;--primary-foreground:#fff;--brand-heading:#000;--warning:#000;--warning-soft:#fff;color-scheme:light}
+  html{zoom:1!important}
+  body{font-size:10pt;background:#fff;color:#000}
+  .skip-links,.a11y-dock,.site-header,.site-footer,.page-head,.toast,.reader,[vw],.watermark,.no-print{display:none!important}
+  .print-only{display:block}
+  .section{padding:0}
+  .container{max-width:none;padding:0}
+  .box{border:0;padding:0;border-radius:0;background:none}
+  .print-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4mm 6mm;align-items:center;padding-bottom:4mm;margin-bottom:5mm;border-bottom:1.5pt solid #000}
+  .print-head img{width:34mm;height:auto}
+  .print-head__org{font-size:9pt}
+  .print-head__title{font-size:13pt;font-weight:700;line-height:1.2;margin:1mm 0}
+  .print-head__meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1mm 6mm;font-size:9pt}
+  .result-group+.result-group{margin-top:7mm}
+  .result-group__head{break-after:avoid;margin-bottom:2mm}
+  .result-group__course{font-size:11pt}
+  .result-group__line,.result-group__meta{font-size:9pt}
+  .result-table-wrap{overflow:visible;border:0;border-radius:0}
+  .result-table{font-size:9pt}
+  .result-table thead{display:table-header-group}
+  .result-table th{position:static;padding:1.5mm 2mm;background:#e6e6e6!important;border:.5pt solid #777;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .result-table td,.result-table tbody tr:last-child td{padding:1.2mm 2mm;border:.5pt solid #aaa;background:none!important}
+  .result-table tr{break-inside:avoid}
+  .result-table{font-size:8.5pt}
+  .result-table .result-table__name{min-width:0;white-space:nowrap}
+  .result-table tr.is-mine td{font-weight:700}
+  .result-table tr.is-mine td:first-child{box-shadow:none}
+  .result-table__you{display:none}
+  .result-table tr.result-table__cut td{padding:1mm 2mm;border-top:1.5pt solid #000;font-size:8pt}
+  .result-out{border:0;margin-top:2mm}
+  .result-out summary{padding:0;font-size:9pt;list-style:none}
+  .result-out summary::-webkit-details-marker{display:none}
+  .result-out ul{display:block;padding:1mm 0 0!important}
+  .result-out li{font-size:8.5pt;display:block}
+}
 /* Botão de tema: claro é o padrão */
 .theme-toggle .icon-sun{display:none}
 body[data-theme="dark"] .theme-toggle .icon-sun{display:block}
@@ -1409,11 +1553,12 @@ body[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 
   const renderEvents = () => {
     const list = p.events.filter(([,,s]) => st.f === "all" || s === st.f);
-    document.getElementById("events").innerHTML = list.length ? list.map(([d,t,s,kind]) => `
+    document.getElementById("events").innerHTML = list.length ? list.map(([d,t,s,kind,href]) => `
       <li class="event${s === "closed" ? " is-closed" : ""}${isEdital(t) ? " is-edital" : ""}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icon[kind] || icon.link}</svg>
         <span class="event__text"><time>${esc(d)}${editalTag(t)}</time><span>${esc(t)}</span></span>
         ${s === "closed" ? `<span class="badge badge--done">Período encerrado</span>`
+          : href ? `<a class="btn btn--outline btn--sm" href="${esc(href)}">Acessar</a>`
           : `<a class="btn btn--outline btn--sm" href="#evento" data-toast="Aqui abre: ${esc(t)}.">Acessar</a>`}
       </li>`).join("") : `<li class="empty-note">${p.events.length ? "Nenhum evento nesse filtro." : "Os eventos aparecem aqui quando o edital for publicado."}</li>`;
   };
